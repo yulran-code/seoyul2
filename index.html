@@ -446,15 +446,19 @@
 
                     <div>
                         <label for="login-password-input" class="block text-sm font-black text-[#3B2618] mb-2">
-                            비밀번호
+                            비밀번호 (4자리 이상)
                         </label>
                         <input
                             id="login-password-input"
                             type="password"
+                            minlength="4"
                             maxlength="24"
-                            placeholder="비밀번호를 입력하세요"
+                            placeholder="비밀번호를 4자리 이상 입력하세요"
                             class="login-input w-full px-4 py-3 text-base font-bold placeholder:text-[#9A8E82] placeholder:font-medium"
                         />
+                        <p id="login-password-guide" class="text-xs font-bold text-[#7A624B] mt-1.5">
+                            * 4자리 이상 입력해야 입장할 수 있습니다.
+                        </p>
                     </div>
 
                     <button
@@ -6405,23 +6409,75 @@ class MinimalBreadGame {
         const form = document.getElementById('login-form');
         const nickInput = document.getElementById('login-nickname-input');
         const passInput = document.getElementById('login-password-input');
+        const errMsg = document.getElementById('login-error-msg');
 
         if (nickInput) {
             nickInput.value = '';
         }
 
+        const showLoginError = (msg, targetEl) => {
+            if (errMsg) {
+                errMsg.textContent = msg;
+                errMsg.classList.remove('hidden');
+            }
+            if (targetEl) {
+                targetEl.classList.add('shake-anim');
+                targetEl.focus();
+                setTimeout(() => targetEl.classList.remove('shake-anim'), 300);
+            }
+            this.showToast(msg, '');
+        };
+
         document.querySelectorAll('[data-rec-name]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const name = btn.dataset.recName || '';
                 if (nickInput) nickInput.value = name;
+                if (errMsg) errMsg.classList.add('hidden');
                 sfx.playJump();
             });
         });
 
+        nickInput?.addEventListener('input', () => {
+            if (errMsg) errMsg.classList.add('hidden');
+        });
+
+        passInput?.addEventListener('input', () => {
+            if (errMsg) errMsg.classList.add('hidden');
+        });
+
         form?.addEventListener('submit', (e) => {
             e.preventDefault();
-            const chosenName = (nickInput?.value || '').trim() || '토스트 마스터';
-            void (passInput?.value || '');
+            const chosenName = (nickInput?.value || '').trim();
+            const rawPassword = (passInput?.value || '').trim();
+            const guideEl = document.getElementById('login-password-guide');
+
+            if (!chosenName) {
+                nickInput?.classList.add('shake-anim');
+                setTimeout(() => nickInput?.classList.remove('shake-anim'), 300);
+                nickInput?.focus();
+                this.showToast('닉네임을 입력하세요!', '입장하려면 로그인 이름이 필요합니다');
+                return;
+            }
+
+            if (rawPassword.length < 4) {
+                passInput?.classList.add('shake-anim');
+                setTimeout(() => passInput?.classList.remove('shake-anim'), 300);
+                if (guideEl) {
+                    guideEl.textContent = '비밀번호를 4자리 이상 입력하세요!';
+                    guideEl.classList.remove('text-[#7A624B]');
+                    guideEl.classList.add('text-[#C74457]');
+                }
+                passInput?.focus();
+                this.showToast('비밀번호를 4자리 이상 입력하세요!', `현재 ${rawPassword.length}자리 입력됨`);
+                return;
+            }
+
+            if (guideEl) {
+                guideEl.textContent = '* 4자리 이상 입력해야 입장할 수 있습니다.';
+                guideEl.classList.remove('text-[#C74457]');
+                guideEl.classList.add('text-[#7A624B]');
+            }
+
             progression.data.chefName = chosenName;
             progression.save();
             this.refreshAllLobbyUI();
