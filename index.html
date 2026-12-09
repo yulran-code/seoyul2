@@ -406,7 +406,7 @@
                             id="login-nickname-input"
                             type="text"
                             maxlength="14"
-                            value="토스트 마스터"
+                            value=""
                             placeholder="닉네임을 입력하세요"
                             class="login-input w-full px-4 py-3 text-base font-bold"
                         />
@@ -6259,8 +6259,8 @@ class MinimalBreadGame {
         const nickInput = document.getElementById('login-nickname-input');
         const passInput = document.getElementById('login-password-input');
 
-        if (nickInput && progression.data.chefName) {
-            nickInput.value = progression.data.chefName;
+        if (nickInput) {
+            nickInput.value = '';
         }
 
         document.querySelectorAll('[data-rec-name]').forEach(btn => {
