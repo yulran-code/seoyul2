@@ -537,453 +537,133 @@
             </div>
         </div>
 
-        <!-- 인게임 전투 HUD -->
-        <div id="battle-hud" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5 sm:p-4 z-10">
-            <!-- 상단 체력 / 궁극기 / 타이머 바 -->
-            <div class="flex items-start justify-between gap-2 sm:gap-4">
-                <!-- 1P 상태 패널 -->
-                <div class="flex-1 max-w-[42%] bg-[#FFFDF9]/92 border-2 border-[#E6C5CA] rounded-2xl p-2 sm:p-2.5 shadow-xs">
-                    <div class="flex items-center justify-between gap-1.5 mb-1">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <div id="p1-hud-portrait" class="w-7 h-7 rounded-lg bg-[#FAF3E8] border border-[#EADBC8] flex items-center justify-center shrink-0"></div>
-                            <span id="p1-lv-pill" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FFE28A] text-[#5C3A21] shrink-0">Lv.1</span>
-                            <span id="p1-name-label" class="font-jua text-xs sm:text-sm text-[#B83B4D] truncate">1P 갓 구운 식빵이</span>
-                            <span id="p1-round-wins" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FDE4E8] border border-[#E0A8B0] text-[#B83B4D] shrink-0">0승</span>
-                        </div>
-                        <span id="p1-pet-pill" class="hidden md:inline text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FDE4E8] text-[#B83B4D] shrink-0">펫: 잼돌이</span>
-                    </div>
-                    <div class="relative w-full h-3.5 bg-[#EADBC8] rounded-full overflow-hidden mb-1">
-                        <div id="p1-hp-bar" class="h-full bg-[#E05A6D] rounded-full transition-all duration-100" style="width: 100%;"></div>
-                        <span id="p1-hp-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow-xs">1000</span>
-                    </div>
-                    <div class="relative w-full h-2.5 bg-[#EFE6D8] rounded-full overflow-hidden">
-                        <div id="p1-ult-bar" class="h-full bg-[#F7B731] rounded-full transition-all duration-100" style="width: 0%;"></div>
-                        <div class="absolute inset-0 flex items-center justify-between px-2 text-[9px] font-black text-[#5C3A21]">
-                            <span id="p1-ult-name">식빵 샌드위치 구이 [V]</span>
-                            <span id="p1-ult-text">0%</span>
-                        </div>
-                    </div>
-                    <!-- 스토리 모드 전용 브런치 합체 시너지 바 -->
-                    <div id="p1-fusion-hud" class="hidden mt-1 pt-1 border-t border-[#F0D9DC] flex items-center justify-between gap-1">
-                        <span id="p1-fusion-label" class="text-[10px] font-black text-[#C74457] truncate">합체: 계란후라이 식빵</span>
-                        <span id="p1-fusion-status" class="text-[9px] font-black px-1.5 py-0.2 rounded bg-[#FFE28A] text-[#5C3A21] shrink-0">[B] 합체 준비!</span>
-                    </div>
+        <!-- 베이커리 상점 화면 -->
+        <div id="shop-screen" class="hidden absolute inset-0 bg-[#FAF3E8] flex flex-col justify-between p-3 sm:p-5 z-30 overflow-hidden select-none">
+            <div class="flex items-center justify-between gap-2 shrink-0">
+                <button id="btn-shop-back" type="button" class="px-3.5 py-2 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2 border-[#7A5236] shadow-2xs font-jua text-sm sm:text-base text-[#4A2C16] flex items-center gap-1.5 transition cursor-pointer">
+                    <span>← 로비로</span>
+                </button>
+
+                <div class="text-center">
+                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none">주방 베이커리 상점</h2>
+                    <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">브런치 캐릭터·동료 펫 뽑기와 성장 아이템을 만나보세요!</p>
                 </div>
 
-                <!-- 중앙 타이머 & 유틸 버튼 -->
-                <div class="flex flex-col items-center gap-1 shrink-0 pointer-events-auto">
-                    <div id="pvp-round-banner" class="hidden px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#7A5236] text-[10px] font-black text-[#4A2C16]">
-                        3판 2선승 · <span id="pvp-round-label">1라운드</span>
-                    </div>
-                    <div class="bg-[#FFFDF9]/95 border-2 border-[#7A5236] rounded-2xl px-4 py-1 shadow-xs">
-                        <span id="battle-timer" class="font-jua text-xl sm:text-2xl text-[#4A2C16]">99</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <button id="btn-hud-mute" class="px-2 py-0.5 rounded-lg bg-[#FFFDF9]/90 hover:bg-[#FFE28A] border border-[#B89674] text-[10px] font-bold text-[#5C3A21]">소리 ON</button>
-                        <button id="btn-hud-fullscreen" class="px-2 py-0.5 rounded-lg bg-[#FFFDF9]/90 hover:bg-[#FFE28A] border border-[#B89674] text-[10px] font-bold text-[#5C3A21]">전체화면</button>
-                        <button id="btn-hud-restart" class="px-2 py-0.5 rounded-lg bg-[#FFFDF9]/90 hover:bg-[#FFE28A] border border-[#B89674] text-[10px] font-bold text-[#5C3A21]">재시작</button>
-                        <button id="btn-hud-menu" class="px-2 py-0.5 rounded-lg bg-[#FFFDF9]/90 hover:bg-[#FDE4E8] border border-[#B89674] text-[10px] font-bold text-[#8C5248]">로비</button>
-                        <button id="btn-hud-logout" type="button" class="px-2.5 py-0.5 rounded-lg bg-[#FFE28A] hover:bg-[#FFD55C] border border-[#7A5236] text-[10px] font-black text-[#4A2C16] cursor-pointer" title="로그인 화면으로 돌아가기">로그아웃</button>
-                    </div>
-                </div>
-
-                <!-- 2P / AI 상태 패널 -->
-                <div class="flex-1 max-w-[42%] bg-[#FFFDF9]/92 border-2 border-[#C5CEE8] rounded-2xl p-2 sm:p-2.5 shadow-xs">
-                    <div class="flex items-center justify-between gap-1.5 mb-1">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <div id="p2-hud-portrait" class="w-7 h-7 rounded-lg bg-[#FAF3E8] border border-[#EADBC8] flex items-center justify-center shrink-0"></div>
-                            <span id="p2-lv-pill" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#E6ECFC] text-[#3B4C99] shrink-0">Lv.1</span>
-                            <span id="p2-name-label" class="font-jua text-xs sm:text-sm text-[#3F53AD] truncate">AI 날렵한 반숙 계란후라이</span>
-                            <span id="p2-round-wins" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#E6ECFC] border border-[#B5C3EB] text-[#3F53AD] shrink-0">0승</span>
-                        </div>
-                        <span id="p2-pet-pill" class="hidden md:inline text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6ECFC] text-[#3F53AD] shrink-0">펫: 케마 형제</span>
-                    </div>
-                    <div class="relative w-full h-3.5 bg-[#DCE3F5] rounded-full overflow-hidden mb-1">
-                        <div id="p2-hp-bar" class="h-full bg-[#5B73D6] rounded-full transition-all duration-100" style="width: 100%;"></div>
-                        <span id="p2-hp-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow-xs">1000</span>
-                    </div>
-                    <div id="p2-ult-box" class="relative w-full h-2.5 bg-[#E8ECF8] rounded-full overflow-hidden">
-                        <div id="p2-ult-bar" class="h-full bg-[#F7B731] rounded-full transition-all duration-100" style="width: 0%;"></div>
-                        <div class="absolute inset-0 flex items-center justify-between px-2 text-[9px] font-black text-[#3B4C99]">
-                            <span id="p2-ult-name">지글지글 프라이팬 [/]</span>
-                            <span id="p2-ult-text">0%</span>
-                        </div>
-                    </div>
+                <div class="flex items-center gap-1.5 bg-[#FFFDF9] border-2 border-[#D4B475] rounded-2xl px-3 py-1.5 shadow-2xs">
+                    <span class="text-xs font-black text-[#8C6218]">보유 코인</span>
+                    <span id="shop-coins-text" class="font-jua text-sm sm:text-base text-[#6E4A0E]">300 G</span>
                 </div>
             </div>
 
-            <!-- 하단 스킬 쿨타임 바 -->
-            <div class="flex items-end justify-between gap-2">
-                <!-- 1P 스킬 쿨타임 -->
-                <div class="flex items-center gap-1.5 bg-[#FFFDF9]/90 border-2 border-[#E6C5CA] rounded-2xl px-2.5 py-1.5">
-                    <div class="relative px-2 py-1 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-center min-w-[58px]">
-                        <div class="text-[9px] font-black text-[#D64B5E]">[Z]</div>
-                        <div id="p1-sk1-label" class="font-jua text-[11px] text-[#4A3222]">잼 낙하</div>
-                        <div id="p1-cd-basic" class="hidden absolute inset-0 rounded-xl bg-[#4A3222]/80 text-white font-jua text-xs flex items-center justify-center">0.0</div>
-                    </div>
-                    <div class="relative px-2 py-1 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-center min-w-[58px]">
-                        <div class="text-[9px] font-black text-[#D64B5E]">[X]</div>
-                        <div id="p1-sk2-label" class="font-jua text-[11px] text-[#4A3222]">버터 레이저</div>
-                        <div id="p1-cd-sp1" class="hidden absolute inset-0 rounded-xl bg-[#4A3222]/80 text-white font-jua text-xs flex items-center justify-center">0.0</div>
-                    </div>
-                    <div class="relative px-2 py-1 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-center min-w-[58px]">
-                        <div class="text-[9px] font-black text-[#D64B5E]">[C]</div>
-                        <div id="p1-sk3-label" class="font-jua text-[11px] text-[#4A3222]">잼 유성</div>
-                        <div id="p1-cd-sp2" class="hidden absolute inset-0 rounded-xl bg-[#4A3222]/80 text-white font-jua text-xs flex items-center justify-center">0.0</div>
-                    </div>
-                    <div id="p1-sk4-box" class="hidden relative px-2 py-1 rounded-xl bg-[#FFF6D6] border-2 border-[#E0A93B] text-center min-w-[66px]">
-                        <div class="text-[9px] font-black text-[#B86E14]">[B] 합체</div>
-                        <div id="p1-sk4-label" class="font-jua text-[11px] text-[#5C3A21]">브런치 합체</div>
-                        <div id="p1-cd-fusion" class="hidden absolute inset-0 rounded-xl bg-[#4A3222]/80 text-white font-jua text-xs flex items-center justify-center">0.0</div>
-                    </div>
-                </div>
-
-                <!-- 2P 스킬 쿨타임 -->
-                <div class="flex items-center gap-1.5 bg-[#FFFDF9]/90 border-2 border-[#C5CEE8] rounded-2xl px-2.5 py-1.5">
-                    <div class="relative px-2 py-1 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-center min-w-[58px]">
-                        <div class="text-[9px] font-black text-[#4D63C7]">[M]</div>
-                        <div id="p2-sk1-label" class="font-jua text-[11px] text-[#4A3222]">탄력 노른자</div>
-                        <div id="p2-cd-basic" class="hidden absolute inset-0 rounded-xl bg-[#4A3222]/80 text-white font-jua text-xs flex items-center justify-center">0.0</div>
-                    </div>
-                    <div class="relative px-2 py-1 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-center min-w-[58px]">
-                        <div class="text-[9px] font-black text-[#4D63C7]">[,]</div>
-                        <div id="p2-sk2-label" class="font-jua text-[11px] text-[#4A3222]">껍질 부메랑</div>
-                        <div id="p2-cd-sp1" class="hidden absolute inset-0 rounded-xl bg-[#4A3222]/80 text-white font-jua text-xs flex items-center justify-center">0.0</div>
-                    </div>
-                    <div class="relative px-2 py-1 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-center min-w-[58px]">
-                        <div class="text-[9px] font-black text-[#4D63C7]">[.]</div>
-                        <div id="p2-sk3-label" class="font-jua text-[11px] text-[#4A3222]">소금·후추 비</div>
-                        <div id="p2-cd-sp2" class="hidden absolute inset-0 rounded-xl bg-[#4A3222]/80 text-white font-jua text-xs flex items-center justify-center">0.0</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 캐릭터 & 펫 선택 로비 화면 (중앙 캐릭터 + 양옆 캐릭터/펫/상점 + 하단 중앙 대전 버튼) -->
-        <div id="start-screen" class="absolute inset-0 bg-[#FAF3E8] flex flex-col justify-between p-2.5 sm:p-4 z-20 overflow-hidden select-none">
-            <!-- 배경 장식 원근 조리대 & 빛무리 -->
-            <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[#FFFDF8]/75 blur-2xl"></div>
-                <div class="absolute bottom-0 inset-x-0 h-[34%] bg-gradient-to-t from-[#EAD8C0]/75 to-transparent"></div>
-            </div>
-
-            <!-- 1. 상단 바: 계정 정보 & 대전 모드 -->
-            <div class="relative z-30 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <!-- 좌상단 내 계정 레벨 / 코인 -->
-                <div class="bg-[#FFFDF9]/95 border-2 border-[#DEC7A8] rounded-2xl px-3 py-1.5 flex items-center gap-3 shadow-xs">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-[#FFE28A] border-2 border-[#8C6232] flex items-center justify-center shrink-0">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-                                <path d="M3 17L5 8L10 12L12 6L14 12L19 8L21 17H3Z" fill="#F7B731" stroke="#5C3A21" stroke-width="2" stroke-linejoin="round"/>
-                                <rect x="4" y="18" width="16" height="2.5" rx="1.2" fill="#5C3A21"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <span id="acc-level-text" class="font-jua text-sm sm:text-base text-[#5C3A21] leading-none">내 계정 Lv.1</span>
-                                <span id="acc-rank-title" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#FFE28A] text-[#5C3A21]">견습 제빵사</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 mt-1">
-                                <div class="w-24 sm:w-32 h-1.5 bg-[#E8D8C3] rounded-full overflow-hidden">
-                                    <div id="acc-exp-bar" class="h-full bg-[#E08A3C] rounded-full transition-all duration-200" style="width: 0%;"></div>
+            <div class="flex-1 overflow-y-auto my-3 pr-1">
+                <div class="max-w-4xl mx-auto space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <!-- 캐릭터 뽑기 -->
+                        <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#E6C5CA] p-4 shadow-xs flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="font-jua text-lg text-[#B83B4D]">브런치 캐릭터 뽑기</span>
+                                    <span id="shop-char-count" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#FDE4E8] text-[#B83B4D]">보유 0 / 0</span>
                                 </div>
-                                <span id="acc-exp-text" class="text-[10px] font-bold text-[#8C6A4E]">EXP 0 / 100</span>
+                                <p id="shop-char-gacha-desc" class="text-xs font-bold text-[#7D5A44]"></p>
+                                <div id="shop-char-preview" class="grid grid-cols-4 gap-2 mt-3"></div>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="h-6 w-px bg-[#E5D3BC]"></div>
-
-                    <div class="flex items-center gap-1.5 bg-[#FAF3E8] border border-[#D4B475] rounded-xl px-2.5 py-1">
-                        <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
-                            <circle cx="10" cy="10" r="8" fill="#F7C948" stroke="#8C6218" stroke-width="2"/>
-                            <text x="10" y="13.5" text-anchor="middle" font-size="9" font-weight="900" fill="#6E4A0E">G</text>
-                        </svg>
-                        <span id="acc-coins-text" class="font-jua text-sm text-[#6E4A0E]">300 G</span>
-                    </div>
-                </div>
-
-                <!-- 우상단 모드 선택 & 유틸리티 -->
-                <div class="bg-[#FFFDF9]/95 border-2 border-[#DEC7A8] rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 shadow-xs">
-                    <button id="btn-mode-ai" class="mode-pill active rounded-xl px-2.5 py-1 font-jua text-xs sm:text-sm">
-                        1인용 (vs AI)
-                    </button>
-                    <button id="btn-mode-pvp" class="mode-pill rounded-xl px-2.5 py-1 font-jua text-xs sm:text-sm">
-                        2인용 (PvP)
-                    </button>
-                    <button id="btn-mode-multi" type="button" class="mode-pill rounded-xl px-2.5 py-1 font-jua text-xs sm:text-sm">
-                        코드 멀티
-                    </button>
-                    <div id="ai-diff-group" class="flex items-center bg-[#F5ECE0] border border-[#C9B199] rounded-xl p-0.5 text-[11px] font-bold">
-                        <button data-diff="easy" class="ai-diff-btn px-2 py-0.5 rounded-lg text-[#6B4D35]">쉬움</button>
-                        <button data-diff="normal" class="ai-diff-btn px-2 py-0.5 rounded-lg bg-[#FFE28A] text-[#4A2C16]">보통</button>
-                        <button data-diff="hard" class="ai-diff-btn px-2 py-0.5 rounded-lg text-[#6B4D35]">어려움</button>
-                    </div>
-                    <button id="btn-lobby-fullscreen" class="px-2 py-1 rounded-xl bg-[#FAF3E8] hover:bg-[#EFE2D0] border border-[#C9B199] text-[11px] font-bold text-[#5C3A21] transition">
-                        전체화면
-                    </button>
-                    <button id="btn-dev-mode" class="px-2.5 py-1 rounded-xl bg-[#EFE6FF] hover:bg-[#DFD0FF] border border-[#9A7AD6] text-[11px] font-black text-[#4B2F8C] transition cursor-pointer">
-                        개발자 모드 🔒
-                    </button>
-                    <button id="btn-logout" type="button" class="px-2.5 py-1 rounded-xl bg-[#FFE28A] hover:bg-[#FFD55C] border border-[#7A5236] shadow-[0_2px_0_#7A5236] text-[11px] font-black text-[#4A2C16] transition cursor-pointer" title="로그인 화면으로 돌아가기">
-                        로그아웃 ↪
-                    </button>
-                    <button id="btn-reset-progress" class="px-2 py-1 rounded-xl bg-[#FAF3E8] hover:bg-[#FDE4E8] border border-[#C9B199] text-[11px] font-bold text-[#8C5248] transition" title="계정 레벨 및 해금 상태 초기화">
-                        초기화
-                    </button>
-                </div>
-            </div>
-
-            <!-- 개발자 모드 비밀번호 입력 모달 -->
-            <div id="dev-auth-modal" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-50 select-none">
-                <form id="dev-auth-form" class="bg-[#FFFDF9] border-3 border-[#9A7AD6] rounded-3xl p-5 max-w-xs w-full shadow-2xl space-y-3.5">
-                    <div class="flex items-center justify-between gap-2 border-b border-[#E6DDF7] pb-2">
-                        <div>
-                            <h3 class="font-jua text-lg text-[#4B2F8C]">개발자 모드 인증</h3>
-                            <p class="text-[11px] font-bold text-[#7D66A8]">비밀번호 4자리를 입력하세요</p>
-                        </div>
-                        <button id="btn-close-dev-auth" type="button" class="w-7 h-7 rounded-xl bg-[#EFE6FF] hover:bg-[#DFD0FF] font-black text-xs text-[#4B2F8C] cursor-pointer">✕</button>
-                    </div>
-                    <input
-                        id="dev-password-input"
-                        type="password"
-                        inputmode="numeric"
-                        maxlength="8"
-                        placeholder="비밀번호 입력"
-                        class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F7F3FF] border-2 border-[#C3B0E8] font-jua text-center tracking-widest text-base text-[#3B2373] focus:outline-none focus:border-[#7B56C4]"
-                    />
-                    <button id="btn-submit-dev-auth" type="submit" class="w-full py-2.5 rounded-2xl bg-[#7B56C4] hover:bg-[#6A45B5] text-white font-jua text-sm shadow-[0_4px_0_#4B2F8C] active:translate-y-0.5 cursor-pointer">
-                        인증하기
-                    </button>
-                </form>
-            </div>
-
-            <!-- 개발자 모드 컨트롤 패널 -->
-            <div id="dev-panel" class="hidden relative z-30 mt-2 bg-[#FFFDF9]/98 border-2 border-[#9A7AD6] rounded-2xl p-3 shadow-md">
-                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#E6DDF7]">
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded-lg bg-[#6D48C7] text-white text-[10px] font-black">DEV MODE</span>
-                        <span class="font-jua text-sm text-[#4B2F8C]">개발자 치트 & 스토리 프리패스</span>
-                    </div>
-                    <button id="btn-close-dev-panel" type="button" class="w-6 h-6 rounded-lg bg-[#EFE6FF] hover:bg-[#DFD0FF] text-xs font-black text-[#4B2F8C] cursor-pointer">✕</button>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 mb-2">
-                    <button id="btn-dev-inf-coins" type="button" class="px-2.5 py-1 rounded-xl bg-[#FFE28A] hover:bg-[#FFD55C] border border-[#8C6232] text-[11px] font-black text-[#4A2C16] cursor-pointer">
-                        코인 무한 토글 (OFF)
-                    </button>
-                    <button id="btn-dev-add-10000g" type="button" class="px-2.5 py-1 rounded-xl bg-[#FFF6D6] hover:bg-[#FFE9A3] border border-[#C99A3E] text-[11px] font-black text-[#5C3A21] cursor-pointer">
-                        +10,000 G 지급
-                    </button>
-                    <button id="btn-dev-lvup" type="button" class="px-2.5 py-1 rounded-xl bg-[#E8F0FE] hover:bg-[#D5E3FC] border border-[#8CA2DC] text-[11px] font-black text-[#34468C] cursor-pointer">
-                        계정 레벨 +1
-                    </button>
-                    <button id="btn-dev-unlock-all" type="button" class="px-2.5 py-1 rounded-xl bg-[#E9F9EE] hover:bg-[#D4F3DE] border border-[#72B888] text-[11px] font-black text-[#2B663E] cursor-pointer">
-                        전체 캐릭터·펫 해금
-                    </button>
-                    <button id="btn-dev-story-all" type="button" class="px-2.5 py-1 rounded-xl bg-[#FDEEF2] hover:bg-[#FAD9E1] border border-[#DC889B] text-[11px] font-black text-[#9C324A] cursor-pointer">
-                        스토리 전 클리어
-                    </button>
-                    <button id="btn-dev-story-reset" type="button" class="px-2.5 py-1 rounded-xl bg-[#F2E6D6] hover:bg-[#E6D4BC] border border-[#B89B78] text-[11px] font-black text-[#5C3A21] cursor-pointer">
-                        스토리 초기화
-                    </button>
-                </div>
-                <div id="dev-chapter-toggles" class="flex flex-wrap items-center gap-1.5"></div>
-            </div>
-
-            <!-- 플로팅 알림 토스트 -->
-            <div id="upgrade-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-[#FFF6D6] border-2 border-[#E0B954] shadow-md text-xs font-bold text-[#5C3A21] flex items-center gap-3">
-                <span id="upgrade-toast-msg">알림 메시지</span>
-                <span id="upgrade-toast-sub" class="text-[11px] text-[#9E6B1E]">상세 정보</span>
-            </div>
-
-            <!-- 2. 중앙 메인 영역: 좌측(캐릭터/펫) - 가운데(선택한 캐릭터 쇼케이스) - 우측(상점/스킬) -->
-            <div class="relative z-20 flex-1 flex items-center justify-between min-h-0 my-1">
-                <!-- 왼쪽 사이드 메뉴 버튼 (캐릭터, 펫) -->
-                <div class="flex flex-col gap-2.5 sm:gap-3 z-30 shrink-0">
-                    <button id="dock-btn-char" class="side-dock-btn w-16 sm:w-20 py-2.5 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1">
-                        <div class="w-9 h-9 rounded-xl bg-[#FDE4E8] border border-[#E0A8B0] flex items-center justify-center">
-                            <svg width="24" height="24" viewBox="0 0 48 44" fill="none">
-                                <rect x="11" y="9" width="26" height="26" rx="5" fill="#FFF8EC" stroke="#5A3B28" stroke-width="3.2"/>
-                                <rect x="13.5" y="11.5" width="21" height="7" rx="2" fill="#E63956"/>
-                                <circle cx="19" cy="24" r="2.1" fill="#4A3222"/>
-                                <circle cx="29" cy="24" r="2.1" fill="#4A3222"/>
-                                <path d="M21.5 29Q24 31.5 26.5 29" stroke="#4A3222" stroke-width="2.2" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <span class="font-jua text-xs sm:text-sm leading-none">캐릭터</span>
-                        <span id="dock-char-sub" class="text-[10px] font-bold text-[#C74457] truncate max-w-full">식빵이</span>
-                    </button>
-
-                    <button id="dock-btn-pet" class="side-dock-btn w-16 sm:w-20 py-2.5 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1">
-                        <div class="w-9 h-9 rounded-xl bg-[#FDF4DC] border border-[#DFC178] flex items-center justify-center">
-                            <svg width="23" height="23" viewBox="0 0 32 32" fill="none">
-                                <rect x="8" y="10" width="16" height="17" rx="3" fill="#E63956" stroke="#5A3B28" stroke-width="2.2"/>
-                                <rect x="7" y="6" width="18" height="4.5" rx="1.8" fill="#FFE28A" stroke="#5A3B28" stroke-width="2.2"/>
-                                <circle cx="13" cy="18" r="1.6" fill="#FFFDF9"/>
-                                <circle cx="19" cy="18" r="1.6" fill="#FFFDF9"/>
-                            </svg>
-                        </div>
-                        <span class="font-jua text-xs sm:text-sm leading-none">펫</span>
-                        <span id="dock-pet-sub" class="text-[10px] font-bold text-[#9E6B1E] truncate max-w-full">잼돌이</span>
-                    </button>
-                </div>
-
-                <!-- 좌측 슬라이드 드로어 (캐릭터 / 펫 목록) -->
-                <div id="left-drawer" class="hidden side-drawer absolute left-20 sm:left-24 top-1/2 -translate-y-1/2 w-72 sm:w-80 max-h-[68vh] rounded-3xl p-3.5 z-40 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#EADBC8] shrink-0">
-                        <span id="left-drawer-title" class="font-jua text-base text-[#5C3A21]">내 캐릭터 · 강화</span>
-                        <button id="btn-close-left-drawer" class="w-7 h-7 rounded-xl bg-[#F2E6D6] hover:bg-[#E8D7C3] font-black text-xs text-[#5C3A21] cursor-pointer">✕</button>
-                    </div>
-                    <div id="left-drawer-body" class="overflow-y-auto space-y-2 pr-1"></div>
-                </div>
-
-                <!-- 가운데 선택한 캐릭터 & 펫 쇼케이스 -->
-                <div class="flex-1 flex flex-col items-center justify-center min-w-0 px-2">
-                    <div id="showcase-p1-card" class="relative flex flex-col items-center cursor-pointer group">
-                        <div class="flex items-center gap-1.5 bg-[#FFFDF9]/95 border-2 border-[#E6C5CA] rounded-full px-3 py-1 mb-2 shadow-2xs">
-                            <span id="sc-p1-lv" class="text-xs font-black px-2 py-0.5 rounded-full bg-[#FFE28A] text-[#5C3A21]">Lv.1</span>
-                            <span id="sc-p1-name" class="font-jua text-sm sm:text-base text-[#B83B4D]">갓 구운 식빵이</span>
+                            <button id="btn-shop-gacha-char" type="button" class="clean-btn w-full rounded-2xl py-2.5 font-jua text-base">
+                                캐릭터 뽑기 (150 G)
+                            </button>
                         </div>
 
-                        <div class="relative flex items-end justify-center h-36 sm:h-44">
-                            <div id="sc-p1-art" class="hero-float transition-transform group-hover:scale-105 drop-shadow-md"></div>
-                            <div id="sc-p1-pet" class="pet-float -ml-2 mb-2 w-11 h-11 rounded-2xl bg-[#FFFDF9]/95 border-2 border-[#DEC7A8] flex items-center justify-center shadow-xs"></div>
-                        </div>
-
-                        <!-- 원목 도마 받침대 -->
-                        <div class="w-56 sm:w-72 -mt-3 pointer-events-none">
-                            <svg viewBox="0 0 320 44" class="w-full h-auto drop-shadow-xs">
-                                <ellipse cx="160" cy="33" rx="140" ry="9" fill="rgba(74, 46, 22, 0.16)"/>
-                                <path d="M26 10 H282 L298 26 C300 30 296 33 291 33 H17 C12 33 8 30 10 26 L26 10 Z" fill="#DDA972" stroke="#6E4726" stroke-width="2.5"/>
-                                <path d="M10 27 H298 V33 C298 36 294 38 289 38 H19 C14 38 10 36 10 33 V27 Z" fill="#A6703E" stroke="#6E4726" stroke-width="2.5"/>
-                                <rect x="294" y="17" width="18" height="9" rx="4" fill="#DDA972" stroke="#6E4726" stroke-width="2.5"/>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <!-- 하단 요약 & 즉시 강화 바 -->
-                    <div class="mt-2 bg-[#FFFDF9]/95 border-2 border-[#DEC7A8] rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-center gap-2.5 shadow-2xs">
-                        <div class="text-center sm:text-left">
-                            <div id="sc-active-title" class="font-jua text-xs sm:text-sm text-[#4A3222]">Lv.1 갓 구운 식빵이</div>
-                            <div id="sc-active-stats" class="text-[11px] font-bold text-[#8C6A4E]">체력 1000 · 공격력 100% · 펫: 잼돌이</div>
-                        </div>
-                        <button id="btn-center-upgrade" type="button" class="px-3 py-1.5 rounded-xl bg-[#FFE28A] hover:bg-[#FFD55C] border-2 border-[#8C6232] font-jua text-xs sm:text-sm text-[#4A2C16] shadow-2xs transition cursor-pointer">
-                            식빵이 강화 (80G)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 오른쪽 사이드 메뉴 버튼 (상점, 스킬·조작) -->
-                <div class="flex flex-col gap-2.5 sm:gap-3 z-30 shrink-0">
-                    <button id="dock-btn-shop" class="side-dock-btn w-16 sm:w-20 py-2.5 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1">
-                        <div class="w-9 h-9 rounded-xl bg-[#FFF3D6] border border-[#E0B954] flex items-center justify-center">
-                            <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
-                                <path d="M4 10L6 5H18L20 10H4Z" fill="#E05A6D" stroke="#5A3B28" stroke-width="2" stroke-linejoin="round"/>
-                                <rect x="5" y="10" width="14" height="10" rx="2" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2"/>
-                                <rect x="10" y="13" width="4" height="7" fill="#FFE28A" stroke="#5A3B28" stroke-width="1.6"/>
-                            </svg>
-                        </div>
-                        <span class="font-jua text-xs sm:text-sm leading-none">상점</span>
-                        <span id="dock-shop-sub" class="text-[10px] font-bold text-[#B86E14] truncate max-w-full">뽑기·아이템</span>
-                    </button>
-
-                    <button id="dock-btn-guide" class="side-dock-btn w-16 sm:w-20 py-2.5 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1">
-                        <div class="w-9 h-9 rounded-xl bg-[#E8F0FE] border border-[#96A6E0] flex items-center justify-center">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                <rect x="3" y="6" width="18" height="12" rx="3" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2"/>
-                                <path d="M7 10H9M11 10H13M15 10H17M8 14H16" stroke="#5A3B28" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <span class="font-jua text-xs sm:text-sm leading-none">조작·스킬</span>
-                        <span class="text-[10px] font-bold text-[#4D63C7] truncate max-w-full">기술표</span>
-                    </button>
-                </div>
-
-                <!-- 우측 슬라이드 드로어 (스킬 & 조작 안내) -->
-                <div id="right-drawer" class="hidden side-drawer absolute right-20 sm:right-24 top-1/2 -translate-y-1/2 w-72 sm:w-80 max-h-[68vh] rounded-3xl p-3.5 z-40 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#EADBC8] shrink-0">
-                        <span id="right-drawer-title" class="font-jua text-base text-[#5C3A21]">스킬 & 조작 안내</span>
-                        <button id="btn-close-right-drawer" class="w-7 h-7 rounded-xl bg-[#F2E6D6] hover:bg-[#E8D7C3] font-black text-xs text-[#5C3A21] cursor-pointer">✕</button>
-                    </div>
-                    <div id="right-drawer-body" class="overflow-y-auto space-y-2 pr-1"></div>
-                </div>
-            </div>
-
-            <!-- 3. 가운데 아래 스토리 & 대전 시작 버튼 -->
-            <div class="relative z-30 flex flex-wrap items-center justify-center gap-3 sm:gap-4 shrink-0 pt-1 pb-0.5">
-                <button id="btn-open-story" class="clean-btn rounded-2xl px-9 sm:px-12 py-3 sm:py-3.5 font-jua text-xl sm:text-2xl flex items-center gap-2.5 shadow-md">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H11V19.5H6C4.9 19.5 4 18.6 4 17.5V5.5Z" fill="#FFFDF9" stroke="#4A2C16" stroke-width="2.2" stroke-linejoin="round"/>
-                        <path d="M20 5.5C20 4.4 19.1 3.5 18 3.5H13V19.5H18C19.1 19.5 20 18.6 20 17.5V5.5Z" fill="#FFFDF9" stroke="#4A2C16" stroke-width="2.2" stroke-linejoin="round"/>
-                        <path d="M11 5H13V19H11V5Z" fill="#E05A6D"/>
-                    </svg>
-                    <span>스토리 시작</span>
-                    <span id="story-btn-badge" class="px-2 py-0.5 rounded-full bg-[#FFFDF9]/95 border border-[#7A5236] text-xs font-black text-[#5C3A21]">0/6</span>
-                </button>
-
-                <button id="btn-start-match" class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-[#FFFDF9] hover:bg-[#F5ECE0] border-2 border-[#B89674] shadow-[0_3px_0_#8C6849] font-jua text-sm sm:text-base text-[#5C3A21] flex items-center gap-1.5 transition cursor-pointer">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 19L19 5M15 5H19V9" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M19 19L5 5M9 5H5V9" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <span>서브 PvP 대전</span>
-                </button>
-
-                <button id="btn-open-multi-room" type="button" class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-[#FFF6DC] hover:bg-[#FFE9A8] border-2 border-[#B88438] shadow-[0_3px_0_#8C6224] font-jua text-sm sm:text-base text-[#5C3A21] flex items-center gap-1.5 transition cursor-pointer">
-                    <span>입장 코드 멀티</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- 입장 코드 PvP 멀티플레이 대기실 모달 -->
-        <div id="multi-room-modal" class="hidden absolute inset-0 bg-[#3B2618]/65 backdrop-blur-xs flex items-center justify-center p-4 z-40 select-none">
-            <div class="bg-[#FFFDF9] border-3 border-[#B88438] rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
-                <div class="flex items-center justify-between gap-2 border-b border-[#EADBC8] pb-2.5">
-                    <div>
-                        <h3 class="font-jua text-xl sm:text-2xl text-[#4A2C16]">입장 코드 PvP 멀티플레이</h3>
-                        <p class="text-[11px] font-bold text-[#8C6A4E]">코드를 공유해 친구와 실시간 도마 PvP 대전을 즐기세요!</p>
-                    </div>
-                    <button id="btn-close-multi-modal" type="button" class="w-8 h-8 rounded-xl bg-[#F2E6D6] hover:bg-[#E8D7C3] font-black text-sm text-[#5C3A21] cursor-pointer">✕</button>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button id="btn-create-room-code" type="button" class="clean-btn rounded-2xl py-2.5 px-3 font-jua text-sm sm:text-base">
-                        방 만들기 & 코드 생성
-                    </button>
-                    <div class="flex items-center gap-1.5">
-                        <input
-                            id="multi-join-code-input"
-                            type="text"
-                            maxlength="6"
-                            placeholder="코드 6자리"
-                            class="w-full px-3 py-2 rounded-2xl bg-[#FAF3E8] border-2 border-[#D4B896] font-jua text-center uppercase text-sm text-[#4A3222] focus:outline-none focus:border-[#8C6232]"
-                        />
-                        <button id="btn-join-room-code" type="button" class="px-3.5 py-2.5 rounded-2xl bg-[#FFE28A] hover:bg-[#FFD55C] border-2 border-[#7A5236] font-jua text-sm text-[#4A2C16] shrink-0 cursor-pointer">
-                            입장
-                        </button>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-black text-[#6E503B]">현재 입장 코드</span>
-                        <div class="flex items-center gap-2">
-                            <span id="multi-room-code-display" class="font-jua text-lg tracking-widest px-3 py-0.5 rounded-xl bg-[#FFFDF9] border border-[#C9AE8E] text-[#B83B4D]">------</span>
-                            <button id="btn-copy-room-code" type="button" class="px-2.5 py-1 rounded-xl bg-[#FFFDF9] hover:bg-[#FFE28A] border border-[#B89674] text-[11px] font-black text-[#5C3A21] cursor-pointer">
-                                복사
+                        <!-- 펫 뽑기 -->
+                        <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#C5CEE8] p-4 shadow-xs flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="font-jua text-lg text-[#3F53AD]">동료 펫 뽑기</span>
+                                    <span id="shop-pet-count" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#E6ECFC] text-[#3F53AD]">보유 0 / 0</span>
+                                </div>
+                                <p class="text-xs font-bold text-[#7D5A44]">전투를 돕는 귀여운 주방 펫을 소환하세요! (중복 시 +80 G 환급)</p>
+                                <div id="shop-pet-preview" class="grid grid-cols-3 gap-2 mt-3"></div>
+                            </div>
+                            <button id="btn-shop-gacha-pet" type="button" class="clean-btn w-full rounded-2xl py-2.5 font-jua text-base">
+                                펫 뽑기 (120 G)
                             </button>
                         </div>
                     </div>
 
-                    <div id="multi-room-status-box" class="rounded-xl bg-[#FFFDF9] border border-[#E5D3BC] p-2.5 text-xs font-bold text-[#5C3A21] space-y-1">
-                        <div id="multi-room-role-text">상태: 대기 중 (방 생성 또는 코드 입장 필요)</div>
-                        <div id="multi-room-peer-text" class="text-[11px] text-[#7D5A44]">상대 셰프: 미접속</div>
+                    <!-- 성장 아이템 -->
+                    <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#DEC7A8] p-4 shadow-xs space-y-2.5">
+                        <div class="font-jua text-base sm:text-lg text-[#5C3A21]">주방 성장 아이템</div>
+                        <div id="shop-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 뽑기 연출 오버레이 -->
+        <div id="gacha-overlay" class="hidden fixed inset-0 bg-[#2C1A10]/75 backdrop-blur-xs flex items-center justify-center p-4 z-50 select-none">
+            <div class="bg-[#FFFDF9] border-3 border-[#8C6232] rounded-3xl p-5 sm:p-7 max-w-sm w-full shadow-2xl flex flex-col items-center text-center space-y-4 relative overflow-hidden">
+                <div id="gacha-rays" class="hidden gacha-rays-spin pointer-events-none absolute -top-16 w-64 h-64 rounded-full bg-gradient-to-tr from-[#FFE28A]/45 via-transparent to-[#FFD1DC]/45"></div>
+
+                <h3 id="gacha-stage-title" class="font-jua text-xl sm:text-2xl text-[#4A2C16] z-10">도마 위 선물 상자 도착!</h3>
+
+                <div id="gacha-anim-stage" class="relative h-36 w-full flex items-center justify-center cursor-pointer z-10">
+                    <div id="gacha-box-wrap" class="relative w-24 h-24 flex items-center justify-center">
+                        <div id="gacha-box-lid" class="absolute -top-2 w-28 h-7 rounded-xl bg-[#FFE28A] border-2.5 border-[#5A3B28] z-20"></div>
+                        <div class="w-24 h-20 mt-4 rounded-2xl bg-[#E05A6D] border-2.5 border-[#5A3B28] flex items-center justify-center">
+                            <div class="w-5 h-20 bg-[#FFE28A] border-x-2 border-[#5A3B28]"></div>
+                        </div>
+                    </div>
+
+                    <div id="gacha-reveal-unit" class="hidden absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="gacha-result-badge" class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#7A5236] text-[11px] font-black text-[#4A2C16] mb-1">NEW 획득!</span>
+                        <div id="gacha-reveal-art" class="flex items-center justify-center"></div>
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-2">
-                    <button id="btn-multi-start-battle" type="button" disabled class="clean-btn disabled:opacity-45 disabled:cursor-not-allowed rounded-2xl px-6 py-2.5 font-jua text-base sm:text-lg">
-                        멀티 PvP 시작 ▶
+                <div id="gacha-result-info" class="hidden space-y-1 z-10">
+                    <div id="gacha-result-name" class="font-jua text-lg text-[#4A3222]"></div>
+                    <p id="gacha-result-desc" class="text-xs font-bold text-[#7D5A44]"></p>
+                </div>
+
+                <div id="gacha-actions" class="hidden flex items-center gap-2.5 w-full z-10">
+                    <button id="btn-gacha-again" type="button" class="clean-btn flex-1 rounded-2xl py-2.5 font-jua text-sm">
+                        한 번 더 뽑기
+                    </button>
+                    <button id="btn-gacha-close" type="button" class="px-4 py-2.5 rounded-2xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#8C6232] font-jua text-sm text-[#4A3222] cursor-pointer">
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 대전 결과 모달 -->
+        <div id="gameover-screen" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-40 select-none">
+            <div class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
+                <div>
+                    <h2 id="winner-title" class="font-jua text-2xl sm:text-3xl text-[#4A2C16]">승리!</h2>
+                    <p id="winner-subtitle" class="text-xs sm:text-sm font-bold text-[#7D5A44] mt-1"></p>
+                </div>
+
+                <div id="reward-unlock-box" class="hidden rounded-2xl bg-[#FFF6D6] border-2 border-[#E0B954] px-3.5 py-2 text-xs font-black text-[#7A5218]">
+                    <span id="reward-unlock-names"></span>
+                </div>
+
+                <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] p-3 space-y-1">
+                    <div id="reward-badge-text" class="font-jua text-lg text-[#B83B4D]">+0 EXP · +0 G</div>
+                    <div class="flex items-center justify-center gap-2 text-xs font-bold text-[#5C3A21]">
+                        <span id="reward-acc-status"></span>
+                        <span id="reward-levelup-tag" class="hidden px-2 py-0.5 rounded-full bg-[#FFE28A] text-[#4A2C16] text-[10px] font-black">LEVEL UP!</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <button id="btn-rematch" type="button" class="clean-btn rounded-2xl px-4 py-2.5 font-jua text-sm">
+                        다시 대결
+                    </button>
+                    <button id="btn-story-next" type="button" class="hidden story-btn rounded-2xl px-4 py-2.5 font-jua text-sm">
+                        스토리 목록
+                    </button>
+                    <button id="btn-to-menu" type="button" class="px-4 py-2.5 rounded-2xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#8C6232] font-jua text-sm text-[#4A3222] cursor-pointer">
+                        로비로
                     </button>
                 </div>
             </div>
@@ -1086,6 +766,333 @@
                     <div class="w-24 sm:w-32 h-4 -mt-1 rounded-full bg-[#1C0F08]/45 blur-[2px]"></div>
                 </div>
             </div>
+
+            <!-- 하단 스토리 대화 상자 -->
+            <div class="relative z-10 max-w-4xl w-full mx-auto bg-[#FFFDF9]/96 border-3 border-[#7A5236] rounded-3xl p-4 sm:p-5 shadow-xl space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span id="dlg-speaker-name" class="font-jua text-base sm:text-xl text-[#B83B4D]">식빵이</span>
+                        <span id="dlg-location-sub" class="text-[11px] font-bold text-[#8C6A4E]">햇살 비치는 원목 도마</span>
+                    </div>
+                    <span id="dlg-step" class="text-xs font-black text-[#7D5A44]">1 / 3</span>
+                </div>
+                <p id="dlg-text" class="text-sm sm:text-base font-bold text-[#4A3222] min-h-[46px] leading-relaxed"></p>
+                <div class="flex justify-end">
+                    <button id="btn-dlg-next" type="button" class="clean-btn rounded-2xl px-5 py-2 font-jua text-sm sm:text-base">
+                        다음 ▶
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 로비 화면 (#start-screen) -->
+        <div id="start-screen" class="hidden absolute inset-0 flex flex-col justify-between p-3 sm:p-5 z-20 select-none pointer-events-none">
+            <!-- 상단 계정 바 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+                <div class="flex items-center gap-2.5 bg-[#FFFDF9]/95 border-2 border-[#C9AE8E] rounded-2xl px-3.5 py-2 shadow-sm">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="acc-lv-badge" class="px-2 py-0.5 rounded-full bg-[#FFE28A] border border-[#8C6232] text-xs font-black text-[#4A2C16]">Lv.1</span>
+                            <span id="acc-level-text" class="font-jua text-sm sm:text-base text-[#4A2C16]">토스트 마스터</span>
+                            <span id="acc-rank-title" class="px-2 py-0.5 rounded-full bg-[#FFF6D6] border border-[#DEC7A8] text-[10px] font-black text-[#5C3A21]">견습 제빵사</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="w-24 sm:w-32 h-2 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#D4BFA5]">
+                                <div id="acc-exp-bar" class="h-full bg-[#E05A6D] transition-all duration-200" style="width: 0%;"></div>
+                            </div>
+                            <span id="acc-exp-text" class="text-[10px] font-black text-[#7D5A44]">PVP EXP 0 / 100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <div class="flex items-center gap-1 bg-[#FFFDF9]/95 border-2 border-[#D4B475] rounded-2xl px-3 py-1.5 shadow-sm">
+                        <span class="text-xs font-black text-[#8C6218]">코인</span>
+                        <span id="acc-coins-text" class="font-jua text-sm sm:text-base text-[#6E4A0E]">300 G</span>
+                    </div>
+                    <button id="btn-dev-mode" type="button" class="px-2.5 py-2 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#FFE28A] border-2 border-[#B89674] text-xs font-black text-[#5C3A21] shadow-sm cursor-pointer">
+                        개발자 모드
+                    </button>
+                    <button id="btn-reset-progress" type="button" class="px-2.5 py-2 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#FDE4E8] border-2 border-[#C9AE8E] text-xs font-black text-[#7D5A44] shadow-sm cursor-pointer">
+                        초기화
+                    </button>
+                    <button id="btn-lobby-fullscreen" type="button" class="px-2.5 py-2 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#FFE28A] border-2 border-[#B89674] text-xs font-black text-[#5C3A21] shadow-sm cursor-pointer">
+                        전체화면
+                    </button>
+                    <button id="btn-logout" type="button" class="px-3 py-2 rounded-2xl bg-[#FFE28A] hover:bg-[#FFD454] border-2 border-[#7A5236] text-xs font-black text-[#4A2C16] shadow-sm cursor-pointer">
+                        로그아웃
+                    </button>
+                </div>
+            </div>
+
+            <!-- 좌측 사이드 독 & 서랍 -->
+            <div class="flex items-center gap-2 my-auto pointer-events-auto">
+                <div class="flex flex-col gap-2">
+                    <button id="dock-btn-char" type="button" class="side-dock-btn rounded-2xl px-3 py-2.5 flex flex-col items-center min-w-[78px]">
+                        <span class="font-jua text-xs sm:text-sm">캐릭터</span>
+                        <span id="dock-char-sub" class="text-[10px] font-black text-[#8C6A4E]">식빵이 Lv.1</span>
+                    </button>
+                    <button id="dock-btn-pet" type="button" class="side-dock-btn rounded-2xl px-3 py-2.5 flex flex-col items-center min-w-[78px]">
+                        <span class="font-jua text-xs sm:text-sm">동료 펫</span>
+                        <span id="dock-pet-sub" class="text-[10px] font-black text-[#8C6A4E]">잼돌이</span>
+                    </button>
+                    <button id="dock-btn-shop" type="button" class="side-dock-btn rounded-2xl px-3 py-2.5 flex flex-col items-center min-w-[78px]">
+                        <span class="font-jua text-xs sm:text-sm">상점</span>
+                        <span class="text-[10px] font-black text-[#B83B4D]">뽑기·강화</span>
+                    </button>
+                </div>
+
+                <div id="left-drawer" class="hidden side-drawer rounded-3xl p-3.5 w-64 sm:w-72 max-h-[62vh] flex flex-col">
+                    <div class="flex items-center justify-between border-b border-[#E5D3BC] pb-2 mb-2">
+                        <span id="left-drawer-title" class="font-jua text-base text-[#4A2C16]">내 캐릭터 · 강화</span>
+                        <button id="btn-close-left-drawer" type="button" class="px-2 py-0.5 rounded-lg bg-[#EFE6D8] text-xs font-black text-[#5C3A21] cursor-pointer">닫기</button>
+                    </div>
+                    <div id="left-drawer-body" class="overflow-y-auto space-y-2 pr-0.5"></div>
+                </div>
+            </div>
+
+            <!-- 중앙 선택 파이터 쇼케이스 -->
+            <div class="flex flex-col items-center justify-center my-auto pointer-events-none gap-3">
+                <div class="pointer-events-auto inline-flex items-center gap-2 bg-[#FFFDF9]/95 border-2 border-[#E6C5CA] rounded-full px-4 py-1.5 shadow-xs">
+                    <span id="sc-p1-lv" class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] text-xs font-black text-[#4A2C16]">Lv.1</span>
+                    <span id="sc-p1-name" class="font-jua text-base sm:text-xl text-[#B83B4D]">갓 구운 식빵이</span>
+                </div>
+
+                <div id="showcase-p1-card" class="pointer-events-auto flex flex-col items-center cursor-pointer transition">
+                    <div class="relative flex items-center justify-center">
+                        <div id="sc-p1-art" class="hero-float z-10"></div>
+                        <div id="sc-p1-pet" class="pet-float absolute -right-14 top-1/2 -translate-y-1/2 bg-[#FFFDF9] border-2 border-[#E2CEB4] rounded-2xl p-1.5 shadow-xs z-10"></div>
+                    </div>
+                    <div class="w-60 sm:w-72 -mt-2 pointer-events-none">
+                        <svg viewBox="0 0 320 48" class="w-full h-auto">
+                            <rect x="24" y="10" width="256" height="22" rx="5" fill="#C99663" stroke="#5C3A21" stroke-width="3"/>
+                            <rect x="24" y="29" width="256" height="8" rx="4" fill="#9E6E3E" stroke="#5C3A21" stroke-width="3"/>
+                            <rect x="278" y="17" width="24" height="10" rx="4" fill="#C99663" stroke="#5C3A21" stroke-width="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="pointer-events-auto w-full max-w-[440px] bg-[#FFFDF9]/95 border-2 border-[#DEC7A8] rounded-3xl px-4 py-3 shadow-xs flex items-center justify-between gap-3">
+                    <div class="min-w-0 text-left">
+                        <div id="sc-active-title" class="font-jua text-base sm:text-lg text-[#4A3222] truncate">Lv.1 갓 구운 식빵이</div>
+                        <div id="sc-active-stats" class="text-xs font-bold text-[#7D5A44] mt-0.5 truncate">체력 1000 · 공격력 100% · 펫: 잼돌이</div>
+                    </div>
+                    <button id="btn-center-upgrade" type="button" class="clean-btn shrink-0 rounded-2xl px-4 py-2 font-jua text-sm">
+                        식빵이 강화 (70G)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 우측 조작 가이드 독 & 서랍 -->
+            <div class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center gap-2 pointer-events-auto">
+                <div id="right-drawer" class="hidden side-drawer rounded-3xl p-3.5 w-64 sm:w-72 max-h-[62vh] overflow-y-auto space-y-2">
+                    <div class="flex items-center justify-between border-b border-[#E5D3BC] pb-2">
+                        <span class="font-jua text-base text-[#4A2C16]">조작 & 스킬 안내</span>
+                        <button id="btn-close-right-drawer" type="button" class="px-2 py-0.5 rounded-lg bg-[#EFE6D8] text-xs font-black text-[#5C3A21] cursor-pointer">닫기</button>
+                    </div>
+                    <div id="right-drawer-body"></div>
+                </div>
+                <button id="dock-btn-guide" type="button" class="side-dock-btn rounded-2xl px-3 py-2.5 flex flex-col items-center min-w-[74px]">
+                    <span class="font-jua text-xs sm:text-sm">조작법</span>
+                    <span class="text-[10px] font-black text-[#8C6A4E]">Z·X·C·V</span>
+                </button>
+            </div>
+
+            <!-- 하단 모드 선택 & 출격 바 -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 bg-[#FFFDF9]/95 border-2.5 border-[#C9AE8E] rounded-3xl px-4 py-2.5 shadow-md pointer-events-auto">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button id="btn-mode-ai" type="button" class="mode-pill active rounded-2xl px-3 py-1.5 font-jua text-xs sm:text-sm">1P AI 대전</button>
+                    <button id="btn-mode-pvp" type="button" class="mode-pill rounded-2xl px-3 py-1.5 font-jua text-xs sm:text-sm">2P 로컬 (3판2선)</button>
+                    <button id="btn-mode-multi" type="button" class="mode-pill rounded-2xl px-3 py-1.5 font-jua text-xs sm:text-sm">코드 멀티</button>
+                    <div id="ai-diff-group" class="flex items-center gap-1 bg-[#FAF3E8] border border-[#DEC7A8] rounded-xl p-0.5">
+                        <button type="button" data-diff="easy" class="ai-diff-btn px-2 py-0.5 rounded-lg text-[11px] font-black text-[#6B4D35] cursor-pointer">쉬움</button>
+                        <button type="button" data-diff="normal" class="ai-diff-btn px-2 py-0.5 rounded-lg text-[11px] font-black bg-[#FFE28A] text-[#4A2C16] cursor-pointer">보통</button>
+                        <button type="button" data-diff="hard" class="ai-diff-btn px-2 py-0.5 rounded-lg text-[11px] font-black text-[#6B4D35] cursor-pointer">어려움</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="btn-open-story" type="button" class="story-btn rounded-2xl px-3.5 py-2 font-jua text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>스토리 모험</span>
+                        <span id="story-btn-badge" class="px-1.5 py-0.5 rounded-full bg-[#FFFDF9] text-[10px] font-black text-[#8C3B4A]">0/12</span>
+                    </button>
+                    <button id="btn-start-match" type="button" class="clean-btn rounded-2xl px-5 py-2 font-jua text-sm sm:text-base">
+                        대결 시작 ▶
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 전투 중 HUD (#battle-hud) -->
+        <div id="battle-hud" class="hidden absolute inset-x-0 top-0 p-2.5 sm:p-4 z-20 pointer-events-none select-none space-y-2">
+            <div class="flex items-start justify-between gap-2 max-w-6xl mx-auto">
+                <!-- 1P 체력/궁극기 -->
+                <div class="flex-1 bg-[#FFFDF9]/92 border-2 border-[#E05A6D] rounded-2xl p-2 sm:p-2.5 shadow-sm max-w-[420px]">
+                    <div class="flex items-center justify-between gap-1.5 mb-1">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span id="p1-hud-portrait" class="shrink-0"></span>
+                            <span id="p1-name-label" class="font-jua text-xs sm:text-sm text-[#4A2C16] truncate">1P 식빵이</span>
+                            <span id="p1-lv-pill" class="px-1.5 py-0.5 rounded bg-[#FFE28A] text-[10px] font-black text-[#4A2C16]">Lv.1</span>
+                            <span id="p1-pet-pill" class="hidden sm:inline text-[10px] font-bold text-[#7D5A44]">펫: 잼돌이</span>
+                            <span id="p1-round-wins" class="hidden px-1.5 py-0.5 rounded-full bg-[#FDE4E8] text-[10px] font-black text-[#B83B4D]">0승</span>
+                        </div>
+                        <span id="p1-hp-text" class="text-[11px] font-black text-[#4A2C16] shrink-0">1000 / 1000</span>
+                    </div>
+                    <div class="w-full h-3 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#D4BFA5]">
+                        <div id="p1-hp-bar" class="h-full bg-[#E05A6D] transition-all duration-100" style="width: 100%;"></div>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1.5">
+                        <span id="p1-ult-name" class="text-[10px] font-black text-[#7A5236] truncate max-w-[140px]">궁극기 [V]</span>
+                        <div class="flex-1 h-2 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#D4BFA5]">
+                            <div id="p1-ult-bar" class="h-full bg-[#F7B731] transition-all duration-100" style="width: 0%;"></div>
+                        </div>
+                        <span id="p1-ult-text" class="text-[10px] font-black text-[#7A5236]">0%</span>
+                    </div>
+                </div>
+
+                <!-- 중앙 타이머 & 컨트롤 -->
+                <div class="flex flex-col items-center gap-1 pointer-events-auto shrink-0">
+                    <div class="bg-[#FFFDF9]/95 border-2 border-[#7A5236] rounded-2xl px-3.5 py-1 shadow-sm text-center">
+                        <div id="pvp-round-banner" class="hidden text-[9px] font-black text-[#B83B4D]"><span id="pvp-round-label">1라운드</span></div>
+                        <div id="battle-timer" class="font-jua text-lg sm:text-xl text-[#4A2C16] leading-tight">99</div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button id="btn-hud-mute" type="button" class="px-2 py-1 rounded-xl bg-[#FFFDF9]/95 border border-[#B89674] text-[10px] font-black text-[#5C3A21] cursor-pointer">소리 ON</button>
+                        <button id="btn-hud-restart" type="button" class="px-2 py-1 rounded-xl bg-[#FFFDF9]/95 border border-[#B89674] text-[10px] font-black text-[#5C3A21] cursor-pointer">재시작</button>
+                        <button id="btn-hud-menu" type="button" class="px-2 py-1 rounded-xl bg-[#FFFDF9]/95 border border-[#B89674] text-[10px] font-black text-[#5C3A21] cursor-pointer">로비</button>
+                        <button id="btn-hud-fullscreen" type="button" class="hidden sm:inline-block px-2 py-1 rounded-xl bg-[#FFFDF9]/95 border border-[#B89674] text-[10px] font-black text-[#5C3A21] cursor-pointer">화면</button>
+                        <button id="btn-hud-logout" type="button" class="px-2 py-1 rounded-xl bg-[#FFE28A] border border-[#7A5236] text-[10px] font-black text-[#4A2C16] cursor-pointer">로그아웃</button>
+                    </div>
+                </div>
+
+                <!-- 2P / AI 체력/궁극기 -->
+                <div class="flex-1 bg-[#FFFDF9]/92 border-2 border-[#5B73D6] rounded-2xl p-2 sm:p-2.5 shadow-sm max-w-[420px]">
+                    <div class="flex items-center justify-between gap-1.5 mb-1">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span id="p2-hud-portrait" class="shrink-0"></span>
+                            <span id="p2-name-label" class="font-jua text-xs sm:text-sm text-[#4A2C16] truncate">AI 계란후라이</span>
+                            <span id="p2-lv-pill" class="px-1.5 py-0.5 rounded bg-[#E6ECFC] text-[10px] font-black text-[#3F53AD]">Lv.1</span>
+                            <span id="p2-pet-pill" class="hidden sm:inline text-[10px] font-bold text-[#7D5A44]">펫: 케마 형제</span>
+                            <span id="p2-round-wins" class="hidden px-1.5 py-0.5 rounded-full bg-[#E6ECFC] text-[10px] font-black text-[#3F53AD]">0승</span>
+                        </div>
+                        <span id="p2-hp-text" class="text-[11px] font-black text-[#4A2C16] shrink-0">1000 / 1000</span>
+                    </div>
+                    <div class="w-full h-3 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#D4BFA5]">
+                        <div id="p2-hp-bar" class="h-full bg-[#5B73D6] transition-all duration-100" style="width: 100%;"></div>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1.5">
+                        <span id="p2-ult-name" class="text-[10px] font-black text-[#7A5236] truncate max-w-[140px]">궁극기 [/]</span>
+                        <div id="p2-ult-box" class="flex-1 h-2 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#D4BFA5]">
+                            <div id="p2-ult-bar" class="h-full bg-[#6F94E0] transition-all duration-100" style="width: 0%;"></div>
+                        </div>
+                        <span id="p2-ult-text" class="text-[10px] font-black text-[#7A5236]">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 스킬 쿨타임 바 -->
+            <div class="fixed inset-x-0 bottom-2.5 flex flex-wrap items-center justify-center gap-2 px-3">
+                <div class="bg-[#FFFDF9]/92 border-2 border-[#DEC7A8] rounded-2xl px-3 py-1.5 flex items-center gap-2 shadow-sm">
+                    <div class="relative px-2 py-0.5 rounded-lg bg-[#FAF3E8] border border-[#D9C3AC] text-[11px] font-black text-[#4A2C16]">
+                        <span>[Z] <span id="p1-sk1-label">기본</span></span>
+                        <span id="p1-cd-basic" class="hidden ml-1 text-[#E05A6D]">0.0</span>
+                    </div>
+                    <div class="relative px-2 py-0.5 rounded-lg bg-[#FAF3E8] border border-[#D9C3AC] text-[11px] font-black text-[#4A2C16]">
+                        <span>[X] <span id="p1-sk2-label">특수1</span></span>
+                        <span id="p1-cd-sp1" class="hidden ml-1 text-[#E05A6D]">0.0</span>
+                    </div>
+                    <div class="relative px-2 py-0.5 rounded-lg bg-[#FAF3E8] border border-[#D9C3AC] text-[11px] font-black text-[#4A2C16]">
+                        <span>[C] <span id="p1-sk3-label">특수2</span></span>
+                        <span id="p1-cd-sp2" class="hidden ml-1 text-[#E05A6D]">0.0</span>
+                    </div>
+                    <div id="p1-sk4-box" class="hidden relative px-2 py-0.5 rounded-lg bg-[#FFF6D6] border border-[#D4B475] text-[11px] font-black text-[#7A5218]">
+                        <span>[B] <span id="p1-sk4-label">합체</span></span>
+                        <span id="p1-cd-fusion" class="hidden ml-1 text-[#E05A6D]">0.0</span>
+                    </div>
+                    <div id="p1-fusion-hud" class="hidden text-[10px] font-black text-[#B83B4D] px-1.5">
+                        <span id="p1-fusion-label">합체</span> · <span id="p1-fusion-status">[B] 합체 준비!</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex bg-[#FFFDF9]/92 border-2 border-[#DCE5F5] rounded-2xl px-3 py-1.5 items-center gap-2 shadow-sm">
+                    <div class="relative px-2 py-0.5 rounded-lg bg-[#F4F7FF] border border-[#C5CEE8] text-[11px] font-black text-[#3F53AD]">
+                        <span>[M] <span id="p2-sk1-label">기본</span></span>
+                        <span id="p2-cd-basic" class="hidden ml-1 text-[#E05A6D]">0.0</span>
+                    </div>
+                    <div class="relative px-2 py-0.5 rounded-lg bg-[#F4F7FF] border border-[#C5CEE8] text-[11px] font-black text-[#3F53AD]">
+                        <span>[,] <span id="p2-sk2-label">특수1</span></span>
+                        <span id="p2-cd-sp1" class="hidden ml-1 text-[#E05A6D]">0.0</span>
+                    </div>
+                    <div class="relative px-2 py-0.5 rounded-lg bg-[#F4F7FF] border border-[#C5CEE8] text-[11px] font-black text-[#3F53AD]">
+                        <span>[.] <span id="p2-sk3-label">특수2</span></span>
+                        <span id="p2-cd-sp2" class="hidden ml-1 text-[#E05A6D]">0.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 토스트 알림 (#upgrade-toast) -->
+        <div id="upgrade-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#FFFDF9] border-2.5 border-[#7A5236] rounded-2xl px-4 py-2 shadow-xl text-center pointer-events-none">
+            <div id="upgrade-toast-msg" class="font-jua text-sm sm:text-base text-[#4A2C16]"></div>
+            <div id="upgrade-toast-sub" class="text-[11px] font-bold text-[#7D5A44]"></div>
+        </div>
+
+        <!-- 입장 코드 멀티플레이 모달 (#multi-room-modal) -->
+        <div id="multi-room-modal" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-50 select-none">
+            <div class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-5 max-w-md w-full shadow-2xl space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-jua text-xl text-[#4A2C16]">입장 코드 PvP 멀티플레이</h3>
+                    <button id="btn-close-multi-modal" type="button" class="px-2.5 py-1 rounded-xl bg-[#EFE6D8] text-xs font-black text-[#5C3A21] cursor-pointer">닫기</button>
+                </div>
+                <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] p-3 text-center space-y-1">
+                    <div class="text-[11px] font-black text-[#7D5A44]">현재 방 코드</div>
+                    <div id="multi-room-code-display" class="font-jua text-2xl tracking-widest text-[#B83B4D]">------</div>
+                    <div id="multi-room-role-text" class="text-xs font-bold text-[#5C3A21]">상태: 대기 중 (방 생성 또는 코드 입장 필요)</div>
+                    <div id="multi-room-peer-text" class="text-xs font-bold text-[#7D5A44]">상대 셰프: 미접속</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-create-room-code" type="button" class="clean-btn flex-1 rounded-2xl py-2 font-jua text-sm">방 코드 생성</button>
+                    <button id="btn-copy-room-code" type="button" class="px-3.5 py-2 rounded-2xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#8C6232] font-jua text-xs text-[#4A2C16] cursor-pointer">복사</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input id="multi-join-code-input" type="text" maxlength="8" placeholder="입장 코드 입력" class="login-input flex-1 px-3.5 py-2 text-sm font-bold uppercase" />
+                    <button id="btn-join-room-code" type="button" class="clean-btn rounded-2xl px-4 py-2 font-jua text-sm">코드 입장</button>
+                </div>
+                <button id="btn-multi-start-battle" type="button" disabled class="clean-btn w-full rounded-2xl py-2.5 font-jua text-base disabled:opacity-50">
+                    멀티 대전 시작 ▶
+                </button>
+            </div>
+        </div>
+
+        <!-- 개발자 비밀번호 인증 모달 (#dev-auth-modal) -->
+        <div id="dev-auth-modal" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-50 select-none">
+            <form id="dev-auth-form" class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-5 max-w-xs w-full shadow-2xl space-y-3 text-center">
+                <h3 class="font-jua text-xl text-[#4A2C16]">개발자 모드 인증</h3>
+                <p class="text-xs font-bold text-[#7D5A44]">4자리 비밀번호를 입력하세요</p>
+                <input id="dev-password-input" type="password" maxlength="8" placeholder="비밀번호" class="login-input w-full px-3.5 py-2 text-center text-base font-bold" />
+                <div class="flex items-center gap-2">
+                    <button type="submit" class="clean-btn flex-1 rounded-2xl py-2 font-jua text-sm">확인</button>
+                    <button id="btn-close-dev-auth" type="button" class="px-3.5 py-2 rounded-2xl bg-[#EFE6D8] border-2 border-[#8C6232] rounded-2xl font-jua text-sm text-[#4A2C16] cursor-pointer">취소</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 개발자 제어 패널 (#dev-panel) -->
+        <div id="dev-panel" class="hidden fixed top-16 right-4 z-50 bg-[#FFFDF9] border-2.5 border-[#7A5236] rounded-3xl p-3.5 w-72 shadow-2xl space-y-2 select-none">
+            <div class="flex items-center justify-between border-b border-[#E5D3BC] pb-1.5">
+                <span class="font-jua text-sm text-[#B83B4D]">개발자 모드 패널</span>
+                <button id="btn-close-dev-panel" type="button" class="px-2 py-0.5 rounded-lg bg-[#EFE6D8] text-[10px] font-black text-[#5C3A21] cursor-pointer">닫기</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-black">
+                <button id="btn-dev-inf-coins" type="button" class="px-2 py-1.5 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-[#4A2C16] cursor-pointer">코인 무한 토글 (OFF)</button>
+                <button id="btn-dev-add-10000g" type="button" class="px-2 py-1.5 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-[#4A2C16] cursor-pointer">+10,000 G</button>
+                <button id="btn-dev-lvup" type="button" class="px-2 py-1.5 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-[#4A2C16] cursor-pointer">계정 Lv +1</button>
+                <button id="btn-dev-unlock-all" type="button" class="px-2 py-1.5 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-[#4A2C16] cursor-pointer">전체 해금</button>
+                <button id="btn-dev-story-all" type="button" class="px-2 py-1.5 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-[#4A2C16] cursor-pointer">스토리 전클리어</button>
+                <button id="btn-dev-story-reset" type="button" class="px-2 py-1.5 rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] text-[#4A2C16] cursor-pointer">스토리 초기화</button>
+            </div>
+            <div id="dev-chapter-toggles" class="flex flex-wrap gap-1 pt-1"></div>
+        </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -2628,7 +2635,6 @@ class ProgressionManager {
         const cost = this.getUpgradeCost(charId);
         if (!this.spendCoins(cost)) return { ok: false, reason: 'coins' };
         this.data.charLevels[charId] = lv + 1;
-        this.addExp(25);
         this.save();
         return { ok: true, newLevel: lv + 1, cost };
     }
@@ -2686,12 +2692,18 @@ class ProgressionManager {
     buyShopItem(itemId) {
         if (itemId === 'dough_pack') {
             if (!this.spendCoins(100)) return { ok: false, reason: 'coins' };
-            const leveledUp = this.addExp(90);
+            const curLv = this.getCharLevel(this.data.ownedChars[0] || 'bread');
+            const targetId = this.data.ownedChars[0] || 'bread';
+            if (curLv < MAX_CHAR_LEVEL) {
+                this.data.charLevels[targetId] = curLv + 1;
+            } else {
+                this.addCoins(50);
+            }
             this.save();
             return {
                 ok: true,
                 title: '특제 반죽 패키지 사용!',
-                sub: leveledUp ? `내 계정 Lv.${this.data.accountLevel} 레벨업!` : '+90 EXP 획득'
+                sub: curLv < MAX_CHAR_LEVEL ? `${CHARACTER_ROSTER[targetId].name} Lv.${curLv + 1} 강화!` : '최대 레벨 보너스 +50 G!'
             };
         }
         if (itemId === 'oven_kit') {
@@ -2784,7 +2796,7 @@ class ProgressionManager {
     grantMatchRewards(p1Won, petId) {
         const petBonus = petId === 'sugar' ? 1.15 : 1.0;
         const baseCoins = p1Won ? 110 : 40;
-        const baseExp = p1Won ? 65 : 25;
+        const baseExp = p1Won ? 75 : 35;
         const earnedCoins = Math.round(baseCoins * petBonus);
         const earnedExp = Math.round(baseExp * petBonus);
         this.addCoins(earnedCoins);
@@ -5694,6 +5706,10 @@ class MinimalBreadGame {
             this.logoutToLoginScreen();
         });
 
+        document.getElementById('dock-btn-char')?.addEventListener('click', () => {
+            this.toggleLeftDrawer('char');
+        });
+
         document.getElementById('dock-btn-pet')?.addEventListener('click', () => {
             this.toggleLeftDrawer('pet');
         });
@@ -5723,7 +5739,8 @@ class MinimalBreadGame {
         });
 
         document.getElementById('btn-shop-back')?.addEventListener('click', () => {
-            document.getElementById('shop-screen').classList.add('hidden');
+            document.getElementById('shop-screen')?.classList.add('hidden');
+            document.getElementById('start-screen')?.classList.remove('hidden');
             this.refreshAllLobbyUI();
         });
 
@@ -5751,7 +5768,8 @@ class MinimalBreadGame {
         });
 
         document.getElementById('btn-story-back')?.addEventListener('click', () => {
-            document.getElementById('story-screen').classList.add('hidden');
+            document.getElementById('story-screen')?.classList.add('hidden');
+            document.getElementById('start-screen')?.classList.remove('hidden');
             this.refreshAllLobbyUI();
         });
 
@@ -5894,40 +5912,52 @@ class MinimalBreadGame {
         const d = progression.data;
         const needExp = progression.getExpNeeded(d.accountLevel);
         const expPct = clamp((d.accountExp / Math.max(1, needExp)) * 100, 0, 100);
-        const chefLabel = d.chefName ? `${d.chefName} · ` : '';
+        const nicknameLabel = (d.chefName || '토스트 마스터').trim() || '토스트 마스터';
 
-        document.getElementById('acc-level-text').textContent = `${chefLabel}내 계정 Lv.${d.accountLevel}`;
-        document.getElementById('acc-rank-title').textContent = progression.getAccountTitle(d.accountLevel);
-        document.getElementById('acc-exp-bar').style.width = `${expPct}%`;
-        document.getElementById('acc-exp-text').textContent = `EXP ${d.accountExp} / ${needExp}`;
-        document.getElementById('acc-coins-text').textContent = d.infiniteCoins ? '∞ G' : `${d.coins} G`;
+        const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+        const setHtml = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = val;
+        };
+        setText('acc-lv-badge', `Lv.${d.accountLevel}`);
+        setText('acc-level-text', nicknameLabel);
+        setText('acc-rank-title', progression.getAccountTitle(d.accountLevel));
+        const expBar = document.getElementById('acc-exp-bar');
+        if (expBar) expBar.style.width = `${expPct}%`;
+        setText('acc-exp-text', `PVP EXP ${d.accountExp} / ${needExp}`);
+        setText('acc-coins-text', d.infiniteCoins ? '∞ G' : `${d.coins} G`);
 
         const totalCh = STORY_CHAPTERS.length;
         const clearedCount = d.storyCleared.length;
-        document.getElementById('story-btn-badge').textContent = `${clearedCount}/${totalCh}`;
+        setText('story-btn-badge', `${clearedCount}/${totalCh}`);
 
         const spec = CHARACTER_ROSTER[this.p1Choice] || CHARACTER_ROSTER.bread;
         const lv = progression.getCharLevel(spec.id);
         const bonus = progression.getCharStatBonus(lv);
         const petSpec = PET_ROSTER[d.p1Pet] || PET_ROSTER.jam;
 
-        document.getElementById('dock-char-sub').textContent = `${spec.name} Lv.${lv}`;
-        document.getElementById('dock-pet-sub').textContent = petSpec.name;
+        setText('dock-char-sub', `${spec.name} Lv.${lv}`);
+        setText('dock-pet-sub', petSpec.name);
 
-        document.getElementById('sc-p1-lv').textContent = `Lv.${lv}`;
-        document.getElementById('sc-p1-name').textContent = progression.getModifiedName(spec.id, lv, false);
-        document.getElementById('sc-p1-art').innerHTML = getCharacterSvg(spec.id, lv, 112);
-        document.getElementById('sc-p1-pet').innerHTML = petSpec.svg.replace('width="32" height="32"', 'width="32" height="32"');
+        setText('sc-p1-lv', `Lv.${lv}`);
+        setText('sc-p1-name', progression.getModifiedName(spec.id, lv, false));
+        setHtml('sc-p1-art', getCharacterSvg(spec.id, lv, 112));
+        setHtml('sc-p1-pet', petSpec.svg.replace('width="32" height="32"', 'width="32" height="32"'));
 
-        document.getElementById('sc-active-title').textContent = `Lv.${lv} ${progression.getModifiedName(spec.id, lv, false)}`;
-        document.getElementById('sc-active-stats').textContent = `체력 ${1000 + bonus.bonusHp} · 공격력 ${Math.round(bonus.dmgMult * 100)}% · 펫: ${petSpec.name}`;
+        setText('sc-active-title', `Lv.${lv} ${progression.getModifiedName(spec.id, lv, false)}`);
+        setText('sc-active-stats', `체력 ${1000 + bonus.bonusHp} · 공격력 ${Math.round(bonus.dmgMult * 100)}% · 펫: ${petSpec.name}`);
 
         const upgBtn = document.getElementById('btn-center-upgrade');
-        if (lv >= MAX_CHAR_LEVEL) {
-            upgBtn.textContent = `${spec.name} MAX Lv.${MAX_CHAR_LEVEL}`;
-        } else {
-            const cost = progression.getUpgradeCost(spec.id);
-            upgBtn.textContent = `${spec.name} 강화 (${d.infiniteCoins ? 'FREE' : `${cost}G`})`;
+        if (upgBtn) {
+            if (lv >= MAX_CHAR_LEVEL) {
+                upgBtn.textContent = `${spec.name} MAX Lv.${MAX_CHAR_LEVEL}`;
+            } else {
+                const cost = progression.getUpgradeCost(spec.id);
+                upgBtn.textContent = `${spec.name} 강화 (${d.infiniteCoins ? 'FREE' : `${cost}G`})`;
+            }
         }
 
         if (this.activeLeftDrawer === 'char') this.renderCharDrawer();
@@ -6334,6 +6364,8 @@ class MinimalBreadGame {
                 clearInterval(this._loadingInterval);
                 setTimeout(() => {
                     loadingScreen?.classList.add('hidden');
+                    document.getElementById('start-screen')?.classList.remove('hidden');
+                    this.refreshAllLobbyUI();
                 }, 220);
             }
         }, 75);
@@ -6395,7 +6427,7 @@ class MinimalBreadGame {
                 <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] p-3 flex items-center justify-between gap-2">
                     <div>
                         <div class="font-jua text-sm sm:text-base text-[#4A3222]">특제 반죽 패키지</div>
-                        <div class="text-[11px] font-bold text-[#7D5A44]">내 계정 경험치 +90 EXP 즉시 획득</div>
+                        <div class="text-[11px] font-bold text-[#7D5A44]">대표 캐릭터 레벨 +1 즉시 강화</div>
                     </div>
                     <button id="btn-buy-dough" type="button" class="clean-btn rounded-xl px-3.5 py-2 font-jua text-xs sm:text-sm shrink-0">
                         ${d.infiniteCoins ? 'FREE' : '100 G'}
