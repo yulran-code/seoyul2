@@ -378,6 +378,14 @@
         .loading-orbit-unit {
             animation: orbitBob 2.1s ease-in-out infinite;
         }
+
+        @keyframes petWaitBob {
+            0%, 100% { transform: translateY(8px); }
+            50% { transform: translateY(-10px); }
+        }
+        .pet-wait-bob {
+            animation: petWaitBob 1.25s ease-in-out infinite;
+        }
     </style>
 </head>
 <body>
@@ -1039,7 +1047,7 @@
 
         <!-- 입장 코드 멀티플레이 모달 (#multi-room-modal) -->
         <div id="multi-room-modal" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-50 select-none">
-            <div class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-5 max-w-md w-full shadow-2xl space-y-3.5">
+            <div class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-5 max-w-md w-full shadow-2xl space-y-3.5 relative overflow-hidden">
                 <div class="flex items-center justify-between">
                     <h3 class="font-jua text-xl text-[#4A2C16]">입장 코드 PvP 멀티플레이</h3>
                     <button id="btn-close-multi-modal" type="button" class="px-2.5 py-1 rounded-xl bg-[#EFE6D8] text-xs font-black text-[#5C3A21] cursor-pointer">닫기</button>
@@ -1061,6 +1069,27 @@
                 <button id="btn-multi-start-battle" type="button" disabled class="clean-btn w-full rounded-2xl py-2.5 font-jua text-base disabled:opacity-50">
                     멀티 대전 시작 ▶
                 </button>
+
+                <!-- 상대가 들어올 때까지 펫들이 떴다 내려갔다 하는 대기 로딩 화면 -->
+                <div id="multi-pet-waiting-overlay" class="hidden absolute inset-0 bg-[#FAF3E8] z-20 flex flex-col items-center justify-between p-5 text-center">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-[#FFE28A] border-2 border-[#7A5236] text-[11px] font-black text-[#4A2C16]">
+                            WAITING FOR RIVAL CHEF
+                        </span>
+                        <h4 class="font-jua text-xl text-[#4A2C16] mt-2">
+                            상대 셰프를 기다리는 중...
+                        </h4>
+                        <p id="multi-wait-code-sub" class="text-xs font-bold text-[#7D5A44] mt-0.5">
+                            방 코드 ------ 를 공유해 상대가 입장하면 시작됩니다!
+                        </p>
+                    </div>
+
+                    <div id="multi-waiting-pets-stage" class="w-full py-4 flex items-center justify-center gap-2.5 flex-wrap min-h-[96px]"></div>
+
+                    <button id="btn-cancel-multi-wait" type="button" class="px-4 py-2 rounded-2xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#8C6232] font-jua text-xs text-[#4A2C16] cursor-pointer">
+                        대기 취소
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -1425,6 +1454,56 @@ class CodeMultiplayerBridge {
             };
 
         await updateDoc(this.getRoomDocRef(this.roomCode), patch).catch(() => {});
+    }
+
+    bindRemoteFighterSync() {
+        if (!this.roomCode || !this.db || !this.userId) return;
+        const m = getBoardMetrics();
+        const midFootY = Math.round((m.minFootY + m.maxFootY) * 0.52);
+
+        if (this.unsubscribe) {
+            this.unsubscribe();
+            this.unsubscribe = null;
+        }
+
+        this.unsubscribe = onSnapshot(
+            this.getRoomDocRef(this.roomCode),
+            (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+                const prevActionCounter = this.roomState?.actionCounter || 0;
+                this.roomState = data;
+
+                if (this.game.state === 'playing' && this.game.multiMode) {
+                    const remoteData = this.role === 'host' ? data.guest : data.host;
+                    const remoteFighter = this.game.players[1];
+                    if (remoteData && remoteFighter) {
+                        if (typeof remoteData.x === 'number') {
+                            remoteFighter.x = clamp(remoteData.x, 40, WORLD_W - 80);
+                        }
+                        if (typeof remoteData.footY === 'number') {
+                            remoteFighter.footY = clamp(remoteData.footY, m.minFootY, m.maxFootY);
+                        } else {
+                            remoteFighter.footY = midFootY;
+                        }
+                        if (remoteData.facing === 1 || remoteData.facing === -1) {
+                            remoteFighter.facing = remoteData.facing;
+                        }
+                        if (typeof remoteData.hp === 'number') {
+                            remoteFighter.hp = clamp(remoteData.hp, 0, remoteFighter.maxHp);
+                        }
+                        if (typeof remoteData.ult === 'number') {
+                            remoteFighter.ult = clamp(remoteData.ult, 0, remoteFighter.maxUlt);
+                        }
+                    }
+
+                    if (data.lastAction && data.actionCounter > prevActionCounter) {
+                        this.game.applyRemoteMultiAction(data.lastAction, this.role);
+                    }
+                }
+            },
+            () => {}
+        );
     }
 }
 
@@ -5552,7 +5631,21 @@ class MinimalBreadGame {
             const inp = document.getElementById('multi-join-code-input');
             if (inp) inp.value = code;
             sfx.playDing();
-            this.showToast(`입장 코드 [${code}] 생성 완료!`, '친구에게 코드를 공유하세요');
+            this.showToast(`입장 코드 [${code}] 생성 완료!`, '상대 입장 시까지 펫들이 대기합니다');
+        });
+
+        document.getElementById('btn-join-room-code')?.addEventListener('click', async () => {
+            if (!this.multiBridge) return;
+            const inp = document.getElementById('multi-join-code-input');
+            const ok = await this.multiBridge.joinRoom(inp?.value || '');
+            if (ok) {
+                sfx.playDing();
+                this.showToast('방에 입장했습니다!', '멀티 PvP 시작을 기다리세요');
+            }
+        });
+
+        document.getElementById('btn-cancel-multi-wait')?.addEventListener('click', () => {
+            document.getElementById('multi-pet-waiting-overlay')?.classList.add('hidden');
         });
 
         document.getElementById('btn-join-room-code')?.addEventListener('click', async () => {
@@ -5820,6 +5913,9 @@ class MinimalBreadGame {
         const roleText = document.getElementById('multi-room-role-text');
         const peerText = document.getElementById('multi-room-peer-text');
         const startBtn = document.getElementById('btn-multi-start-battle');
+        const waitOverlay = document.getElementById('multi-pet-waiting-overlay');
+        const waitCodeSub = document.getElementById('multi-wait-code-sub');
+        const waitPetsStage = document.getElementById('multi-waiting-pets-stage');
 
         const code = roomData?.code || this.multiBridge?.roomCode || '------';
         if (codeDisp) codeDisp.textContent = code;
@@ -5828,6 +5924,7 @@ class MinimalBreadGame {
             if (roleText) roleText.textContent = '상태: 대기 중 (방 생성 또는 코드 입장 필요)';
             if (peerText) peerText.textContent = '상대 셰프: 미접속';
             if (startBtn) startBtn.disabled = true;
+            waitOverlay?.classList.add('hidden');
             return;
         }
 
@@ -5846,14 +5943,32 @@ class MinimalBreadGame {
             }
         }
 
+        const shouldWaitForRival = role === 'host' && !guestJoined;
+        if (waitOverlay) {
+            waitOverlay.classList.toggle('hidden', !shouldWaitForRival);
+        }
+        if (shouldWaitForRival) {
+            if (waitCodeSub) {
+                waitCodeSub.textContent = `방 코드 [${code}] 를 상대에게 알려주세요. 입장하면 바로 시작됩니다!`;
+            }
+            if (waitPetsStage && waitPetsStage.children.length === 0) {
+                waitPetsStage.innerHTML = Object.values(PET_ROSTER).map((pet, idx) => `
+                    <div class="pet-wait-bob flex flex-col items-center bg-[#FFFDF9] border-2 border-[#DEC7A8] rounded-2xl px-2.5 py-2 shadow-2xs" style="animation-delay: ${idx * 0.16}s;">
+                        ${pet.svg}
+                    </div>
+                `).join('');
+            }
+        }
+
         if (startBtn) {
-            startBtn.disabled = !(role === 'host' && guestJoined) && !this.multiBridge?.roomState;
+            startBtn.disabled = !(role === 'host' && guestJoined);
         }
     }
 
     startCodeMultiplayerBattle(roomData, role) {
         this.multiMode = true;
         this.mode = 'pvp';
+        document.getElementById('multi-pet-waiting-overlay')?.classList.add('hidden');
         document.getElementById('multi-room-modal')?.classList.add('hidden');
         document.getElementById('btn-mode-multi')?.classList.add('active');
         document.getElementById('btn-mode-pvp')?.classList.remove('active');
@@ -5877,9 +5992,11 @@ class MinimalBreadGame {
             p2Level: p2Spec.charLevel || 1,
             p2Name: `2P ${p2Spec.chefName || '도전자'}`,
             p2Pet: p2Spec.petId || 'kema',
-            p2AI: true,
+            p2AI: false,
             p2Fusion: null
         });
+
+        this.multiBridge?.bindRemoteFighterSync();
     }
 
     applyRemoteMultiAction(action, localRole) {
@@ -7307,6 +7424,12 @@ class MinimalBreadGame {
         this.pvpSeries = null;
         this.activeStoryChapterId = null;
         this.cinematics = null;
+        this.players = [];
+        this.pets = [];
+        this.beams = [];
+        this.projectiles = [];
+        this.puddles = [];
+        this.particles = [];
         this.state = 'menu';
         document.getElementById('battle-hud')?.classList.add('hidden');
         document.getElementById('gameover-screen')?.classList.add('hidden');
@@ -7324,6 +7447,12 @@ class MinimalBreadGame {
         this.pvpSeries = null;
         this.activeStoryChapterId = null;
         this.cinematics = null;
+        this.players = [];
+        this.pets = [];
+        this.beams = [];
+        this.projectiles = [];
+        this.puddles = [];
+        this.particles = [];
         this.state = 'menu';
         this.closeLeftDrawer();
         this.closeRightDrawer();
