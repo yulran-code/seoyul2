@@ -401,21 +401,21 @@
                         브런치 배틀: 식빵이의 역습
                     </h1>
                     <p class="text-sm font-bold text-[#7A624B] mt-1.5">
-                        셰프 로그인 후 주방 도마 모험에 입장하세요
+                        Google 계정으로 로그인하여 주방 도마 모험을 이어가세요
                     </p>
                 </div>
 
                 <div class="space-y-4">
                     <div>
                         <label for="login-nickname-input" class="block text-sm font-black text-[#3B2618] mb-2">
-                            로그인 이름 (닉네임)
+                            셰프 닉네임 (선택 입력 · 미입력 시 Google 이름 사용)
                         </label>
                         <input
                             id="login-nickname-input"
                             type="text"
                             maxlength="14"
                             value=""
-                            placeholder="닉네임을 입력하세요"
+                            placeholder="원하는 닉네임이 있으면 입력하세요"
                             class="login-input w-full px-4 py-3 text-base font-bold"
                         />
                         <div class="flex flex-wrap items-center gap-2 mt-2.5">
@@ -444,30 +444,22 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label for="login-password-input" class="block text-sm font-black text-[#3B2618] mb-2">
-                            비밀번호 (4자리 이상)
-                        </label>
-                        <input
-                            id="login-password-input"
-                            type="password"
-                            minlength="4"
-                            maxlength="24"
-                            placeholder="비밀번호를 4자리 이상 입력하세요"
-                            class="login-input w-full px-4 py-3 text-base font-bold placeholder:text-[#9A8E82] placeholder:font-medium"
-                        />
-                        <p id="login-password-guide" class="text-xs font-bold text-[#7A624B] mt-1.5">
-                            * 4자리 이상 입력해야 입장할 수 있습니다.
-                        </p>
-                    </div>
+                    <p id="login-status-guide" class="text-xs font-bold text-[#7A624B] text-center">
+                        * Google 계정으로 로그인하면 다른 기기에서도 진행 데이터가 자동으로 이어집니다.
+                    </p>
 
                     <button
-                        id="btn-login-submit"
+                        id="btn-google-login"
                         type="submit"
-                        class="enter-gold-btn w-full py-3.5 mt-2 font-jua text-2xl flex items-center justify-center gap-2"
+                        class="enter-gold-btn w-full py-3.5 mt-2 font-jua text-xl sm:text-2xl flex items-center justify-center gap-2.5"
                     >
-                        <span>입장</span>
-                        <span class="text-lg">▶</span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                        </svg>
+                        <span>Google 계정으로 로그인</span>
                     </button>
                 </div>
             </form>
@@ -1129,122 +1121,163 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getDatabase, ref, get, set, update, onValue, off, remove, onDisconnect } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAyRqyZFxi8WTYruxkgVEY1bSNJ8E1wLew",
+    authDomain: "brunch-battle.firebaseapp.com",
+    projectId: "brunch-battle",
+    storageBucket: "brunch-battle.firebasestorage.app",
+    messagingSenderId: "329703240111",
+    appId: "1:329703240111:web:8a5967cd63150dd53dbf5a",
+    measurementId: "G-8HFJX7XK4L",
+    databaseURL: "https://brunch-battle-default-rtdb.firebaseio.com"
+};
 
 class CloudAccountSync {
     constructor() {
-        this.appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        this.db = null;
+        this.app = null;
         this.auth = null;
-        this.userId = null;
+        this.rtdb = null;
+        this.provider = null;
+        this.user = null;
+        this.saveTimer = null;
+        this.lastSavedSig = '';
         this.ready = false;
-        this.initPromise = this.initAuth();
+        this.initFirebase();
     }
 
-    async initAuth() {
+    initFirebase() {
         try {
-            if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-            const cfg = JSON.parse(__firebase_config);
-            const app = initializeApp(cfg);
-            this.auth = getAuth(app);
-            this.db = getFirestore(app);
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                await signInWithCustomToken(this.auth, __initial_auth_token);
-            } else {
-                await signInAnonymously(this.auth);
-            }
-            this.userId = this.auth.currentUser?.uid || crypto.randomUUID();
+            this.app = initializeApp(FIREBASE_CONFIG);
+            this.auth = getAuth(this.app);
+            this.rtdb = getDatabase(this.app);
+            this.provider = new GoogleAuthProvider();
+            this.provider.setCustomParameters({ prompt: 'select_account' });
             this.ready = true;
         } catch (err) {
             this.ready = false;
         }
     }
 
-    async hashPassword(password) {
-        const raw = `${(password || '').trim()}`;
-        if (!raw) return 'guest_no_pw';
-        try {
-            if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-                const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
-                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-            }
-        } catch (e) {}
-        let h = 2166136261;
-        for (let i = 0; i < raw.length; i++) {
-            h ^= raw.charCodeAt(i);
-            h = Math.imul(h, 16777619);
+    getAccountRef(uid) {
+        return ref(this.rtdb, `brunch_battle_accounts/${uid}`);
+    }
+
+    async signInWithGoogle(customNickname, fallbackBundle) {
+        if (!this.ready || !this.auth || !this.rtdb) {
+            this.initFirebase();
         }
-        return `fnv_${(h >>> 0).toString(16)}`;
-    }
-
-    makeAccountDocId(nickname, passwordHash) {
-        const cleanNick = (nickname || '토스트 마스터').trim().toLowerCase().replace(/[^a-z0-9가-힣_-]/g, '_').slice(0, 24) || 'chef';
-        const shortHash = (passwordHash || 'default').slice(0, 16);
-        return `${cleanNick}__${shortHash}`;
-    }
-
-    getAccountDocRef(docId) {
-        return doc(this.db, 'artifacts', this.appId, 'public', 'data', 'chef_accounts', docId);
-    }
-
-    async signInAndLoad(nickname, password, fallbackData) {
-        await this.initPromise;
-        const cleanNick = (nickname || '토스트 마스터').trim() || '토스트 마스터';
-        const pwHash = await this.hashPassword(password);
-        const docId = this.makeAccountDocId(cleanNick, pwHash);
-
-        const sessionMeta = {
-            accountDocId: docId,
-            passwordHash: pwHash
-        };
-
-        if (!this.ready || !this.db || !this.userId) {
-            return { ok: true, isExisting: false, data: { ...fallbackData, chefName: cleanNick }, sessionMeta };
+        if (!this.ready || !this.auth || !this.rtdb) {
+            return { ok: false, reason: 'init_failed', data: fallbackBundle };
         }
 
         try {
-            const ref = this.getAccountDocRef(docId);
-            const snap = await getDoc(ref);
-            if (snap.exists() && snap.data()?.savePayload) {
-                const remote = snap.data().savePayload;
-                return {
-                    ok: true,
-                    isExisting: true,
-                    data: { ...remote, chefName: cleanNick },
-                    sessionMeta
+            const cred = await signInWithPopup(this.auth, this.provider);
+            const user = cred.user;
+            this.user = user;
+            const uid = user.uid;
+            const googleDisplayName = (user.displayName || '').trim();
+            const chosenNick = (customNickname || '').trim() || googleDisplayName || '토스트 마스터';
+            const sessionMeta = { uid, email: user.email || '' };
+
+            const accountRef = this.getAccountRef(uid);
+            const snap = await get(accountRef);
+
+            if (snap.exists() && snap.val()?.savePayload) {
+                const remote = snap.val().savePayload;
+                const finalNick = (customNickname || '').trim() || remote.chefName || chosenNick;
+                const merged = {
+                    ...fallbackBundle,
+                    ...remote,
+                    chefName: finalNick,
+                    charLevels: { ...fallbackBundle.charLevels, ...(remote.charLevels || {}) },
+                    ownedChars: Array.from(new Set(['bread', ...(remote.ownedChars || [])])),
+                    ownedPets: Array.from(new Set(['jam', ...(remote.ownedPets || [])])),
+                    storyCleared: Array.isArray(remote.storyCleared) ? remote.storyCleared : []
                 };
+                this.lastSavedSig = JSON.stringify(merged);
+                if (finalNick !== remote.chefName) {
+                    await set(accountRef, {
+                        uid,
+                        chefName: finalNick,
+                        email: user.email || '',
+                        updatedAt: Date.now(),
+                        savePayload: merged
+                    });
+                }
+                return { ok: true, isExisting: true, data: merged, sessionMeta };
             }
 
-            const initialPayload = { ...fallbackData, chefName: cleanNick };
-            await setDoc(ref, {
-                docId,
-                chefName: cleanNick,
-                passwordHash: pwHash,
+            const initialPayload = {
+                ...fallbackBundle,
+                chefName: chosenNick
+            };
+            await set(accountRef, {
+                uid,
+                chefName: chosenNick,
+                email: user.email || '',
                 updatedAt: Date.now(),
                 savePayload: initialPayload
             });
+            this.lastSavedSig = JSON.stringify(initialPayload);
             return { ok: true, isExisting: false, data: initialPayload, sessionMeta };
         } catch (err) {
-            return { ok: true, isExisting: false, data: { ...fallbackData, chefName: cleanNick }, sessionMeta };
+            return {
+                ok: false,
+                reason: err?.code || 'auth_error',
+                data: {
+                    ...fallbackBundle,
+                    chefName: (customNickname || '').trim() || fallbackBundle.chefName || '토스트 마스터'
+                }
+            };
         }
     }
 
-    async saveProgress(saveData, sessionMeta) {
-        await this.initPromise;
-        if (!this.ready || !this.db || !this.userId) return;
-        const cleanNick = (saveData.chefName || '토스트 마스터').trim() || '토스트 마스터';
-        const pwHash = sessionMeta?.passwordHash || (await this.hashPassword(''));
-        const docId = sessionMeta?.accountDocId || this.makeAccountDocId(cleanNick, pwHash);
+    scheduleSave(saveBundle, sessionMeta) {
+        const uid = sessionMeta?.uid || this.user?.uid;
+        if (!this.ready || !this.rtdb || !uid) return;
+        const sig = JSON.stringify(saveBundle);
+        if (sig === this.lastSavedSig) return;
+
+        clearTimeout(this.saveTimer);
+        this.saveTimer = setTimeout(() => {
+            this.saveProgressNow(saveBundle, sessionMeta);
+        }, 450);
+    }
+
+    async saveProgressNow(saveBundle, sessionMeta) {
+        const uid = sessionMeta?.uid || this.user?.uid;
+        if (!this.ready || !this.rtdb || !uid) return;
+        const sig = JSON.stringify(saveBundle);
+        if (sig === this.lastSavedSig) return;
+
         try {
-            await setDoc(this.getAccountDocRef(docId), {
-                docId,
-                chefName: cleanNick,
-                passwordHash: pwHash,
+            await set(this.getAccountRef(uid), {
+                uid,
+                chefName: saveBundle.chefName || '토스트 마스터',
+                email: sessionMeta?.email || this.user?.email || '',
                 updatedAt: Date.now(),
-                savePayload: saveData
-            }, { merge: true });
-        } catch (err) {}
+                savePayload: saveBundle
+            });
+            this.lastSavedSig = sig;
+        } catch (err) {
+            window.gameInstance?.showToast('클라우드 저장 일시 지연', '로컬에 안전하게 보관되었습니다');
+        }
+    }
+
+    resetSignature() {
+        this.lastSavedSig = '';
+    }
+
+    async signOutGoogle() {
+        clearTimeout(this.saveTimer);
+        this.resetSignature();
+        this.user = null;
+        if (this.auth) {
+            await signOut(this.auth).catch(() => {});
+        }
     }
 }
 
@@ -1253,36 +1286,31 @@ window.cloudAccountSync = new CloudAccountSync();
 class CodeMultiplayerBridge {
     constructor(game) {
         this.game = game;
-        this.appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        this.db = null;
-        this.auth = null;
-        this.userId = null;
         this.roomCode = '';
         this.role = null; // 'host' | 'guest'
-        this.unsubscribe = null;
         this.roomState = null;
+        this.roomRef = null;
+        this.roomUnsub = null;
         this.syncAcc = 0;
-        this.ready = false;
-        this.initAuth();
+        this.lastActionId = '';
+        this.battleStarted = false;
     }
 
-    async initAuth() {
-        try {
-            if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-            const cfg = JSON.parse(__firebase_config);
-            const app = initializeApp(cfg);
-            this.auth = getAuth(app);
-            this.db = getFirestore(app);
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                await signInWithCustomToken(this.auth, __initial_auth_token);
-            } else {
-                await signInAnonymously(this.auth);
-            }
-            this.userId = this.auth.currentUser?.uid || crypto.randomUUID();
-            this.ready = true;
-        } catch (err) {
-            this.ready = false;
-        }
+    getDb() {
+        return window.cloudAccountSync?.rtdb || null;
+    }
+
+    getLocalSpec() {
+        const g = this.game;
+        const charType = g.p1Choice || 'bread';
+        return {
+            uid: window.cloudAccountSync?.user?.uid || `chef_${Math.random().toString(36).slice(2, 8)}`,
+            chefName: (progression.data.chefName || '토스트 마스터').trim() || '토스트 마스터',
+            charType,
+            charLevel: progression.getCharLevel(charType),
+            petId: progression.data.p1Pet || 'jam',
+            joinedAt: Date.now()
+        };
     }
 
     generateCode() {
@@ -1294,220 +1322,266 @@ class CodeMultiplayerBridge {
         return out;
     }
 
-    getRoomDocRef(code) {
-        return doc(this.db, 'artifacts', this.appId, 'public', 'data', 'pvp_code_rooms', code);
+    cleanupRoomListeners() {
+        if (this.roomUnsub) {
+            try { this.roomUnsub(); } catch (e) {}
+            this.roomUnsub = null;
+        }
+        if (this.roomRef) {
+            try { off(this.roomRef); } catch (e) {}
+        }
+    }
+
+    async leaveRoom() {
+        const db = this.getDb();
+        const code = this.roomCode;
+        const role = this.role;
+        this.cleanupRoomListeners();
+        this.roomCode = '';
+        this.role = null;
+        this.roomState = null;
+        this.battleStarted = false;
+        this.lastActionId = '';
+
+        if (db && code) {
+            try {
+                if (role === 'host') {
+                    await remove(ref(db, `brunch_battle_rooms/${code}`));
+                } else if (role === 'guest') {
+                    await update(ref(db, `brunch_battle_rooms/${code}`), {
+                        guest: null,
+                        status: 'waiting'
+                    });
+                }
+            } catch (e) {}
+        }
+        this.game.updateMultiRoomUI(null, null);
     }
 
     async createRoom() {
-        if (!this.ready || !this.userId) {
-            await this.initAuth();
+        const db = this.getDb();
+        if (!db) {
+            this.game.showToast('실시간 서버 연결 확인 중...', '잠시 후 다시 시도해 주세요');
+            return '------';
         }
-        const code = this.generateCode();
+
+        await this.leaveRoom();
+
+        let code = this.generateCode();
+        for (let attempt = 0; attempt < 5; attempt++) {
+            const checkSnap = await get(ref(db, `brunch_battle_rooms/${code}`));
+            if (!checkSnap.exists()) break;
+            code = this.generateCode();
+        }
+
         this.roomCode = code;
         this.role = 'host';
+        this.battleStarted = false;
 
-        const p1Lv = progression.getCharLevel(this.game.p1Choice);
-        const payload = {
+        const hostSpec = this.getLocalSpec();
+        const initialRoom = {
             code,
             status: 'waiting',
             createdAt: Date.now(),
-            host: {
-                uid: this.userId,
-                chefName: progression.data.chefName || '토스트 마스터',
-                charType: this.game.p1Choice,
-                charLevel: p1Lv,
-                petId: progression.data.p1Pet || 'jam',
-                hp: 1000 + progression.getCharStatBonus(p1Lv).bonusHp,
-                maxHp: 1000 + progression.getCharStatBonus(p1Lv).bonusHp,
-                ult: 0,
-                x: 240,
-                footY: 420,
-                facing: 1
-            },
+            host: hostSpec,
             guest: null,
-            actionCounter: 0,
+            state: null,
             lastAction: null
         };
 
-        if (this.db && this.userId) {
-            await setDoc(this.getRoomDocRef(code), payload);
-            this.subscribeRoom(code);
-        } else {
-            this.roomState = payload;
-        }
-        this.game.updateMultiRoomUI(payload, this.role);
+        this.roomRef = ref(db, `brunch_battle_rooms/${code}`);
+        await set(this.roomRef, initialRoom);
+        try {
+            onDisconnect(this.roomRef).remove();
+        } catch (e) {}
+
+        this.subscribeRoom(code);
         return code;
     }
 
     async joinRoom(rawCode) {
+        const db = this.getDb();
         const code = (rawCode || '').trim().toUpperCase();
-        if (code.length < 4) {
-            this.game.showToast('4~6자리 입장 코드를 입력하세요!', '');
+        if (!code || code.length < 4) {
+            this.game.showToast('입장 코드를 입력해 주세요!', '6자리 영문·숫자 코드');
             return false;
         }
-        if (!this.ready || !this.userId) {
-            await this.initAuth();
+        if (!db) {
+            this.game.showToast('실시간 서버에 연결되지 않았습니다', '');
+            return false;
         }
+
+        const targetRef = ref(db, `brunch_battle_rooms/${code}`);
+        const snap = await get(targetRef);
+        if (!snap.exists()) {
+            this.game.showToast('존재하지 않는 방 코드입니다!', '코드를 다시 확인해 주세요');
+            return false;
+        }
+
+        const data = snap.val();
+        const guestSpec = this.getLocalSpec();
+
+        if (data.host?.uid === guestSpec.uid) {
+            this.game.showToast('본인이 만든 방에는 다른 계정으로 입장해 주세요!', '');
+            return false;
+        }
+        if (data.guest && data.guest.uid !== guestSpec.uid) {
+            this.game.showToast('이미 다른 셰프가 입장한 방입니다!', '');
+            return false;
+        }
+
+        await this.leaveRoom();
+
         this.roomCode = code;
         this.role = 'guest';
+        this.battleStarted = false;
+        this.roomRef = targetRef;
 
-        const p2Lv = progression.getCharLevel(this.game.p1Choice);
-        const guestData = {
-            uid: this.userId,
-            chefName: progression.data.chefName || '도전자',
-            charType: this.game.p1Choice,
-            charLevel: p2Lv,
-            petId: progression.data.p1Pet || 'jam',
-            hp: 1000 + progression.getCharStatBonus(p2Lv).bonusHp,
-            maxHp: 1000 + progression.getCharStatBonus(p2Lv).bonusHp,
-            ult: 0,
-            x: 960,
-            footY: 420,
-            facing: -1
-        };
+        await update(targetRef, {
+            guest: guestSpec,
+            status: 'ready'
+        });
+        try {
+            onDisconnect(ref(db, `brunch_battle_rooms/${code}/guest`)).remove();
+        } catch (e) {}
 
-        if (this.db && this.userId) {
-            await updateDoc(this.getRoomDocRef(code), {
-                guest: guestData,
-                status: 'ready'
-            });
-            this.subscribeRoom(code);
-        } else {
-            this.roomState = {
-                code,
-                status: 'ready',
-                host: { chefName: '호스트 셰프', charType: 'bread', charLevel: 1, petId: 'jam' },
-                guest: guestData
-            };
-            this.game.updateMultiRoomUI(this.roomState, this.role);
-        }
+        this.subscribeRoom(code);
         return true;
     }
 
     subscribeRoom(code) {
-        if (this.unsubscribe) {
-            this.unsubscribe();
-            this.unsubscribe = null;
-        }
-        if (!this.db || !this.userId) return;
+        const db = this.getDb();
+        if (!db) return;
+        this.cleanupRoomListeners();
 
-        this.unsubscribe = onSnapshot(
-            this.getRoomDocRef(code),
-            (snap) => {
-                if (!snap.exists()) return;
-                const data = snap.data();
-                const prevActionCounter = this.roomState?.actionCounter || 0;
-                this.roomState = data;
-                this.game.updateMultiRoomUI(data, this.role);
+        const targetRef = ref(db, `brunch_battle_rooms/${code}`);
+        this.roomRef = targetRef;
 
-                if (data.status === 'playing' && this.game.state !== 'playing') {
-                    this.game.startCodeMultiplayerBattle(data, this.role);
+        this.roomUnsub = onValue(targetRef, (snap) => {
+            if (!snap.exists()) {
+                if (this.role === 'guest') {
+                    this.game.showToast('호스트가 방을 종료했습니다', '');
                 }
-
-                if (data.lastAction && data.actionCounter > prevActionCounter) {
-                    this.game.applyRemoteMultiAction(data.lastAction, this.role);
+                this.cleanupRoomListeners();
+                this.roomCode = '';
+                this.role = null;
+                this.roomState = null;
+                this.battleStarted = false;
+                this.game.updateMultiRoomUI(null, null);
+                if (this.game.multiMode && this.game.state === 'playing') {
+                    this.game.returnToLobby();
                 }
-            },
-            () => {}
-        );
+                return;
+            }
+
+            const data = snap.val();
+            this.roomState = data;
+            this.game.updateMultiRoomUI(data, this.role);
+
+            if (data.status === 'playing' && !this.battleStarted) {
+                this.battleStarted = true;
+                this.game.startCodeMultiplayerBattle(data, this.role);
+            }
+
+            if (this.battleStarted && this.game.state === 'playing') {
+                this.applyIncomingState(data);
+            }
+        });
     }
 
     async requestStartMatch() {
-        if (!this.roomCode) return;
-        if (this.db && this.userId) {
-            await updateDoc(this.getRoomDocRef(this.roomCode), { status: 'playing' });
-        } else if (this.roomState) {
-            this.roomState.status = 'playing';
-            this.game.startCodeMultiplayerBattle(this.roomState, this.role);
+        const db = this.getDb();
+        if (!db || !this.roomCode || this.role !== 'host') return;
+        if (!this.roomState?.guest) {
+            this.game.showToast('상대 셰프가 아직 입장하지 않았습니다!', '');
+            return;
         }
-    }
 
-    async sendAction(skillName) {
-        if (!this.roomCode || !this.db || !this.userId || this.game.state !== 'playing') return;
-        const nextCounter = (this.roomState?.actionCounter || 0) + 1;
-        await updateDoc(this.getRoomDocRef(this.roomCode), {
-            actionCounter: nextCounter,
-            lastAction: {
-                fromRole: this.role,
-                skill: skillName,
-                at: Date.now()
-            }
-        }).catch(() => {});
-    }
-
-    async syncFighterState(dt, fighter) {
-        if (!this.roomCode || !this.db || !this.userId || !fighter || this.game.state !== 'playing') return;
-        this.syncAcc += dt;
-        if (this.syncAcc < 0.08) return;
-        this.syncAcc = 0;
-
-        const patch = this.role === 'host'
-            ? {
-                'host.x': Math.round(fighter.x),
-                'host.footY': Math.round(fighter.footY),
-                'host.facing': fighter.facing,
-                'host.hp': Math.round(fighter.hp),
-                'host.ult': Math.round(fighter.ult)
-            }
-            : {
-                'guest.x': Math.round(fighter.x),
-                'guest.footY': Math.round(fighter.footY),
-                'guest.facing': fighter.facing,
-                'guest.hp': Math.round(fighter.hp),
-                'guest.ult': Math.round(fighter.ult)
-            };
-
-        await updateDoc(this.getRoomDocRef(this.roomCode), patch).catch(() => {});
+        await update(ref(db, `brunch_battle_rooms/${this.roomCode}`), {
+            status: 'playing',
+            startedAt: Date.now(),
+            state: null,
+            lastAction: null
+        });
     }
 
     bindRemoteFighterSync() {
-        if (!this.roomCode || !this.db || !this.userId) return;
-        const m = getBoardMetrics();
-        const midFootY = Math.round((m.minFootY + m.maxFootY) * 0.52);
+        this.syncAcc = 0;
+        this.lastActionId = '';
+        const [, p2] = this.game.players;
+        if (p2) {
+            p2.isRemoteControlled = true;
+        }
+    }
 
-        if (this.unsubscribe) {
-            this.unsubscribe();
-            this.unsubscribe = null;
+    syncFighterState(dt, localFighter) {
+        const db = this.getDb();
+        if (!db || !this.roomCode || !this.role || !localFighter) return;
+
+        this.syncAcc += dt;
+        if (this.syncAcc < 0.065) return;
+        this.syncAcc = 0;
+
+        const payload = {
+            xRatio: clamp(localFighter.x / Math.max(1, WORLD_W), 0, 1),
+            footYRatio: clamp(localFighter.footY / Math.max(1, WORLD_H), 0, 1),
+            z: Math.round(localFighter.z || 0),
+            facing: localFighter.facing || 1,
+            hp: Math.max(0, Math.round(localFighter.hp)),
+            maxHp: Math.round(localFighter.maxHp),
+            ult: Math.round(localFighter.ult),
+            ts: Date.now()
+        };
+
+        update(ref(db, `brunch_battle_rooms/${this.roomCode}/state/${this.role}`), payload).catch(() => {});
+    }
+
+    sendAction(skill) {
+        const db = this.getDb();
+        if (!db || !this.roomCode || !this.role) return;
+
+        const actionObj = {
+            id: `${this.role}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            fromRole: this.role,
+            skill,
+            ts: Date.now()
+        };
+        update(ref(db, `brunch_battle_rooms/${this.roomCode}`), {
+            lastAction: actionObj
+        }).catch(() => {});
+    }
+
+    applyIncomingState(roomData) {
+        if (!roomData || !this.role) return;
+        const remoteRole = this.role === 'host' ? 'guest' : 'host';
+        const remoteSnap = roomData.state?.[remoteRole];
+        const [p1, p2] = this.game.players;
+
+        if (remoteSnap && p2) {
+            const targetX = clamp((remoteSnap.xRatio ?? 0.7) * WORLD_W, 20, WORLD_W - p2.w - 20);
+            const m = getBoardMetrics();
+            const targetFootY = clamp((remoteSnap.footYRatio ?? 0.65) * WORLD_H, m.minFootY, m.maxFootY);
+            p2.x += (targetX - p2.x) * 0.45;
+            p2.footY += (targetFootY - p2.footY) * 0.45;
+            p2.z = remoteSnap.z ?? p2.z;
+            if (remoteSnap.facing === 1 || remoteSnap.facing === -1) {
+                p2.facing = remoteSnap.facing;
+            }
+            if (typeof remoteSnap.hp === 'number') {
+                p2.hp = clamp(remoteSnap.hp, 0, p2.maxHp);
+            }
+            if (typeof remoteSnap.ult === 'number') {
+                p2.ult = clamp(remoteSnap.ult, 0, p2.maxUlt);
+            }
         }
 
-        this.unsubscribe = onSnapshot(
-            this.getRoomDocRef(this.roomCode),
-            (snap) => {
-                if (!snap.exists()) return;
-                const data = snap.data();
-                const prevActionCounter = this.roomState?.actionCounter || 0;
-                this.roomState = data;
-
-                if (this.game.state === 'playing' && this.game.multiMode) {
-                    const remoteData = this.role === 'host' ? data.guest : data.host;
-                    const remoteFighter = this.game.players[1];
-                    if (remoteData && remoteFighter) {
-                        if (typeof remoteData.x === 'number') {
-                            remoteFighter.x = clamp(remoteData.x, 40, WORLD_W - 80);
-                        }
-                        if (typeof remoteData.footY === 'number') {
-                            remoteFighter.footY = clamp(remoteData.footY, m.minFootY, m.maxFootY);
-                        } else {
-                            remoteFighter.footY = midFootY;
-                        }
-                        if (remoteData.facing === 1 || remoteData.facing === -1) {
-                            remoteFighter.facing = remoteData.facing;
-                        }
-                        if (typeof remoteData.hp === 'number') {
-                            remoteFighter.hp = clamp(remoteData.hp, 0, remoteFighter.maxHp);
-                        }
-                        if (typeof remoteData.ult === 'number') {
-                            remoteFighter.ult = clamp(remoteData.ult, 0, remoteFighter.maxUlt);
-                        }
-                    }
-
-                    if (data.lastAction && data.actionCounter > prevActionCounter) {
-                        this.game.applyRemoteMultiAction(data.lastAction, this.role);
-                    }
-                }
-            },
-            () => {}
-        );
+        const act = roomData.lastAction;
+        if (act && act.id && act.id !== this.lastActionId) {
+            this.lastActionId = act.id;
+            if (act.fromRole !== this.role) {
+                this.game.applyRemoteMultiAction(act, this.role);
+            }
+        }
     }
 }
 
@@ -2613,10 +2687,53 @@ class ProgressionManager {
     save() {
         try {
             this.syncInfiniteCoins();
-            localStorage.setItem(this.storageKey, JSON.stringify(this.data));
+            const bundle = this.getSaveBundle();
+            localStorage.setItem(this.storageKey, JSON.stringify(bundle));
             if (window.cloudAccountSync && this._cloudSessionMeta) {
-                window.cloudAccountSync.saveProgress(this.data, this._cloudSessionMeta);
+                window.cloudAccountSync.scheduleSave(bundle, this._cloudSessionMeta);
             }
+        } catch (e) {}
+    }
+
+    getSaveBundle() {
+        this.syncInfiniteCoins();
+        const d = this.data;
+        return {
+            chefName: d.chefName || '토스트 마스터',
+            accountLevel: d.accountLevel || 1,
+            accountExp: d.accountExp || 0,
+            accountTitle: this.getAccountTitle(d.accountLevel || 1),
+            coins: d.coins ?? 300,
+            infiniteCoins: Boolean(d.infiniteCoins),
+            ownedChars: Array.from(new Set(['bread', ...(d.ownedChars || [])])),
+            charLevels: { ...this.getDefaultData().charLevels, ...(d.charLevels || {}) },
+            ownedPets: Array.from(new Set(['jam', ...(d.ownedPets || [])])),
+            p1Pet: d.p1Pet || 'jam',
+            storyCleared: Array.isArray(d.storyCleared) ? [...d.storyCleared] : [],
+            selectedStoryPart: d.selectedStoryPart || 'part1',
+            selectedStoryChapter: d.selectedStoryChapter || 1,
+            storyFusionPartner: d.storyFusionPartner || 'auto'
+        };
+    }
+
+    applyLoadedAccountData(loaded, sessionMeta) {
+        const def = this.getDefaultData();
+        const merged = {
+            ...def,
+            ...(loaded || {}),
+            charLevels: { ...def.charLevels, ...((loaded && loaded.charLevels) || {}) },
+            ownedChars: Array.from(new Set(['bread', ...((loaded && loaded.ownedChars) || def.ownedChars)])),
+            ownedPets: Array.from(new Set(['jam', ...((loaded && loaded.ownedPets) || def.ownedPets)])),
+            storyCleared: Array.isArray(loaded?.storyCleared) ? loaded.storyCleared : []
+        };
+        if (!merged.ownedPets.includes(merged.p1Pet)) {
+            merged.p1Pet = merged.ownedPets[0] || 'jam';
+        }
+        this.data = merged;
+        this._cloudSessionMeta = sessionMeta || null;
+        this.syncInfiniteCoins();
+        try {
+            localStorage.setItem(this.storageKey, JSON.stringify(this.getSaveBundle()));
         } catch (e) {}
     }
 
@@ -4918,6 +5035,7 @@ class Fighter {
         if (this.hurtFlash > 0) this.hurtFlash = Math.max(0, this.hurtFlash - dt);
 
         if (this.inCinematics) return;
+        if (this.isRemoteControlled) return;
 
         // 잼 웅덩이 슬로우 판정
         for (const p of game.puddles) {
@@ -5644,8 +5762,13 @@ class MinimalBreadGame {
             const ok = await this.multiBridge.joinRoom(inp?.value || '');
             if (ok) {
                 sfx.playDing();
-                this.showToast('방에 입장했습니다!', '멀티 PvP 시작을 기다리세요');
+                this.showToast('방에 입장했습니다!', '방장이 멀티 대전을 시작할 때까지 대기하세요');
             }
+        });
+
+        document.getElementById('btn-cancel-multi-wait')?.addEventListener('click', async () => {
+            document.getElementById('multi-pet-waiting-overlay')?.classList.add('hidden');
+            await this.multiBridge?.leaveRoom();
         });
 
         document.getElementById('btn-cancel-multi-wait')?.addEventListener('click', () => {
@@ -6408,82 +6531,67 @@ class MinimalBreadGame {
         const loginScreen = document.getElementById('login-screen');
         const form = document.getElementById('login-form');
         const nickInput = document.getElementById('login-nickname-input');
-        const passInput = document.getElementById('login-password-input');
-        const errMsg = document.getElementById('login-error-msg');
+        const guideEl = document.getElementById('login-status-guide');
+        const submitBtn = document.getElementById('btn-google-login');
 
         if (nickInput) {
             nickInput.value = '';
         }
 
-        const showLoginError = (msg, targetEl) => {
-            if (errMsg) {
-                errMsg.textContent = msg;
-                errMsg.classList.remove('hidden');
-            }
-            if (targetEl) {
-                targetEl.classList.add('shake-anim');
-                targetEl.focus();
-                setTimeout(() => targetEl.classList.remove('shake-anim'), 300);
-            }
-            this.showToast(msg, '');
-        };
-
-        document.querySelectorAll('[data-rec-name]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const name = btn.dataset.recName || '';
-                if (nickInput) nickInput.value = name;
-                if (errMsg) errMsg.classList.add('hidden');
-                sfx.playJump();
+        document.querySelectorAll('.rec-name-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                if (nickInput) {
+                    nickInput.value = chip.dataset.recName || '';
+                    nickInput.focus();
+                }
             });
         });
 
-        nickInput?.addEventListener('input', () => {
-            if (errMsg) errMsg.classList.add('hidden');
-        });
-
-        passInput?.addEventListener('input', () => {
-            if (errMsg) errMsg.classList.add('hidden');
-        });
-
-        form?.addEventListener('submit', (e) => {
+        form?.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const chosenName = (nickInput?.value || '').trim();
-            const rawPassword = (passInput?.value || '').trim();
-            const guideEl = document.getElementById('login-password-guide');
+            const customNickname = (nickInput?.value || '').trim();
 
-            if (!chosenName) {
-                nickInput?.classList.add('shake-anim');
-                setTimeout(() => nickInput?.classList.remove('shake-anim'), 300);
-                nickInput?.focus();
-                this.showToast('닉네임을 입력하세요!', '입장하려면 로그인 이름이 필요합니다');
-                return;
-            }
-
-            if (rawPassword.length < 4) {
-                passInput?.classList.add('shake-anim');
-                setTimeout(() => passInput?.classList.remove('shake-anim'), 300);
-                if (guideEl) {
-                    guideEl.textContent = '비밀번호를 4자리 이상 입력하세요!';
-                    guideEl.classList.remove('text-[#7A624B]');
-                    guideEl.classList.add('text-[#C74457]');
-                }
-                passInput?.focus();
-                this.showToast('비밀번호를 4자리 이상 입력하세요!', `현재 ${rawPassword.length}자리 입력됨`);
-                return;
-            }
-
+            if (submitBtn) submitBtn.disabled = true;
             if (guideEl) {
-                guideEl.textContent = '* 4자리 이상 입력해야 입장할 수 있습니다.';
-                guideEl.classList.remove('text-[#C74457]');
-                guideEl.classList.add('text-[#7A624B]');
+                guideEl.textContent = 'Google 계정 인증 및 저장 데이터 확인 중...';
             }
 
-            progression.data.chefName = chosenName;
-            progression.save();
+            const fallbackBundle = {
+                ...progression.getSaveBundle(),
+                chefName: customNickname || progression.data.chefName || '토스트 마스터'
+            };
+
+            const syncRes = await window.cloudAccountSync.signInWithGoogle(customNickname, fallbackBundle);
+
+            if (!syncRes.ok) {
+                if (submitBtn) submitBtn.disabled = false;
+                const cancelled = syncRes.reason === 'auth/popup-closed-by-user' || syncRes.reason === 'auth/cancelled-popup-request';
+                if (guideEl) {
+                    guideEl.textContent = cancelled
+                        ? 'Google 로그인이 취소되었습니다. 다시 버튼을 눌러 로그인해 주세요.'
+                        : 'Google 로그인 연결에 실패했습니다. 팝업 차단 해제 후 다시 시도해 주세요.';
+                }
+                this.showToast(
+                    cancelled ? 'Google 로그인이 취소되었습니다' : 'Google 로그인에 실패했습니다',
+                    'Google 계정으로 로그인해야 입장할 수 있습니다'
+                );
+                return;
+            }
+
+            progression.applyLoadedAccountData(syncRes.data, syncRes.sessionMeta);
+            const activeName = progression.data.chefName || '토스트 마스터';
+
+            if (syncRes.isExisting) {
+                this.showToast('Google 계정 이어하기 완료!', `${activeName} 셰프의 저장 데이터를 불러왔습니다`);
+            } else {
+                this.showToast('새 셰프 계정 생성 완료!', `${activeName} 셰프님 환영합니다`);
+            }
+
+            if (submitBtn) submitBtn.disabled = false;
             this.refreshAllLobbyUI();
             sfx.playDing();
             loginScreen?.classList.add('hidden');
-            this.startLoadingScreen(chosenName);
+            this.startLoadingScreen(activeName);
         });
     }
 
@@ -7477,6 +7585,10 @@ class MinimalBreadGame {
 
     returnToLobby() {
         clearTimeout(this._pvpRoundTimer);
+        if (this.multiMode) {
+            this.multiBridge?.leaveRoom();
+            this.multiMode = false;
+        }
         this.pvpSeries = null;
         this.activeStoryChapterId = null;
         this.cinematics = null;
@@ -7500,6 +7612,22 @@ class MinimalBreadGame {
         clearTimeout(this._pvpRoundTimer);
         clearInterval(this._loadingInterval);
         clearTimeout(this.gachaTimer);
+        if (this.multiMode || this.multiBridge?.roomCode) {
+            this.multiBridge?.leaveRoom();
+            this.multiMode = false;
+        }
+        if (window.cloudAccountSync) {
+            const meta = progression._cloudSessionMeta;
+            const bundle = progression.getSaveBundle();
+            if (meta) {
+                window.cloudAccountSync.saveProgressNow(bundle, meta).finally(() => {
+                    window.cloudAccountSync.signOutGoogle();
+                });
+            } else {
+                window.cloudAccountSync.signOutGoogle();
+            }
+        }
+        progression._cloudSessionMeta = null;
         this.pvpSeries = null;
         this.activeStoryChapterId = null;
         this.cinematics = null;
@@ -7524,8 +7652,10 @@ class MinimalBreadGame {
         document.getElementById('gacha-overlay')?.classList.add('hidden');
         document.getElementById('loading-screen')?.classList.add('hidden');
 
-        const passInput = document.getElementById('login-password-input');
-        if (passInput) passInput.value = '';
+        const guideEl = document.getElementById('login-status-guide');
+        if (guideEl) {
+            guideEl.textContent = '* Google 계정으로 로그인하면 다른 기기에서도 진행 데이터가 자동으로 이어집니다.';
+        }
         document.getElementById('login-screen')?.classList.remove('hidden');
         sfx.playJump();
     }
