@@ -412,14 +412,14 @@
                         브런치 배틀: 식빵이의 역습
                     </h1>
                     <p class="text-sm font-bold text-[#7A624B] mt-1.5">
-                        Google 계정으로 로그인하여 주방 도마 모험을 이어가세요
+                        일반 로그인 또는 Google 계정으로 주방 도마 모험을 이어가세요
                     </p>
                 </div>
 
                 <div class="space-y-4">
                     <div>
                         <label for="login-nickname-input" class="block text-sm font-black text-[#3B2618] mb-2">
-                            셰프 닉네임 (선택 입력 · 미입력 시 Google 이름 사용)
+                            셰프 닉네임 (선택 입력 · 미입력 시 기본/Google 이름 사용)
                         </label>
                         <input
                             id="login-nickname-input"
@@ -455,23 +455,47 @@
                         </div>
                     </div>
 
+                    <div>
+                        <label for="login-password-input" class="block text-sm font-black text-[#3B2618] mb-2">
+                            비밀번호 (일반 로그인용)
+                        </label>
+                        <input
+                            id="login-password-input"
+                            type="password"
+                            maxlength="20"
+                            value=""
+                            placeholder="아무 비밀번호나 입력하세요"
+                            class="login-input w-full px-4 py-3 text-base font-bold"
+                        />
+                    </div>
+
                     <p id="login-status-guide" class="text-xs font-bold text-[#7A624B] text-center">
-                        * Google 계정으로 로그인하면 다른 기기에서도 진행 데이터가 자동으로 이어집니다.
+                        * 일반 로그인은 비밀번호에 아무거나 입력해도 바로 입장할 수 있습니다.
                     </p>
 
-                    <button
-                        id="btn-google-login"
-                        type="submit"
-                        class="enter-gold-btn w-full py-3.5 mt-2 font-jua text-xl sm:text-2xl flex items-center justify-center gap-2.5"
-                    >
-                        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                        </svg>
-                        <span>Google 계정으로 로그인</span>
-                    </button>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+                        <button
+                            id="btn-normal-login"
+                            type="button"
+                            class="enter-gold-btn w-full py-3.5 font-jua text-lg sm:text-xl flex items-center justify-center gap-2"
+                        >
+                            <span>🔑 일반 로그인</span>
+                        </button>
+
+                        <button
+                            id="btn-google-login"
+                            type="submit"
+                            class="enter-gold-btn w-full py-3.5 font-jua text-lg sm:text-xl flex items-center justify-center gap-2"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                            </svg>
+                            <span>Google 로그인</span>
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
@@ -5671,168 +5695,168 @@ class MinimalBreadGame {
             });
         });
 
+        document.getElementById('btn-normal-login')?.addEventListener('click', () => {
+            const rawNick = (document.getElementById('login-nickname-input')?.value || '').trim();
+
+            progression.load();
+            const finalNick = rawNick || progression.data.chefName || '토스트 마스터';
+            progression.data.chefName = finalNick;
+            progression._cloudSessionMeta = null;
+            progression.save();
+            this.startLoadingSequence(finalNick, true);
+        });
+
         document.getElementById('login-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const rawNick = (document.getElementById('login-nickname-input')?.value || '').trim();
             const btn = document.getElementById('btn-google-login');
-            const guide = document.getElementById('login-status-guide');
-            const nick = document.getElementById('login-nickname-input')?.value || '';
             if (btn) btn.disabled = true;
-            if (guide) {
-                guide.textContent = 'Google 계정 인증 중... 팝업 창에서 계정을 선택해 주세요.';
-                guide.className = 'text-xs font-bold text-[#B83B4D] text-center';
-            }
 
-            const res = await window.cloudAccountSync.signInWithGoogle(nick, progression.getSaveBundle());
+            progression.load();
+            const fallback = progression.getSaveBundle();
+            const res = window.cloudAccountSync
+                ? await window.cloudAccountSync.signInWithGoogle(rawNick, fallback)
+                : { ok: false, data: { ...fallback, chefName: rawNick || fallback.chefName || '토스트 마스터' } };
+
+            progression.applyLoadedAccountData(res.data, res.sessionMeta || null);
             if (btn) btn.disabled = false;
 
-            if (res.ok) {
-                progression.applyLoadedAccountData(res.data, res.sessionMeta);
-                this.startLoadingSequence(progression.data.chefName, res.isExisting);
-            } else {
-                const reasonText = res.reason === 'auth/unauthorized-domain'
-                    ? '현재 도메인이 Firebase 승인된 도메인에 등록되지 않았습니다.'
-                    : `팝업 차단을 해제한 뒤 다시 시도해 주세요. (${res.reason})`;
-                if (guide) {
-                    guide.textContent = `로그인 실패: ${reasonText}`;
-                    guide.className = 'text-xs font-black text-[#E05A6D] text-center';
-                }
-            }
+            const finalNick = progression.data.chefName || '토스트 마스터';
+            this.startLoadingSequence(finalNick, Boolean(res.isExisting));
         });
 
-        const openDevAuth = () => {
-            if (progression.data.devMode) {
-                document.getElementById('dev-panel')?.classList.toggle('hidden');
-                this.renderDevPanel();
-                return;
-            }
-            document.getElementById('dev-password-input').value = '';
-            document.getElementById('dev-auth-modal')?.classList.remove('hidden');
-        };
-        document.getElementById('btn-login-dev-mode')?.addEventListener('click', openDevAuth);
-        document.getElementById('btn-dev-mode')?.addEventListener('click', openDevAuth);
-        document.getElementById('btn-close-dev-auth')?.addEventListener('click', () => {
-            document.getElementById('dev-auth-modal')?.classList.add('hidden');
-        });
+        document.getElementById('btn-login-dev-mode')?.addEventListener('click', () => this.openDevAuth());
+        document.getElementById('btn-dev-mode')?.addEventListener('click', () => this.openDevAuth());
 
         document.getElementById('dev-auth-form')?.addEventListener('submit', (e) => {
             e.preventDefault();
-            const pw = document.getElementById('dev-password-input')?.value || '';
-            if (pw === '4869') {
+            const pw = (document.getElementById('dev-password-input')?.value || '').trim();
+            if (pw === '1234' || pw === '0000' || pw === '9999') {
                 progression.data.devMode = true;
                 progression.save();
                 document.getElementById('dev-auth-modal')?.classList.add('hidden');
-                if (this.state === 'login') {
-                    this.setScreen('lobby');
-                }
                 document.getElementById('dev-panel')?.classList.remove('hidden');
-                this.renderDevPanel();
+                this.refreshDevPanel();
                 this.refreshLobbyUI();
-                this.showToast('개발자 모드 활성화!', '');
+                this.showToast('개발자 모드 활성화!', '모든 콘텐츠와 제어가 열렸습니다');
             } else {
-                this.showToast('비밀번호가 일치하지 않습니다!', '');
+                this.showToast('비밀번호가 일치하지 않습니다', '힌트: 1234');
             }
+        });
+
+        document.getElementById('btn-close-dev-auth')?.addEventListener('click', () => {
+            document.getElementById('dev-auth-modal')?.classList.add('hidden');
         });
 
         document.getElementById('btn-close-dev-panel')?.addEventListener('click', () => {
             document.getElementById('dev-panel')?.classList.add('hidden');
         });
+
         document.getElementById('btn-dev-inf-coins')?.addEventListener('click', () => {
-            progression.toggleInfiniteCoins();
-            this.renderDevPanel();
+            const on = progression.toggleInfiniteCoins();
+            this.refreshDevPanel();
             this.refreshLobbyUI();
+            this.showToast(`코인 무한 ${on ? 'ON' : 'OFF'}`, '');
         });
+
         document.getElementById('btn-dev-add-10000g')?.addEventListener('click', () => {
             progression.addCoins(10000);
             progression.save();
             this.refreshLobbyUI();
+            this.showToast('+10,000 G 지급 완료!', '');
         });
+
         document.getElementById('btn-dev-lvup')?.addEventListener('click', () => {
             progression.data.accountLevel += 1;
             progression.save();
             this.refreshLobbyUI();
-        });
-        document.getElementById('btn-dev-unlock-all')?.addEventListener('click', () => {
-            progression.unlockAllRoster();
-            this.renderDevPanel();
-            this.refreshLobbyUI();
-            this.showToast('모든 캐릭터·펫·스토리 해금 완료!', '');
-        });
-        document.getElementById('btn-dev-story-all')?.addEventListener('click', () => {
-            progression.setAllStoryCleared(true);
-            this.renderDevPanel();
-            this.refreshLobbyUI();
-        });
-        document.getElementById('btn-dev-story-reset')?.addEventListener('click', () => {
-            progression.setAllStoryCleared(false);
-            this.renderDevPanel();
-            this.refreshLobbyUI();
+            this.showToast(`계정 Lv.${progression.data.accountLevel} 달성!`, '');
         });
 
-        document.getElementById('btn-logout')?.addEventListener('click', () => this.logoutUser());
-        document.getElementById('btn-hud-logout')?.addEventListener('click', () => this.logoutUser());
+        document.getElementById('btn-dev-unlock-all')?.addEventListener('click', () => {
+            progression.unlockAllRoster();
+            this.refreshDevPanel();
+            this.refreshLobbyUI();
+            this.showToast('전체 캐릭터 · 펫 · 스토리 해금 완료!', '');
+        });
+
+        document.getElementById('btn-dev-story-all')?.addEventListener('click', () => {
+            progression.setAllStoryCleared(true);
+            this.refreshDevPanel();
+            this.refreshLobbyUI();
+            this.showToast('스토리 1~12장 전체 클리어 처리!', '');
+        });
+
+        document.getElementById('btn-dev-story-reset')?.addEventListener('click', () => {
+            progression.setAllStoryCleared(false);
+            this.refreshDevPanel();
+            this.refreshLobbyUI();
+            this.showToast('스토리 진행도 초기화 완료', '');
+        });
 
         document.getElementById('btn-reset-progress')?.addEventListener('click', () => {
             progression.reset();
             this.p1Choice = 'bread';
             this.refreshLobbyUI();
-            this.showToast('계정 데이터가 초기화되었습니다', '');
+            this.showToast('진행 데이터가 초기화되었습니다', '');
         });
 
-        const toggleFullscreen = () => {
+        const toggleFull = () => {
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen?.().catch(() => {});
             } else {
                 document.exitFullscreen?.().catch(() => {});
             }
         };
-        document.getElementById('btn-lobby-fullscreen')?.addEventListener('click', toggleFullscreen);
-        document.getElementById('btn-hud-fullscreen')?.addEventListener('click', toggleFullscreen);
+        document.getElementById('btn-lobby-fullscreen')?.addEventListener('click', toggleFull);
+        document.getElementById('btn-hud-fullscreen')?.addEventListener('click', toggleFull);
 
-        document.getElementById('dock-btn-char')?.addEventListener('click', () => {
-            this.leftDrawerTab = this.leftDrawerTab === 'char' ? null : 'char';
-            this.renderLeftDrawer();
-        });
-        document.getElementById('dock-btn-pet')?.addEventListener('click', () => {
-            if (!progression.isStoryChapterCleared(1) && !progression.data.devMode) return;
-            if (!this.hasAnyPet()) {
-                this.leftDrawerTab = null;
-                this.renderLeftDrawer();
-                this.showToast('아직 획득한 동료 펫이 없습니다!', '스토리 1장 클리어 또는 상점 뽑기로 펫을 얻어보세요');
-                return;
-            }
-            this.leftDrawerTab = this.leftDrawerTab === 'pet' ? null : 'pet';
-            this.renderLeftDrawer();
-        });
-        document.getElementById('dock-btn-shop')?.addEventListener('click', () => {
-            if (!progression.isStoryChapterCleared(1) && !progression.data.devMode) return;
-            this.setScreen('shop');
-        });
+        const doLogout = async () => {
+            if (this.multiMode) await this.multiBridge.leaveRoom();
+            if (window.cloudAccountSync) await window.cloudAccountSync.signOutGoogle();
+            this.returnToLobby(false);
+            this.setScreen('login');
+            this.showToast('로그아웃되었습니다', '');
+        };
+        document.getElementById('btn-logout')?.addEventListener('click', doLogout);
+        document.getElementById('btn-hud-logout')?.addEventListener('click', doLogout);
+
+        document.getElementById('dock-btn-char')?.addEventListener('click', () => this.toggleLeftDrawer('char'));
+        document.getElementById('dock-btn-pet')?.addEventListener('click', () => this.toggleLeftDrawer('pet'));
+        document.getElementById('dock-btn-shop')?.addEventListener('click', () => this.setScreen('shop'));
         document.getElementById('btn-close-left-drawer')?.addEventListener('click', () => {
             this.leftDrawerTab = null;
-            this.renderLeftDrawer();
+            document.getElementById('left-drawer')?.classList.add('hidden');
+            this.refreshLobbyUI();
         });
 
         document.getElementById('dock-btn-guide')?.addEventListener('click', () => {
             this.rightDrawerOpen = !this.rightDrawerOpen;
-            this.renderRightDrawer();
+            document.getElementById('right-drawer')?.classList.toggle('hidden', !this.rightDrawerOpen);
+            document.getElementById('dock-btn-guide')?.classList.toggle('active', this.rightDrawerOpen);
+            if (this.rightDrawerOpen) this.renderRightDrawer();
         });
         document.getElementById('btn-close-right-drawer')?.addEventListener('click', () => {
             this.rightDrawerOpen = false;
-            this.renderRightDrawer();
+            document.getElementById('right-drawer')?.classList.add('hidden');
+            document.getElementById('dock-btn-guide')?.classList.remove('active');
         });
 
+        document.getElementById('showcase-p1-card')?.addEventListener('click', () => this.toggleLeftDrawer('char'));
         document.getElementById('btn-center-upgrade')?.addEventListener('click', () => {
-            const res = progression.upgradeCharacter(this.p1Choice);
+            const activeId = this.p1Choice || 'bread';
+            const res = progression.upgradeCharacter(activeId);
             if (res.ok) {
                 sfx.playDing();
+                const evo = getEvolutionMilestoneText(activeId, res.newLevel);
+                this.showToast(`${CHARACTER_ROSTER[activeId].name} Lv.${res.newLevel} 강화 성공!`, evo || `-${res.cost} G`);
                 this.refreshLobbyUI();
-                this.showToast(`${CHARACTER_ROSTER[this.p1Choice].name} Lv.${res.newLevel} 강화 성공!`, getEvolutionMilestoneText(this.p1Choice, res.newLevel));
             } else if (res.reason === 'locked_ch1') {
-                this.showToast('스토리 1장 클리어 후 식빵이 강화가 해금됩니다!', '');
+                this.showToast('스토리 챕터 1을 클리어하면 강화가 해금됩니다!', '');
             } else if (res.reason === 'coins') {
-                this.showToast('코인이 부족합니다!', '');
+                this.showToast('코인이 부족합니다!', `필요 코인: ${progression.getUpgradeCost(activeId)} G`);
             } else if (res.reason === 'max') {
-                this.showToast('이미 최고 레벨(Lv.10)입니다!', '');
+                this.showToast('이미 최대 레벨(Lv.10)입니다!', '');
             }
         });
 
@@ -5848,9 +5872,8 @@ class MinimalBreadGame {
         });
         document.getElementById('btn-mode-multi')?.addEventListener('click', () => {
             this.mode = 'multi';
-            this.multiMode = true;
-            this.refreshLobbyUI();
             document.getElementById('multi-room-modal')?.classList.remove('hidden');
+            this.updateMultiRoomUI(this.multiBridge.roomState, this.multiBridge.role);
         });
 
         document.querySelectorAll('.ai-diff-btn').forEach(btn => {
@@ -5860,66 +5883,55 @@ class MinimalBreadGame {
             });
         });
 
-        document.getElementById('btn-start-match')?.addEventListener('click', () => {
-            if (!progression.isStoryChapterCleared(1)) {
-                this.startStoryChapter(1);
-                return;
-            }
-            if (this.mode === 'multi') {
-                document.getElementById('multi-room-modal')?.classList.remove('hidden');
-                return;
-            }
-            this.storyChapterId = null;
-            this.pvpRound = 1;
-            this.pvpWins = [0, 0];
-            this.startMatch();
-        });
-
         document.getElementById('btn-open-story')?.addEventListener('click', () => this.setScreen('story'));
         document.getElementById('btn-story-back')?.addEventListener('click', () => this.setScreen('lobby'));
         document.getElementById('btn-story-launch')?.addEventListener('click', () => {
-            this.startStoryChapter(progression.data.selectedStoryChapter || 1);
+            const chId = progression.data.selectedStoryChapter || 1;
+            this.startStoryParkour(chId);
         });
 
+        document.getElementById('btn-start-match')?.addEventListener('click', () => this.startSelectedMatch());
+
         document.getElementById('btn-shop-back')?.addEventListener('click', () => this.setScreen('lobby'));
-        document.getElementById('btn-shop-gacha-char')?.addEventListener('click', () => this.runGachaAnimation('char'));
-        document.getElementById('btn-shop-gacha-pet')?.addEventListener('click', () => this.runGachaAnimation('pet'));
-        document.getElementById('btn-gacha-again')?.addEventListener('click', () => this.runGachaAnimation(this.lastGachaKind));
+        document.getElementById('btn-shop-gacha-char')?.addEventListener('click', () => this.openGachaOverlay('char'));
+        document.getElementById('btn-shop-gacha-pet')?.addEventListener('click', () => this.openGachaOverlay('pet'));
+        document.getElementById('btn-gacha-again')?.addEventListener('click', () => this.openGachaOverlay(this.lastGachaKind));
         document.getElementById('btn-gacha-close')?.addEventListener('click', () => {
             document.getElementById('gacha-overlay')?.classList.add('hidden');
             this.renderShopScreen();
+            this.refreshLobbyUI();
         });
 
-        document.getElementById('btn-dlg-next')?.addEventListener('click', () => this.advanceStoryDialogue());
-        document.getElementById('btn-dlg-skip')?.addEventListener('click', () => this.finishStoryDialogue());
-        document.getElementById('btn-spotlight-next')?.addEventListener('click', () => this.advanceLobbySpotlight());
-        window.addEventListener('resize', () => {
-            if (this.hasActiveSpotlight()) this.positionLobbySpotlight();
+        document.getElementById('btn-dlg-next')?.addEventListener('click', () => this.advanceDialogue());
+        document.getElementById('btn-dlg-skip')?.addEventListener('click', () => {
+            this.dialogueIdx = this.dialogueQueue.length;
+            this.advanceDialogue();
         });
 
-        document.getElementById('btn-parkour-restart')?.addEventListener('click', () => {
-            if (this.parkourStage?.chapter) {
-                this.startParkourStage(this.parkourStage.chapter);
-            }
-        });
-        document.getElementById('btn-parkour-exit')?.addEventListener('click', () => {
-            this.parkourStage = null;
-            this.setScreen('story');
-        });
+        document.getElementById('btn-spotlight-next')?.addEventListener('click', () => this.advanceSpotlight());
 
-        document.getElementById('btn-hud-mute')?.addEventListener('click', (e) => {
+        document.getElementById('btn-hud-mute')?.addEventListener('click', () => {
             sfx.muted = !sfx.muted;
-            e.target.textContent = sfx.muted ? '소리 OFF' : '소리 ON';
+            const btn = document.getElementById('btn-hud-mute');
+            if (btn) btn.textContent = sfx.muted ? '소리 OFF' : '소리 ON';
         });
         document.getElementById('btn-hud-restart')?.addEventListener('click', () => {
             if (this.storyChapterId) {
                 const ch = STORY_CHAPTERS.find(c => c.id === this.storyChapterId);
                 if (ch) this.startStoryBattle(ch);
             } else {
-                this.startMatch();
+                this.startSelectedMatch();
             }
         });
         document.getElementById('btn-hud-menu')?.addEventListener('click', () => this.returnToLobby());
+
+        document.getElementById('btn-parkour-restart')?.addEventListener('click', () => {
+            if (this.storyChapterId) this.startStoryParkour(this.storyChapterId);
+        });
+        document.getElementById('btn-parkour-exit')?.addEventListener('click', () => {
+            this.parkourStage = null;
+            this.setScreen('story');
+        });
 
         document.getElementById('btn-rematch')?.addEventListener('click', () => {
             document.getElementById('gameover-screen')?.classList.add('hidden');
@@ -5927,18 +5939,22 @@ class MinimalBreadGame {
                 const ch = STORY_CHAPTERS.find(c => c.id === this.storyChapterId);
                 if (ch) this.startStoryBattle(ch);
             } else {
-                this.pvpRound = 1;
-                this.pvpWins = [0, 0];
-                this.startMatch();
+                this.startSelectedMatch();
             }
         });
         document.getElementById('btn-story-next')?.addEventListener('click', () => {
             document.getElementById('gameover-screen')?.classList.add('hidden');
+            this.returnToLobby(false);
             this.setScreen('story');
         });
         document.getElementById('btn-to-menu')?.addEventListener('click', () => {
             document.getElementById('gameover-screen')?.classList.add('hidden');
-            this.returnToLobby();
+            const shouldSpotlight = Boolean(this._pendingCh1Spotlight);
+            this._pendingCh1Spotlight = false;
+            this.returnToLobby(true);
+            if (shouldSpotlight) {
+                this.triggerChapterOneUnlockSpotlight();
+            }
         });
 
         document.getElementById('btn-close-multi-modal')?.addEventListener('click', () => {
@@ -5947,66 +5963,65 @@ class MinimalBreadGame {
         document.getElementById('btn-create-room-code')?.addEventListener('click', async () => {
             const code = await this.multiBridge.createRoom();
             if (code && code !== '------') {
-                document.getElementById('multi-wait-code-sub').textContent = `방 코드 ${code} 를 공유해 상대가 입장하면 시작됩니다!`;
-                this.renderWaitingPets();
-                document.getElementById('multi-pet-waiting-overlay')?.classList.remove('hidden');
+                this.showToast(`방 코드 생성: ${code}`, '상대 셰프에게 코드를 공유하세요!');
             }
-        });
-        document.getElementById('btn-cancel-multi-wait')?.addEventListener('click', async () => {
-            document.getElementById('multi-pet-waiting-overlay')?.classList.add('hidden');
-            await this.multiBridge.leaveRoom();
         });
         document.getElementById('btn-copy-room-code')?.addEventListener('click', () => {
             const code = this.multiBridge.roomCode;
             if (!code) return;
-            const temp = document.createElement('input');
-            temp.value = code;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
             this.showToast(`방 코드 [${code}] 복사 완료!`, '');
         });
         document.getElementById('btn-join-room-code')?.addEventListener('click', async () => {
-            const code = document.getElementById('multi-join-code-input')?.value || '';
-            await this.multiBridge.joinRoom(code);
+            const val = document.getElementById('multi-join-code-input')?.value || '';
+            const ok = await this.multiBridge.joinRoom(val);
+            if (ok) this.showToast('방에 입장했습니다!', '호스트가 시작할 때까지 대기합니다');
         });
         document.getElementById('btn-multi-start-battle')?.addEventListener('click', () => {
             this.multiBridge.requestStartMatch();
         });
+        document.getElementById('btn-cancel-multi-wait')?.addEventListener('click', async () => {
+            await this.multiBridge.leaveRoom();
+        });
 
         window.addEventListener('keydown', (e) => {
-            if (this.hasActiveSpotlight()) {
-                if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
+            this.keys[e.code] = true;
+
+            if (!document.getElementById('story-dialogue-overlay')?.classList.contains('hidden')) {
+                if (e.code === 'Enter' || e.code === 'Space') {
                     e.preventDefault();
-                    if (!e.repeat) this.advanceLobbySpotlight();
+                    this.advanceDialogue();
                 }
                 return;
             }
 
-            const dlgOverlay = document.getElementById('story-dialogue-overlay');
-            if (dlgOverlay && !dlgOverlay.classList.contains('hidden')) {
-                if (e.code === 'Enter' || e.code === 'NumpadEnter') {
+            if (!document.getElementById('lobby-spotlight-overlay')?.classList.contains('hidden')) {
+                if (e.code === 'Enter' || e.code === 'Space') {
                     e.preventDefault();
-                    if (!e.repeat) this.advanceStoryDialogue();
+                    this.advanceSpotlight();
                 }
                 return;
             }
 
             if (this.state === 'parkour' && this.parkourStage) {
-                if (!e.repeat && (e.code === 'KeyW' || e.code === 'Space' || e.code === 'ArrowUp')) {
+                if (e.code === 'KeyW' || e.code === 'Space' || e.code === 'ArrowUp') {
                     e.preventDefault();
                     this.parkourStage.jump();
-                }
-                if (!e.repeat && (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyZ')) {
+                } else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyZ') {
                     e.preventDefault();
                     this.parkourStage.dash();
                 }
+                return;
             }
 
-            if (this.state === 'playing' && !e.repeat) {
+            if (this.state === 'playing' && this.players.length >= 2) {
                 const [p1, p2] = this.players;
-                if (p1) {
+                if (p1 && !p1.isAI) {
                     if (e.code === 'KeyZ') {
                         p1.useBasic(this);
                         if (this.multiMode) this.multiBridge.sendAction('basic');
@@ -6031,8 +6046,6 @@ class MinimalBreadGame {
                     else if (e.code === 'Slash') p2.useUltimate(this);
                 }
             }
-
-            this.keys[e.code] = true;
         });
 
         window.addEventListener('keyup', (e) => {
@@ -6040,107 +6053,128 @@ class MinimalBreadGame {
         });
     }
 
-    async logoutUser() {
-        await this.multiBridge.leaveRoom();
-        await window.cloudAccountSync.signOutGoogle();
-        progression.data.devMode = false;
-        document.getElementById('dev-panel')?.classList.add('hidden');
-        this.setScreen('login');
-        this.showToast('로그아웃되었습니다', '');
-    }
-
     startLoadingSequence(chefName, isExisting) {
         this.setScreen('loading');
-        document.getElementById('loading-chef-greeting').textContent =
-            `${chefName} 셰프님, ${isExisting ? '기존 주방 데이터를 불러왔어요!' : '식빵이와 동료들이 도마에 모이고 있어요!'}`;
+        const greet = document.getElementById('loading-chef-greeting');
+        if (greet) {
+            greet.textContent = isExisting
+                ? `${chefName} 셰프님 어서 오세요! 도마 위 주방 데이터를 불러오고 있어요!`
+                : `${chefName} 셰프님 환영합니다! 식빵이와 동료들이 도마에 모이고 있어요!`;
+        }
 
-        document.getElementById('load-char-egg').innerHTML = getCharacterSvg('egg', 2, 48);
-        document.getElementById('load-char-milk').innerHTML = getCharacterSvg('milk', 2, 42);
-        document.getElementById('load-char-sausage').innerHTML = getCharacterSvg('sausage', 2, 42);
-        document.getElementById('load-char-waffle').innerHTML = getCharacterSvg('waffle', 2, 48);
-        document.getElementById('load-char-bread-closeup').innerHTML = getCharacterSvg('bread', progression.getCharLevel('bread'), 96);
+        const setArt = (id, html) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = html;
+        };
+        setArt('load-char-bread-closeup', getCharacterSvg('bread', progression.getCharLevel('bread'), 96));
+        setArt('load-char-egg', getCharacterSvg('egg', 1, 52));
+        setArt('load-char-milk', getCharacterSvg('milk', 1, 48));
+        setArt('load-char-sausage', getCharacterSvg('sausage', 1, 48));
+        setArt('load-char-waffle', getCharacterSvg('waffle', 1, 52));
 
-        let pct = 0;
         const bar = document.getElementById('loading-progress-bar');
-        const txt = document.getElementById('loading-percent-text');
+        const pct = document.getElementById('loading-percent-text');
         const lbl = document.getElementById('loading-status-label');
-        const steps = ['도마 원목 다듬는 중...', '딸기잼과 버터 준비 중...', '주방 친구들 입장 완료!'];
+        const steps = [
+            { p: 28, text: '원목 도마 결 다듬는 중...' },
+            { p: 64, text: '딸기잼과 버터 스틱 준비 중...' },
+            { p: 100, text: '브런치 배틀 입장 완료!' }
+        ];
 
-        clearInterval(this._loadTimer);
-        this._loadTimer = setInterval(() => {
-            pct = Math.min(100, pct + 14);
-            if (bar) bar.style.width = `${pct}%`;
-            if (txt) txt.textContent = `${pct}%`;
-            if (lbl) lbl.textContent = steps[Math.min(2, Math.floor(pct / 38))];
-            if (pct >= 100) {
-                clearInterval(this._loadTimer);
-                progression.ensureChapterOneClearedOnExit();
+        let cur = 0;
+        clearInterval(this._loadInterval);
+        this._loadInterval = setInterval(() => {
+            cur = Math.min(100, cur + 8);
+            if (bar) bar.style.width = `${cur}%`;
+            if (pct) pct.textContent = `${cur}%`;
+            const step = steps.find(s => cur <= s.p) || steps[steps.length - 1];
+            if (lbl) lbl.textContent = step.text;
+
+            if (cur >= 100) {
+                clearInterval(this._loadInterval);
                 setTimeout(() => this.setScreen('lobby'), 180);
             }
-        }, 70);
+        }, 55);
     }
 
     refreshLobbyUI() {
-        const d = progression.data;
-        const lv = d.accountLevel;
-        const need = progression.getExpNeeded(lv);
-        const hasPet = this.hasAnyPet();
-
-        document.getElementById('acc-lv-badge').textContent = `Lv.${lv}`;
-        document.getElementById('acc-level-text').textContent = d.chefName || '토스트 마스터';
-        document.getElementById('acc-rank-title').textContent = progression.getAccountTitle(lv);
-        document.getElementById('acc-exp-bar').style.width = `${Math.min(100, Math.round((d.accountExp / need) * 100))}%`;
-        document.getElementById('acc-exp-text').textContent = `PVP EXP ${d.accountExp} / ${need}`;
-        document.getElementById('acc-coins-text').textContent = d.infiniteCoins ? '∞ G' : `${d.coins} G`;
-
         const activeId = this.p1Choice || 'bread';
         const activeSpec = CHARACTER_ROSTER[activeId] || CHARACTER_ROSTER.bread;
         const activeLv = progression.getCharLevel(activeId);
-        const petSpec = hasPet && d.p1Pet ? PET_ROSTER[d.p1Pet] : null;
         const bonus = progression.getCharStatBonus(activeLv);
 
-        const ch1Unlocked = progression.isStoryChapterCleared(1) || Boolean(d.devMode);
-        document.getElementById('dock-btn-pet')?.classList.toggle('hidden', !ch1Unlocked || !hasPet);
-        document.getElementById('dock-btn-shop')?.classList.toggle('hidden', !ch1Unlocked);
-        if ((!ch1Unlocked || !hasPet) && this.leftDrawerTab === 'pet') {
-            this.leftDrawerTab = null;
-        }
-        document.getElementById('dock-char-sub').textContent = `${activeSpec.name} Lv.${activeLv}`;
-        document.getElementById('dock-pet-sub').textContent = petSpec ? petSpec.name : '없음';
-        document.getElementById('sc-p1-lv').textContent = `Lv.${activeLv}`;
-        document.getElementById('sc-p1-name').textContent = progression.getModifiedName(activeId, activeLv, false);
-        document.getElementById('sc-p1-art').innerHTML = getCharacterSvg(activeId, activeLv, 96);
-        const scPetEl = document.getElementById('sc-p1-pet');
-        if (scPetEl) {
-            scPetEl.innerHTML = petSpec ? petSpec.svg : '';
-            scPetEl.classList.toggle('hidden', !petSpec);
-        }
+        const lvBadge = document.getElementById('acc-lv-badge');
+        if (lvBadge) lvBadge.textContent = `Lv.${progression.data.accountLevel}`;
+        const lvText = document.getElementById('acc-level-text');
+        if (lvText) lvText.textContent = progression.data.chefName || '토스트 마스터';
+        const rankTitle = document.getElementById('acc-rank-title');
+        if (rankTitle) rankTitle.textContent = progression.getAccountTitle();
 
-        document.getElementById('sc-active-title').textContent = `Lv.${activeLv} ${progression.getModifiedName(activeId, activeLv, false)}`;
-        document.getElementById('sc-active-stats').textContent =
-            `체력 ${1000 + bonus.bonusHp} · 공격력 ${Math.round(bonus.dmgMult * 100)}% · 펫: ${petSpec ? petSpec.name : '없음'}`;
+        const needed = progression.getExpNeeded(progression.data.accountLevel);
+        const expBar = document.getElementById('acc-exp-bar');
+        if (expBar) expBar.style.width = `${clamp((progression.data.accountExp / Math.max(1, needed)) * 100, 0, 100)}%`;
+        const expText = document.getElementById('acc-exp-text');
+        if (expText) expText.textContent = `PVP EXP ${progression.data.accountExp} / ${needed}`;
 
-        const upBtn = document.getElementById('btn-center-upgrade');
-        if (upBtn) {
-            if (activeId === 'bread' && !progression.isBreadUpgradeUnlocked()) {
-                upBtn.classList.add('hidden');
+        const coinsText = document.getElementById('acc-coins-text');
+        if (coinsText) coinsText.textContent = progression.data.infiniteCoins ? '∞ G' : `${progression.data.coins.toLocaleString()} G`;
+
+        const ch1Cleared = progression.isStoryChapterCleared(1) || progression.data.devMode;
+        const hasPets = progression.data.devMode || progression.data.ownedPets.length > 0;
+
+        document.getElementById('dock-btn-pet')?.classList.toggle('hidden', !(ch1Cleared && hasPets));
+        document.getElementById('dock-btn-shop')?.classList.toggle('hidden', !ch1Cleared);
+        document.getElementById('lobby-mode-buttons')?.classList.toggle('hidden', !ch1Cleared);
+
+        const dockCharSub = document.getElementById('dock-char-sub');
+        if (dockCharSub) dockCharSub.textContent = `${activeSpec.name} Lv.${activeLv}`;
+
+        const petSpec = progression.data.p1Pet ? PET_ROSTER[progression.data.p1Pet] : null;
+        const dockPetSub = document.getElementById('dock-pet-sub');
+        if (dockPetSub) dockPetSub.textContent = petSpec ? petSpec.name : '없음';
+
+        document.getElementById('dock-btn-char')?.classList.toggle('active', this.leftDrawerTab === 'char');
+        document.getElementById('dock-btn-pet')?.classList.toggle('active', this.leftDrawerTab === 'pet');
+
+        const scLv = document.getElementById('sc-p1-lv');
+        if (scLv) scLv.textContent = `Lv.${activeLv}`;
+        const scName = document.getElementById('sc-p1-name');
+        if (scName) scName.textContent = progression.getModifiedName(activeId, activeLv, false);
+        const scArt = document.getElementById('sc-p1-art');
+        if (scArt) scArt.innerHTML = getCharacterSvg(activeId, activeLv, 108);
+
+        const scPet = document.getElementById('sc-p1-pet');
+        if (scPet) {
+            if (petSpec) {
+                scPet.innerHTML = petSpec.svg;
+                scPet.classList.remove('hidden');
             } else {
-                upBtn.classList.remove('hidden');
-                upBtn.textContent = activeLv >= MAX_CHAR_LEVEL
-                    ? '최고 레벨 (MAX)'
-                    : `${activeSpec.name} 강화 (${progression.getUpgradeCost(activeId)}G)`;
+                scPet.innerHTML = '';
+                scPet.classList.add('hidden');
             }
         }
 
-        document.getElementById('story-btn-badge').textContent = `${d.storyCleared.length}/12`;
+        const scActiveTitle = document.getElementById('sc-active-title');
+        if (scActiveTitle) scActiveTitle.textContent = `Lv.${activeLv} ${progression.getModifiedName(activeId, activeLv, false)}`;
+        const scActiveStats = document.getElementById('sc-active-stats');
+        if (scActiveStats) {
+            scActiveStats.textContent = `체력 ${1000 + bonus.bonusHp} · 공격력 ${Math.round(bonus.dmgMult * 100)}% · 펫: ${petSpec ? petSpec.name : '없음'}`;
+        }
 
-        const ch1Cleared = progression.isStoryChapterCleared(1);
-        document.getElementById('lobby-mode-buttons')?.classList.toggle('hidden', !ch1Cleared);
+        const upgBtn = document.getElementById('btn-center-upgrade');
+        if (upgBtn) {
+            if (activeId === 'bread' && !progression.isBreadUpgradeUnlocked() && !progression.data.devMode) {
+                upgBtn.textContent = '챕터1 해금 필요';
+            } else if (activeLv >= MAX_CHAR_LEVEL) {
+                upgBtn.textContent = 'MAX 레벨';
+            } else {
+                upgBtn.textContent = `강화 (${progression.getUpgradeCost(activeId)} G)`;
+            }
+        }
 
         document.getElementById('btn-mode-ai')?.classList.toggle('active', this.mode === 'ai');
         document.getElementById('btn-mode-pvp')?.classList.toggle('active', this.mode === 'pvp');
         document.getElementById('btn-mode-multi')?.classList.toggle('active', this.mode === 'multi');
-        document.getElementById('ai-diff-group')?.classList.toggle('hidden', this.mode !== 'ai');
 
         document.querySelectorAll('.ai-diff-btn').forEach(btn => {
             const active = btn.dataset.diff === this.aiDifficulty;
@@ -6149,193 +6183,233 @@ class MinimalBreadGame {
             btn.classList.toggle('text-[#6B4D35]', !active);
         });
 
+        const storyBadge = document.getElementById('story-btn-badge');
+        if (storyBadge) storyBadge.textContent = `${progression.data.storyCleared.length}/${STORY_CHAPTERS.length}`;
+
         if (this.leftDrawerTab) this.renderLeftDrawer();
     }
 
-    hasAnyPet() {
-        if (progression.data.devMode) return true;
-        return Array.isArray(progression.data.ownedPets) && progression.data.ownedPets.length > 0;
+    toggleLeftDrawer(tab) {
+        if (this.leftDrawerTab === tab) {
+            this.leftDrawerTab = null;
+            document.getElementById('left-drawer')?.classList.add('hidden');
+        } else {
+            this.leftDrawerTab = tab;
+            document.getElementById('left-drawer')?.classList.remove('hidden');
+            this.renderLeftDrawer();
+        }
+        this.refreshLobbyUI();
     }
 
     renderLeftDrawer() {
-        const drawer = document.getElementById('left-drawer');
-        const body = document.getElementById('left-drawer-body');
-        const title = document.getElementById('left-drawer-title');
-        document.getElementById('dock-btn-char')?.classList.toggle('active', this.leftDrawerTab === 'char');
-        document.getElementById('dock-btn-pet')?.classList.toggle('active', this.leftDrawerTab === 'pet');
-
-        if (!this.leftDrawerTab || (this.leftDrawerTab === 'pet' && !this.hasAnyPet())) {
-            this.leftDrawerTab = null;
-            drawer?.classList.add('hidden');
-            return;
-        }
-        drawer?.classList.remove('hidden');
-        body.innerHTML = '';
+        const titleEl = document.getElementById('left-drawer-title');
+        const bodyEl = document.getElementById('left-drawer-body');
+        if (!titleEl || !bodyEl) return;
 
         if (this.leftDrawerTab === 'char') {
-            title.textContent = '내 캐릭터 · 강화';
-            Object.values(CHARACTER_ROSTER).forEach(spec => {
+            titleEl.textContent = '내 캐릭터 · 강화';
+            bodyEl.innerHTML = Object.values(CHARACTER_ROSTER).map(spec => {
                 const unlocked = progression.isCharUnlocked(spec.id);
                 const lv = progression.getCharLevel(spec.id);
-                const card = document.createElement('div');
-                card.className = `char-card rounded-2xl p-2.5 flex items-center justify-between gap-2 ${this.p1Choice === spec.id ? 'selected-p1' : ''} ${!unlocked ? 'locked' : ''}`;
+                const selected = this.p1Choice === spec.id;
+                const cost = progression.getUpgradeCost(spec.id);
+                const breadLocked = spec.id === 'bread' && !progression.isBreadUpgradeUnlocked() && !progression.data.devMode;
 
-                const canUpgrade = unlocked && !(spec.id === 'bread' && !progression.isBreadUpgradeUnlocked());
-                card.innerHTML = `
-                    <div class="flex items-center gap-2 min-w-0">
-                        <div class="shrink-0">${getCharacterSvg(spec.id, lv, 36)}</div>
-                        <div class="min-w-0">
-                            <div class="font-jua text-xs sm:text-sm text-[#4A2C16] truncate">${spec.name} ${unlocked ? `Lv.${lv}` : '(미보유)'}</div>
-                            <div class="text-[10px] font-bold text-[#7D5A44] truncate">${spec.role}</div>
+                return `
+                    <div data-pick-char="${spec.id}" class="char-card ${selected ? 'selected-p1' : ''} ${!unlocked ? 'locked' : ''} rounded-2xl p-2.5 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="shrink-0">${getCharacterSvg(spec.id, lv, 38)}</div>
+                            <div class="min-w-0">
+                                <div class="font-jua text-xs sm:text-sm text-[#4A2C16] truncate">${spec.name} ${unlocked ? `Lv.${lv}` : '(미보유)'}</div>
+                                <div class="text-[10px] font-bold text-[#7D5A44] truncate">${spec.role}</div>
+                            </div>
                         </div>
+                        ${unlocked ? `
+                            <button type="button" data-upg-char="${spec.id}" class="clean-btn shrink-0 rounded-xl px-2.5 py-1 font-jua text-[11px]">
+                                ${breadLocked ? 'CH.1' : (lv >= MAX_CHAR_LEVEL ? 'MAX' : `${cost}G`)}
+                            </button>
+                        ` : `<span class="text-[10px] font-black text-[#8C6A4E]">잠금</span>`}
                     </div>
-                    ${canUpgrade ? `<button type="button" class="drawer-up-btn px-2 py-1 rounded-xl bg-[#FFE28A] border border-[#7A5236] text-[10px] font-black text-[#4A2C16] shrink-0">${lv >= MAX_CHAR_LEVEL ? 'MAX' : `${progression.getUpgradeCost(spec.id)}G`}</button>` : ''}
                 `;
+            }).join('');
 
-                card.addEventListener('click', (e) => {
-                    if (e.target.closest('.drawer-up-btn')) {
-                        const res = progression.upgradeCharacter(spec.id);
-                        if (res.ok) {
-                            sfx.playDing();
-                            this.refreshLobbyUI();
-                        } else if (res.reason === 'coins') {
-                            this.showToast('코인이 부족합니다!', '');
-                        }
+            bodyEl.querySelectorAll('[data-pick-char]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('[data-upg-char]')) return;
+                    const cid = el.dataset.pickChar;
+                    if (!progression.isCharUnlocked(cid)) {
+                        this.showToast('아직 영입하지 않은 캐릭터입니다!', '스토리 또는 상점에서 획득하세요');
                         return;
                     }
-                    if (!unlocked) {
-                        this.showToast('상점 뽑기 또는 스토리 클리어로 획득하세요!', '');
-                        return;
-                    }
-                    this.p1Choice = spec.id;
+                    this.p1Choice = cid;
                     this.refreshLobbyUI();
                 });
-                body.appendChild(card);
+            });
+
+            bodyEl.querySelectorAll('[data-upg-char]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const cid = btn.dataset.upgChar;
+                    const res = progression.upgradeCharacter(cid);
+                    if (res.ok) {
+                        sfx.playDing();
+                        this.showToast(`${CHARACTER_ROSTER[cid].name} Lv.${res.newLevel} 강화!`, getEvolutionMilestoneText(cid, res.newLevel));
+                        this.refreshLobbyUI();
+                    } else if (res.reason === 'locked_ch1') {
+                        this.showToast('스토리 챕터 1 클리어 후 강화 가능합니다!', '');
+                    } else if (res.reason === 'coins') {
+                        this.showToast('코인이 부족합니다!', '');
+                    }
+                });
             });
         } else if (this.leftDrawerTab === 'pet') {
-            title.textContent = '동료 펫 선택';
-            Object.values(PET_ROSTER).forEach(pet => {
+            titleEl.textContent = '동료 펫 선택';
+            bodyEl.innerHTML = Object.values(PET_ROSTER).map(pet => {
                 const unlocked = progression.isPetUnlocked(pet.id);
                 const selected = progression.data.p1Pet === pet.id;
-                const card = document.createElement('div');
-                card.className = `pet-card rounded-2xl p-2.5 flex items-center gap-2.5 ${selected ? 'selected-p1' : ''} ${!unlocked ? 'opacity-60' : ''}`;
-                card.innerHTML = `
-                    <div class="shrink-0">${pet.svg}</div>
-                    <div class="min-w-0">
-                        <div class="font-jua text-xs sm:text-sm text-[#4A2C16]">${pet.name} ${unlocked ? '' : '(미보유)'}</div>
-                        <div class="text-[10px] font-bold text-[#7D5A44] leading-snug">${pet.passiveText}</div>
+                return `
+                    <div data-pick-pet="${pet.id}" class="pet-card ${selected ? 'selected-p1' : ''} ${!unlocked ? 'opacity-60' : ''} rounded-2xl p-2.5 flex items-center gap-2.5">
+                        <div class="shrink-0">${pet.svg}</div>
+                        <div class="min-w-0 flex-1">
+                            <div class="font-jua text-xs sm:text-sm text-[#4A2C16]">${pet.name} ${unlocked ? (selected ? '· 장착중' : '') : '(미보유)'}</div>
+                            <div class="text-[10px] font-bold text-[#7D5A44] leading-snug">${pet.passiveText}</div>
+                        </div>
                     </div>
                 `;
-                card.addEventListener('click', () => {
-                    if (!unlocked) {
-                        this.showToast('상점 펫 뽑기나 스토리에서 획득하세요!', '');
+            }).join('');
+
+            bodyEl.querySelectorAll('[data-pick-pet]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const pid = el.dataset.pickPet;
+                    if (!progression.isPetUnlocked(pid)) {
+                        this.showToast('미보유 펫입니다!', '스토리 또는 상점 펫 뽑기에서 획득하세요');
                         return;
                     }
-                    progression.selectPet(pet.id);
+                    progression.selectPet(pid);
                     this.refreshLobbyUI();
+                    this.showToast(`동료 펫 [${PET_ROSTER[pid].name}] 장착!`, PET_ROSTER[pid].passiveText);
                 });
-                body.appendChild(card);
             });
         }
     }
 
     renderRightDrawer() {
-        const drawer = document.getElementById('right-drawer');
         const body = document.getElementById('right-drawer-body');
-        document.getElementById('dock-btn-guide')?.classList.toggle('active', this.rightDrawerOpen);
-        if (!this.rightDrawerOpen) {
-            drawer?.classList.add('hidden');
-            return;
-        }
-        drawer?.classList.remove('hidden');
-        const spec = CHARACTER_ROSTER[this.p1Choice] || CHARACTER_ROSTER.bread;
+        if (!body) return;
+        const spec = CHARACTER_ROSTER[this.p1Choice || 'bread'] || CHARACTER_ROSTER.bread;
         body.innerHTML = `
-            <div class="text-xs font-bold text-[#5C3A21] space-y-1.5">
-                <div>1P 이동: <span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span></div>
-                <div>2P 이동: <span class="key-cap">↑</span><span class="key-cap">←</span><span class="key-cap">↓</span><span class="key-cap">→</span></div>
-                <div class="pt-1 border-t border-[#E5D3BC] font-jua text-sm text-[#B83B4D]">${spec.name} 스킬</div>
-                ${spec.desc.map(line => `<div class="text-[11px] leading-snug text-[#6E503B]">• ${line}</div>`).join('')}
+            <div class="space-y-2 text-xs text-[#4A3222]">
+                <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] p-2.5 space-y-1">
+                    <div class="font-jua text-sm text-[#B83B4D]">이동 & 스킬 키</div>
+                    <p class="font-bold">1P 이동: <span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span></p>
+                    <p class="font-bold">1P 스킬: <span class="key-cap">Z</span> 기본 · <span class="key-cap">X</span> 특수1 · <span class="key-cap">C</span> 특수2 · <span class="key-cap">V</span> 궁극기</p>
+                    <p class="font-bold text-[#3F53AD]">2P 훈련: 방향키 이동 · <span class="key-cap">M</span> <span class="key-cap">,</span> <span class="key-cap">.</span> <span class="key-cap">/</span></p>
+                </div>
+                <div class="rounded-2xl bg-[#FFFDF9] border border-[#DEC7A8] p-2.5 space-y-1">
+                    <div class="font-jua text-sm text-[#5C3A21]">${spec.name} 스킬 설명</div>
+                    ${spec.desc.map(line => `<p class="text-[11px] font-bold text-[#6E503B] leading-relaxed">• ${line}</p>`).join('')}
+                </div>
             </div>
         `;
     }
 
     renderShopScreen() {
-        const d = progression.data;
-        document.getElementById('shop-coins-text').textContent = d.infiniteCoins ? '∞ G' : `${d.coins} G`;
-        document.getElementById('shop-char-count').textContent = `보유 ${d.ownedChars.length} / ${Object.keys(CHARACTER_ROSTER).length}`;
-        document.getElementById('shop-char-gacha-desc').textContent = '브런치 캐릭터를 소환합니다! (스토리 획득 캐릭터 제외 · 중복 시 레벨업 또는 +100 G)';
-        document.getElementById('shop-pet-count').textContent = `보유 ${d.ownedPets.length} / ${Object.keys(PET_ROSTER).length}`;
+        const coinsEl = document.getElementById('shop-coins-text');
+        if (coinsEl) coinsEl.textContent = progression.data.infiniteCoins ? '∞ G' : `${progression.data.coins.toLocaleString()} G`;
 
-        const unownedPetCount = Object.keys(PET_ROSTER).filter(id => !d.ownedPets.includes(id)).length;
-        const petGachaBtn = document.getElementById('btn-shop-gacha-pet');
-        if (petGachaBtn) {
-            petGachaBtn.disabled = unownedPetCount === 0;
-            petGachaBtn.textContent = unownedPetCount === 0 ? '모든 펫 보유 완료!' : `펫 뽑기 (${PET_GACHA_COST} G)`;
-        }
+        const gachaChars = Object.values(CHARACTER_ROSTER).filter(c => !STORY_EXCLUSIVE_CHARS.has(c.id));
+        const ownedGachaChars = gachaChars.filter(c => progression.data.ownedChars.includes(c.id));
+        const charCount = document.getElementById('shop-char-count');
+        if (charCount) charCount.textContent = `보유 ${ownedGachaChars.length} / ${gachaChars.length}`;
+        const charDesc = document.getElementById('shop-char-gacha-desc');
+        if (charDesc) charDesc.textContent = '주방 캐릭터를 소환합니다! (스토리 전용 동료 제외 · 중복 시 레벨업)';
 
         const charPrev = document.getElementById('shop-char-preview');
-        charPrev.innerHTML = ['bread', 'egg', 'milk', 'sausage'].map(id =>
-            `<div class="rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] p-1.5 flex flex-col items-center">
-                ${getCharacterSvg(id, progression.getCharLevel(id), 32)}
-                <span class="text-[10px] font-black text-[#5C3A21] mt-0.5">${CHARACTER_ROSTER[id].name}</span>
-            </div>`
-        ).join('');
+        if (charPrev) {
+            charPrev.innerHTML = gachaChars.map(c => {
+                const owned = progression.data.ownedChars.includes(c.id);
+                return `
+                    <div class="rounded-2xl border ${owned ? 'bg-[#FFFDF9] border-[#E0B954]' : 'bg-[#F5ECE0] border-[#D9C3AC] opacity-75'} p-2 flex flex-col items-center">
+                        ${getCharacterSvg(c.id, progression.getCharLevel(c.id), 34)}
+                        <span class="font-jua text-[11px] text-[#4A2C16] mt-1">${c.name}</span>
+                    </div>
+                `;
+            }).join('');
+        }
 
+        const allPets = Object.values(PET_ROSTER);
+        const petCount = document.getElementById('shop-pet-count');
+        if (petCount) petCount.textContent = `보유 ${progression.data.ownedPets.length} / ${allPets.length}`;
         const petPrev = document.getElementById('shop-pet-preview');
-        petPrev.innerHTML = Object.values(PET_ROSTER).slice(0, 3).map(pet =>
-            `<div class="rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] p-1.5 flex flex-col items-center">
-                ${pet.svg}
-                <span class="text-[10px] font-black text-[#5C3A21] mt-0.5">${pet.name}</span>
-            </div>`
-        ).join('');
+        if (petPrev) {
+            petPrev.innerHTML = allPets.map(p => {
+                const owned = progression.data.ownedPets.includes(p.id);
+                return `
+                    <div class="rounded-2xl border ${owned ? 'bg-[#FFFDF9] border-[#7BAE6A]' : 'bg-[#F5ECE0] border-[#D9C3AC] opacity-75'} p-2 flex flex-col items-center">
+                        ${p.svg}
+                        <span class="font-jua text-[11px] text-[#4A2C16] mt-1">${p.name}</span>
+                    </div>
+                `;
+            }).join('');
+        }
 
         const itemsGrid = document.getElementById('shop-items-grid');
-        itemsGrid.innerHTML = `
-            <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] p-3 flex items-center justify-between gap-2">
-                <div>
-                    <div class="font-jua text-sm text-[#4A2C16]">특제 반죽 패키지</div>
-                    <div class="text-[11px] font-bold text-[#7D5A44]">해금된 기본 파이터 레벨 +1</div>
+        if (itemsGrid) {
+            itemsGrid.innerHTML = `
+                <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] p-3 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-jua text-sm text-[#4A2C16]">특제 반죽 패키지</div>
+                        <div class="text-[11px] font-bold text-[#7D5A44]">대표 보유 캐릭터 레벨 +1 즉시 강화</div>
+                    </div>
+                    <button type="button" data-buy-item="dough_pack" class="clean-btn rounded-xl px-3 py-1.5 font-jua text-xs">100 G</button>
                 </div>
-                <button type="button" data-shop-item="dough_pack" class="shop-item-btn clean-btn rounded-xl px-3 py-1.5 font-jua text-xs">100 G</button>
-            </div>
-            <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] p-3 flex items-center justify-between gap-2">
-                <div>
-                    <div class="font-jua text-sm text-[#4A2C16]">황금 오븐 진화 키트</div>
-                    <div class="text-[11px] font-bold text-[#7D5A44]">보유 캐릭터 중 1종 즉시 +1 레벨</div>
+                <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] p-3 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-jua text-sm text-[#4A2C16]">황금 오븐 진화 키트</div>
+                        <div class="text-[11px] font-bold text-[#7D5A44]">무작위 보유 캐릭터 레벨 +1 진화</div>
+                    </div>
+                    <button type="button" data-buy-item="oven_kit" class="clean-btn rounded-xl px-3 py-1.5 font-jua text-xs">220 G</button>
                 </div>
-                <button type="button" data-shop-item="oven_kit" class="shop-item-btn clean-btn rounded-xl px-3 py-1.5 font-jua text-xs">220 G</button>
-            </div>
-        `;
-        itemsGrid.querySelectorAll('.shop-item-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const res = progression.buyShopItem(btn.dataset.shopItem);
-                if (res.ok) {
-                    sfx.playDing();
-                    this.renderShopScreen();
-                    this.showToast(res.title, res.sub);
-                } else if (res.reason === 'locked_ch1') {
-                    this.showToast('스토리 1장 클리어 후 식빵이 강화가 해금됩니다!', '');
-                } else if (res.reason === 'coins') {
-                    this.showToast('코인이 부족합니다!', '');
-                } else {
-                    this.showToast('강화 가능한 캐릭터가 없습니다!', '');
-                }
+            `;
+            itemsGrid.querySelectorAll('[data-buy-item]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const res = progression.buyShopItem(btn.dataset.buyItem);
+                    if (res.ok) {
+                        sfx.playDing();
+                        this.showToast(res.title, res.sub);
+                        this.renderShopScreen();
+                        this.refreshLobbyUI();
+                    } else if (res.reason === 'coins') {
+                        this.showToast('코인이 부족합니다!', '');
+                    } else if (res.reason === 'locked_ch1') {
+                        this.showToast('스토리 챕터 1 클리어 후 구매할 수 있습니다!', '');
+                    } else {
+                        this.showToast('더 이상 강화할 캐릭터가 없습니다!', '');
+                    }
+                });
             });
-        });
+        }
     }
 
-    runGachaAnimation(kind) {
+    openGachaOverlay(kind) {
         this.lastGachaKind = kind;
-        const res = kind === 'char' ? progression.drawCharacterGacha() : progression.drawPetGacha();
+        let res;
+        if (kind === 'char') {
+            res = progression.drawCharacterGacha();
+        } else {
+            res = progression.drawPetGacha();
+        }
+
         if (!res.ok) {
             if (res.reason === 'all_owned') {
-                this.showToast('이미 모든 동료 펫을 보유 중입니다!', '새로운 펫이 추가될 때까지 기다려 주세요');
+                this.showToast('모든 동료 펫을 이미 보유하고 있습니다!', '');
             } else {
-                this.showToast('코인이 부족합니다!', '');
+                this.showToast('코인이 부족합니다!', `필요 코인: ${kind === 'char' ? CHAR_GACHA_COST : PET_GACHA_COST} G`);
             }
             return;
         }
 
+        sfx.playDing();
         const overlay = document.getElementById('gacha-overlay');
         const boxWrap = document.getElementById('gacha-box-wrap');
         const lid = document.getElementById('gacha-box-lid');
@@ -6344,472 +6418,272 @@ class MinimalBreadGame {
         const actions = document.getElementById('gacha-actions');
         const rays = document.getElementById('gacha-rays');
 
-        overlay.classList.remove('hidden');
-        boxWrap.classList.remove('hidden');
-        boxWrap.classList.add('gacha-box-wobble');
-        lid.classList.remove('gacha-lid-fly');
-        reveal.classList.add('hidden');
-        info.classList.add('hidden');
-        actions.classList.add('hidden');
-        rays.classList.add('hidden');
-        document.getElementById('gacha-stage-title').textContent = '도마 위 선물 상자 개봉 중...';
+        overlay?.classList.remove('hidden');
+        boxWrap?.classList.remove('hidden');
+        lid?.classList.remove('gacha-lid-fly');
+        reveal?.classList.add('hidden');
+        info?.classList.add('hidden');
+        actions?.classList.add('hidden');
+        rays?.classList.add('hidden');
 
         setTimeout(() => {
-            sfx.playDing();
-            boxWrap.classList.remove('gacha-box-wobble');
-            lid.classList.add('gacha-lid-fly');
-            rays.classList.remove('hidden');
-            reveal.classList.remove('hidden');
-            info.classList.remove('hidden');
-            actions.classList.remove('hidden');
+            lid?.classList.add('gacha-lid-fly');
+        }, 320);
+
+        setTimeout(() => {
+            boxWrap?.classList.add('hidden');
+            reveal?.classList.remove('hidden');
+            info?.classList.remove('hidden');
+            actions?.classList.remove('hidden');
+            rays?.classList.remove('hidden');
+
+            const badge = document.getElementById('gacha-result-badge');
+            const art = document.getElementById('gacha-reveal-art');
+            const nameEl = document.getElementById('gacha-result-name');
+            const descEl = document.getElementById('gacha-result-desc');
 
             if (kind === 'char') {
                 const spec = CHARACTER_ROSTER[res.charId];
-                document.getElementById('gacha-stage-title').textContent = '브런치 동료 등장!';
-                document.getElementById('gacha-result-badge').textContent =
-                    res.outcome === 'new' ? 'NEW 합류!' : (res.outcome === 'levelup' ? `Lv.${res.newLevel} 강화!` : '+100 G 환급');
-                document.getElementById('gacha-reveal-art').innerHTML = getCharacterSvg(res.charId, res.newLevel, 76);
-                document.getElementById('gacha-result-name').textContent = `${spec.name} (${spec.role})`;
-                document.getElementById('gacha-result-desc').textContent = spec.desc[0];
+                if (badge) badge.textContent = res.outcome === 'new' ? 'NEW 캐릭터!' : (res.outcome === 'levelup' ? `Lv.${res.newLevel} 강화!` : '중복 환급 +100G');
+                if (art) art.innerHTML = getCharacterSvg(res.charId, res.newLevel, 76);
+                if (nameEl) nameEl.textContent = spec.name;
+                if (descEl) descEl.textContent = spec.desc[0];
             } else {
                 const pet = PET_ROSTER[res.petId];
-                document.getElementById('gacha-stage-title').textContent = '주방 동료 펫 등장!';
-                document.getElementById('gacha-result-badge').textContent = res.outcome === 'new' ? 'NEW 펫!' : '+80 G 환급';
-                document.getElementById('gacha-reveal-art').innerHTML = pet.svg;
-                document.getElementById('gacha-result-name').textContent = pet.name;
-                document.getElementById('gacha-result-desc').textContent = pet.passiveText;
+                if (badge) badge.textContent = 'NEW 동료 펫!';
+                if (art) art.innerHTML = `<div class="scale-150 p-3">${pet.svg}</div>`;
+                if (nameEl) nameEl.textContent = pet.name;
+                if (descEl) descEl.textContent = pet.passiveText;
             }
-        }, 520);
+            this.renderShopScreen();
+            this.refreshLobbyUI();
+        }, 700);
     }
 
     renderStoryScreen() {
-        const clearedCount = progression.data.storyCleared.length;
-        document.getElementById('story-progress-pill').textContent = `${clearedCount} / 12`;
+        const pill = document.getElementById('story-progress-pill');
+        if (pill) pill.textContent = `${progression.data.storyCleared.length} / ${STORY_CHAPTERS.length}`;
 
         const selId = progression.data.selectedStoryChapter || 1;
-        const selCh = STORY_CHAPTERS.find(c => c.id === selId) || STORY_CHAPTERS[0];
+        const ch = STORY_CHAPTERS.find(c => c.id === selId) || STORY_CHAPTERS[0];
 
-        document.getElementById('story-detail-tag').textContent = `CHAPTER ${selCh.id}`;
-        document.getElementById('story-detail-location').textContent = `장소: ${selCh.location}`;
-        document.getElementById('story-detail-title').textContent = selCh.title;
-        document.getElementById('story-detail-synopsis').textContent = selCh.synopsis;
-        document.getElementById('story-detail-reward').textContent = selCh.rewardSummary;
-        document.getElementById('story-detail-enemy-art').innerHTML =
-            getCharacterSvg(selCh.enemyType, selCh.enemyLevel, 56, selCh.enemyVariant || null);
-        document.getElementById('story-detail-enemy-name').textContent = `Lv.${selCh.enemyLevel} ${selCh.enemyName}`;
+        document.getElementById('story-detail-tag').textContent = `CHAPTER ${ch.id}`;
+        document.getElementById('story-detail-location').textContent = `장소: ${ch.location}`;
+        document.getElementById('story-detail-title').textContent = ch.title;
+        document.getElementById('story-detail-synopsis').textContent = ch.synopsis;
+        document.getElementById('story-detail-reward').textContent = ch.rewardSummary;
+        document.getElementById('story-detail-enemy-art').innerHTML = getCharacterSvg(ch.enemyType, ch.enemyLevel, 58, ch.enemyVariant || null);
+        document.getElementById('story-detail-enemy-name').textContent = `Lv.${ch.enemyLevel} ${ch.enemyName}`;
 
         const grid = document.getElementById('story-chapters-grid');
-        grid.innerHTML = '';
-        STORY_CHAPTERS.forEach(ch => {
-            const unlocked = progression.isStoryChapterUnlocked(ch.id);
-            const cleared = progression.isStoryChapterCleared(ch.id);
-            const active = ch.id === selCh.id;
-
-            const card = document.createElement('div');
-            card.className = `chapter-card rounded-2xl p-3 flex items-center justify-between gap-2.5 ${active ? 'active-chapter' : ''} ${cleared ? 'cleared' : ''} ${!unlocked ? 'locked' : ''}`;
-            card.innerHTML = `
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="shrink-0">${getCharacterSvg(ch.enemyType, ch.enemyLevel, 40, ch.enemyVariant || null)}</div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FFE28A] text-[#4A2C16]">CH.${ch.id}</span>
-                            ${cleared ? '<span class="text-[10px] font-black text-[#3B7A2A]">클리어</span>' : (!unlocked ? '<span class="text-[10px] font-black text-[#8C6A4E]">잠김</span>' : '')}
+        if (grid) {
+            grid.innerHTML = STORY_CHAPTERS.map(item => {
+                const unlocked = progression.isStoryChapterUnlocked(item.id);
+                const cleared = progression.isStoryChapterCleared(item.id);
+                const active = item.id === ch.id;
+                return `
+                    <div data-story-ch="${item.id}" class="chapter-card ${active ? 'active-chapter' : ''} ${cleared ? 'cleared' : ''} ${!unlocked ? 'locked' : ''} rounded-2xl p-3 flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="shrink-0">${getCharacterSvg(item.enemyType, item.enemyLevel, 40, item.enemyVariant || null)}</div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FFE28A] text-[#4A2C16]">CH.${item.id}</span>
+                                    ${cleared ? '<span class="text-[10px] font-black text-[#4E8A3E]">클리어</span>' : (!unlocked ? '<span class="text-[10px] font-black text-[#8C6A4E]">잠금</span>' : '')}
+                                </div>
+                                <div class="font-jua text-xs sm:text-sm text-[#4A2C16] truncate mt-0.5">${item.title}</div>
+                                <div class="text-[10px] font-bold text-[#7D5A44] truncate">${item.enemyName}</div>
+                            </div>
                         </div>
-                        <div class="font-jua text-sm text-[#4A2C16] truncate mt-0.5">${ch.title}</div>
-                        <div class="text-[10px] font-bold text-[#7D5A44] truncate">${ch.enemyName}</div>
                     </div>
-                </div>
-            `;
-            card.addEventListener('click', () => {
-                if (!unlocked) {
-                    this.showToast('이전 챕터를 먼저 클리어해 주세요!', '');
-                    return;
-                }
-                progression.data.selectedStoryChapter = ch.id;
-                progression.save();
-                this.renderStoryScreen();
+                `;
+            }).join('');
+
+            grid.querySelectorAll('[data-story-ch]').forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = Number(card.dataset.storyCh);
+                    if (!progression.isStoryChapterUnlocked(id)) {
+                        this.showToast('이전 챕터를 먼저 클리어해 주세요!', '');
+                        return;
+                    }
+                    progression.data.selectedStoryChapter = id;
+                    progression.save();
+                    this.renderStoryScreen();
+                });
             });
-            grid.appendChild(card);
-        });
+        }
     }
 
-    openStoryDialogue(chapter, phase, onComplete) {
-        const lines = phase === 'outro' ? (chapter.outro || []) : (chapter.intro || []);
-        if (!lines.length) {
-            if (onComplete) onComplete();
+    openDialogue(chapter, lines, onDone) {
+        this.dialogueChapter = chapter;
+        this.dialogueQueue = Array.isArray(lines) ? lines : [];
+        this.dialogueIdx = 0;
+        this.dialogueCallback = onDone;
+
+        if (this.dialogueQueue.length === 0) {
+            if (onDone) onDone();
             return;
         }
-        this.dialogueChapter = chapter;
-        this.dialogueQueue = lines;
-        this.dialogueIdx = 0;
-        this.dialogueCallback = onComplete;
 
+        document.getElementById('story-dialogue-overlay')?.classList.remove('hidden');
         document.getElementById('dlg-chapter-tag').textContent = `CHAPTER ${chapter.id} · ${chapter.title}`;
         document.getElementById('dlg-location-sub').textContent = chapter.location;
-        document.getElementById('story-dialogue-overlay')?.classList.remove('hidden');
+
+        const heroId = this.p1Choice || 'bread';
+        const heroLv = progression.getCharLevel(heroId);
+        document.getElementById('dlg-left-art').innerHTML = getCharacterSvg(heroId, heroLv, 104);
+        document.getElementById('dlg-left-badge').textContent = CHARACTER_ROSTER[heroId]?.name || '식빵이';
+
+        document.getElementById('dlg-right-art').innerHTML = getCharacterSvg(chapter.enemyType, chapter.enemyLevel, 104, chapter.enemyVariant || null);
+        document.getElementById('dlg-right-badge').textContent = chapter.enemyName;
+
         this.renderDialogueStep();
     }
 
     renderDialogueStep() {
         const line = this.dialogueQueue[this.dialogueIdx];
         if (!line) return;
-        const ch = this.dialogueChapter;
-        const heroId = this.p1Choice || 'bread';
-        const heroLv = progression.getCharLevel(heroId);
-        const enemyId = line.charId || ch.enemyType;
-        const enemyVariant = enemyId === ch.enemyType ? (ch.enemyVariant || null) : null;
-
-        document.getElementById('dlg-left-art').innerHTML = getCharacterSvg(heroId, heroLv, 96);
-        document.getElementById('dlg-right-art').innerHTML = getCharacterSvg(enemyId, ch.enemyLevel, 96, enemyVariant);
-
         const isHero = line.side === 'hero';
-        document.getElementById('dlg-left-art').className =
-            `w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center transition-all duration-200 ${isHero ? 'kingdom-speaker-active' : 'kingdom-speaker-dim'}`;
-        document.getElementById('dlg-right-art').className =
-            `w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center transition-all duration-200 ${!isHero ? 'kingdom-speaker-active' : 'kingdom-speaker-dim'}`;
+        const heroName = CHARACTER_ROSTER[this.p1Choice || 'bread']?.name || '식빵이';
 
-        document.getElementById('dlg-speaker-name').textContent = isHero
-            ? (CHARACTER_ROSTER[heroId]?.name || '식빵이')
-            : (line.name || ch.enemyName);
+        document.getElementById('dlg-speaker-name').textContent = isHero ? heroName : (line.name || this.dialogueChapter.enemyName);
         document.getElementById('dlg-text').textContent = line.text;
         document.getElementById('dlg-step').textContent = `${this.dialogueIdx + 1} / ${this.dialogueQueue.length}`;
-    }
 
-    advanceStoryDialogue() {
-        if (this.dialogueIdx + 1 < this.dialogueQueue.length) {
-            this.dialogueIdx += 1;
-            this.renderDialogueStep();
-        } else {
-            this.finishStoryDialogue();
+        if (line.charId) {
+            document.getElementById('dlg-right-art').innerHTML = getCharacterSvg(
+                line.charId,
+                this.dialogueChapter.enemyLevel,
+                104,
+                line.charId === this.dialogueChapter.enemyType ? (this.dialogueChapter.enemyVariant || null) : null
+            );
+            document.getElementById('dlg-right-badge').textContent = line.name || this.dialogueChapter.enemyName;
         }
+
+        const leftSlot = document.getElementById('dlg-left-slot');
+        const rightSlot = document.getElementById('dlg-right-slot');
+        leftSlot?.classList.toggle('kingdom-speaker-active', isHero);
+        leftSlot?.classList.toggle('kingdom-speaker-dim', !isHero);
+        rightSlot?.classList.toggle('kingdom-speaker-active', !isHero);
+        rightSlot?.classList.toggle('kingdom-speaker-dim', isHero);
     }
 
-    finishStoryDialogue() {
-        document.getElementById('story-dialogue-overlay')?.classList.add('hidden');
-        const cb = this.dialogueCallback;
-        this.dialogueCallback = null;
-        if (cb) cb();
-    }
-
-    hasActiveSpotlight() {
-        const overlay = document.getElementById('lobby-spotlight-overlay');
-        return Boolean(overlay && !overlay.classList.contains('hidden') && this.spotlightSteps.length > 0);
-    }
-
-    startLobbySpotlight(steps, onComplete) {
-        if (!Array.isArray(steps) || steps.length === 0) {
-            if (onComplete) onComplete();
+    advanceDialogue() {
+        this.dialogueIdx += 1;
+        if (this.dialogueIdx >= this.dialogueQueue.length) {
+            document.getElementById('story-dialogue-overlay')?.classList.add('hidden');
+            const cb = this.dialogueCallback;
+            this.dialogueCallback = null;
+            if (cb) cb();
             return;
         }
-        this.spotlightSteps = steps;
-        this.spotlightIdx = 0;
-        this.spotlightDoneCallback = onComplete || null;
-        document.getElementById('lobby-spotlight-overlay')?.classList.remove('hidden');
-        this.renderLobbySpotlightStep();
+        this.renderDialogueStep();
     }
 
-    renderLobbySpotlightStep() {
-        const step = this.spotlightSteps[this.spotlightIdx];
-        if (!step) return;
-        const heroLv = progression.getCharLevel('bread');
-        document.getElementById('spotlight-bread-art').innerHTML = getCharacterSvg('bread', heroLv, 52);
-        document.getElementById('spotlight-step-badge').textContent = `${this.spotlightIdx + 1} / ${this.spotlightSteps.length}`;
-        document.getElementById('spotlight-guide-text').textContent = step.text;
-        const btn = document.getElementById('btn-spotlight-next');
-        if (btn) {
-            btn.textContent = this.spotlightIdx + 1 < this.spotlightSteps.length ? '다음 ▶' : '알겠어! ✓';
-        }
-        this.positionLobbySpotlight();
-    }
-
-    positionLobbySpotlight() {
-        const step = this.spotlightSteps[this.spotlightIdx];
-        const target = step?.selector ? document.querySelector(step.selector) : null;
-        const rect = target ? target.getBoundingClientRect() : null;
-
-        const topEl = document.getElementById('spotlight-dim-top');
-        const botEl = document.getElementById('spotlight-dim-bottom');
-        const leftEl = document.getElementById('spotlight-dim-left');
-        const rightEl = document.getElementById('spotlight-dim-right');
-        const ringEl = document.getElementById('spotlight-cutout-ring');
-        if (!topEl || !botEl || !leftEl || !rightEl || !ringEl) return;
-
-        if (!rect || rect.width === 0 || rect.height === 0) {
-            topEl.style.top = '0px';
-            topEl.style.height = '100vh';
-            botEl.style.height = '0px';
-            leftEl.style.width = '0px';
-            rightEl.style.width = '0px';
-            ringEl.classList.add('hidden');
-            return;
-        }
-
-        const pad = 8;
-        const l = Math.max(0, rect.left - pad);
-        const t = Math.max(0, rect.top - pad);
-        const r = Math.min(window.innerWidth, rect.right + pad);
-        const b = Math.min(window.innerHeight, rect.bottom + pad);
-        const h = Math.max(0, b - t);
-
-        topEl.style.top = '0px';
-        topEl.style.height = `${t}px`;
-
-        botEl.style.top = `${b}px`;
-        botEl.style.height = `${Math.max(0, window.innerHeight - b)}px`;
-
-        leftEl.style.top = `${t}px`;
-        leftEl.style.height = `${h}px`;
-        leftEl.style.width = `${l}px`;
-
-        rightEl.style.top = `${t}px`;
-        rightEl.style.height = `${h}px`;
-        rightEl.style.left = `${r}px`;
-        rightEl.style.width = `${Math.max(0, window.innerWidth - r)}px`;
-
-        ringEl.classList.remove('hidden');
-        ringEl.style.left = `${l}px`;
-        ringEl.style.top = `${t}px`;
-        ringEl.style.width = `${Math.max(0, r - l)}px`;
-        ringEl.style.height = `${h}px`;
-    }
-
-    advanceLobbySpotlight() {
-        if (this.spotlightIdx + 1 < this.spotlightSteps.length) {
-            this.spotlightIdx += 1;
-            this.renderLobbySpotlightStep();
-        } else {
-            this.finishLobbySpotlight();
-        }
-    }
-
-    finishLobbySpotlight() {
-        document.getElementById('lobby-spotlight-overlay')?.classList.add('hidden');
-        this.spotlightSteps = [];
-        this.spotlightIdx = 0;
-        const cb = this.spotlightDoneCallback;
-        this.spotlightDoneCallback = null;
-        if (cb) cb();
-    }
-
-    triggerChapterOneUnlockSpotlight() {
-        const steps = [];
-        if (this.hasAnyPet()) {
-            steps.push({
-                selector: '#dock-btn-pet',
-                text: '이 [동료 펫] 버튼으로 잼돌이 같은 동료 펫을 선택하고 전투에 함께 데려갈 수 있어!'
-            });
-        }
-        const upBtn = document.getElementById('btn-center-upgrade');
-        if (upBtn && !upBtn.classList.contains('hidden')) {
-            steps.push({
-                selector: '#btn-center-upgrade',
-                text: '이제 캐릭터 강화도 열렸어! 코인을 써서 내 캐릭터를 강화하면 체력과 공격력이 강해지고 외형도 진화해!'
-            });
-        } else {
-            steps.push({
-                selector: '#dock-btn-char',
-                text: '이제 [캐릭터]에서 식빵이를 강화할 수 있어! 코인을 써서 강화하면 체력과 공격력이 강해지고 외형도 진화해!'
-            });
-        }
-        steps.push({
-            selector: '#lobby-mode-buttons',
-            text: '여기가 새로 생긴 [훈련]이야! AI·2P·코드 멀티 훈련을 즐기면서 경험치(EXP)를 모을 수 있어!'
-        });
-        this.startLobbySpotlight(steps);
-    }
-
-    startStoryChapter(chId) {
-        const ch = STORY_CHAPTERS.find(c => c.id === chId) || STORY_CHAPTERS[0];
+    startStoryParkour(chapterId) {
+        const ch = STORY_CHAPTERS.find(c => c.id === chapterId) || STORY_CHAPTERS[0];
         this.storyChapterId = ch.id;
-        this.openStoryDialogue(ch, 'intro', () => {
-            this.startParkourStage(ch);
+        progression.data.selectedStoryChapter = ch.id;
+        progression.save();
+
+        this.openDialogue(ch, ch.intro, () => {
+            this.parkourStage = new ParkourStage(ch, this);
+            document.getElementById('parkour-ch-title').textContent = `CH.${ch.id} · ${ch.title}`;
+            this.setScreen('parkour');
         });
     }
 
-    startParkourStage(ch) {
-        this.parkourStage = new ParkourStage(ch, this);
-        document.getElementById('parkour-ch-title').textContent = `CH.${ch.id} · ${ch.title}`;
-        this.setScreen('parkour');
-    }
-
-    onParkourComplete(ch, coinsEarned) {
-        this.parkourStage = null;
-        if (coinsEarned > 0) {
-            progression.addCoins(coinsEarned);
+    onParkourComplete(chapter, bonusCoins) {
+        if (bonusCoins > 0) {
+            progression.addCoins(bonusCoins);
             progression.save();
         }
-        this.startStoryBattle(ch);
+        this.parkourStage = null;
+        this.startStoryBattle(chapter);
     }
 
-    startStoryBattle(ch) {
-        this.storyChapterId = ch.id;
+    startStoryBattle(chapter) {
+        this.storyChapterId = chapter.id;
         this.multiMode = false;
-        this.aiDifficulty = ch.aiDiff || 'normal';
-        const m = getBoardMetrics();
-        const midY = Math.round((m.minFootY + m.maxFootY) * 0.52);
+        const heroId = this.p1Choice || 'bread';
+        const heroLv = progression.getCharLevel(heroId);
 
-        const p1Type = this.p1Choice || 'bread';
-        const p1Lv = progression.getCharLevel(p1Type);
-        const p1PetId = progression.data.p1Pet || null;
-
-        const p1 = new Fighter({
-            id: 'p1',
-            type: p1Type,
-            level: p1Lv,
-            name: CHARACTER_ROSTER[p1Type].name,
-            petId: p1PetId,
-            x: m.bLeft + 90,
-            footY: midY,
-            facing: 1,
-            isAI: false
+        this.startBattle({
+            p1Type: heroId,
+            p1Level: heroLv,
+            p1Name: `1P ${CHARACTER_ROSTER[heroId]?.name || '식빵이'}`,
+            p1Pet: progression.data.p1Pet,
+            p2Type: chapter.enemyType,
+            p2Variant: chapter.enemyVariant || null,
+            p2Level: chapter.enemyLevel,
+            p2Name: chapter.enemyName,
+            p2Pet: chapter.enemyPet || 'butter',
+            p2IsAI: true,
+            aiDiff: chapter.aiDiff || 'normal',
+            isStory: true
         });
 
-        const p2 = new Fighter({
-            id: 'p2',
-            type: ch.enemyType,
-            variant: ch.enemyVariant || null,
-            level: ch.enemyLevel,
-            name: ch.enemyName,
-            petId: ch.enemyPet || 'butter',
-            x: m.bRight - 144,
-            footY: midY,
-            facing: -1,
-            isAI: true
-        });
-        p2.maxHp = Math.round(p2.maxHp * 0.92);
-        p2.hp = p2.maxHp;
-        p2.dmgMult *= 0.92;
-
-        this.players = [p1, p2];
-        this.pets = [
-            ...(p1PetId ? [new PetCompanion(p1, p1PetId)] : []),
-            new PetCompanion(p2, ch.enemyPet || 'butter')
-        ];
-        this.projectiles = [];
-        this.beams = [];
-        this.puddles = [];
-        this.particles = [];
-        this.ultCinematic = null;
-        this.battleTimer = 99;
-        this.setupBattleHUD();
-        this.setScreen('playing');
+        // 스토리 모드 상대 체력 및 공격력을 살짝(8%) 낮춰 수월하게 클리어 가능하도록 조정
+        const enemy = this.players[1];
+        if (enemy) {
+            enemy.maxHp = Math.round(enemy.maxHp * 0.92);
+            enemy.hp = enemy.maxHp;
+            enemy.dmgMult *= 0.92;
+        }
     }
 
-    startMatch() {
-        const m = getBoardMetrics();
-        const midY = Math.round((m.minFootY + m.maxFootY) * 0.52);
-        const p1Type = this.p1Choice || 'bread';
-        const p1Lv = progression.getCharLevel(p1Type);
-        const p1PetId = progression.data.p1Pet || null;
+    startSelectedMatch() {
+        this.storyChapterId = null;
+        const ch1Cleared = progression.isStoryChapterCleared(1) || progression.data.devMode;
+        if (!ch1Cleared) {
+            this.startStoryParkour(1);
+            return;
+        }
 
-        const pool = Object.keys(CHARACTER_ROSTER);
-        const rivalType = this.mode === 'pvp'
-            ? (this.p2Choice || 'egg')
-            : pool[Math.floor(Math.random() * pool.length)];
-        const rivalLv = this.mode === 'ai'
-            ? (this.aiDifficulty === 'easy' ? 1 : (this.aiDifficulty === 'hard' ? Math.min(10, p1Lv + 1) : p1Lv))
-            : p1Lv;
-        const rivalPet = Object.keys(PET_ROSTER)[Math.floor(Math.random() * Object.keys(PET_ROSTER).length)];
+        if (this.mode === 'multi') {
+            document.getElementById('multi-room-modal')?.classList.remove('hidden');
+            return;
+        }
 
-        const p1 = new Fighter({
-            id: 'p1',
-            type: p1Type,
-            level: p1Lv,
-            name: progression.getModifiedName(p1Type, p1Lv, false),
-            petId: p1PetId,
-            x: m.bLeft + 90,
-            footY: midY,
-            facing: 1,
-            isAI: false
+        this.multiMode = false;
+        const heroId = this.p1Choice || 'bread';
+        const heroLv = progression.getCharLevel(heroId);
+        const rivals = Object.keys(CHARACTER_ROSTER).filter(id => id !== heroId);
+        const rivalId = rivals[Math.floor(Math.random() * rivals.length)] || 'egg';
+
+        this.startBattle({
+            p1Type: heroId,
+            p1Level: heroLv,
+            p1Name: `1P ${CHARACTER_ROSTER[heroId]?.name || '식빵이'}`,
+            p1Pet: progression.data.p1Pet,
+            p2Type: rivalId,
+            p2Level: Math.max(1, heroLv),
+            p2Name: this.mode === 'pvp' ? `2P ${CHARACTER_ROSTER[rivalId].name}` : `AI ${CHARACTER_ROSTER[rivalId].name}`,
+            p2Pet: 'kema',
+            p2IsAI: this.mode === 'ai',
+            aiDiff: this.aiDifficulty
         });
-
-        const p2 = new Fighter({
-            id: 'p2',
-            type: rivalType,
-            level: rivalLv,
-            name: progression.getModifiedName(rivalType, rivalLv, true),
-            petId: rivalPet,
-            x: m.bRight - 144,
-            footY: midY,
-            facing: -1,
-            isAI: this.mode === 'ai'
-        });
-
-        this.players = [p1, p2];
-        this.pets = [
-            ...(p1PetId ? [new PetCompanion(p1, p1PetId)] : []),
-            new PetCompanion(p2, rivalPet)
-        ];
-        this.projectiles = [];
-        this.beams = [];
-        this.puddles = [];
-        this.particles = [];
-        this.ultCinematic = null;
-        this.battleTimer = 99;
-        this.setupBattleHUD();
-        this.setScreen('playing');
     }
 
     startCodeMultiplayerBattle(roomData, role) {
-        document.getElementById('multi-pet-waiting-overlay')?.classList.add('hidden');
         document.getElementById('multi-room-modal')?.classList.add('hidden');
-        this.multiMode = true;
         this.storyChapterId = null;
+        this.multiMode = true;
 
-        const m = getBoardMetrics();
-        const midY = Math.round((m.minFootY + m.maxFootY) * 0.52);
-        const mySpec = role === 'host' ? roomData.host : roomData.guest;
-        const oppSpec = role === 'host' ? roomData.guest : roomData.host;
+        const me = role === 'host' ? roomData.host : roomData.guest;
+        const peer = role === 'host' ? roomData.guest : roomData.host;
 
-        const p1 = new Fighter({
-            id: 'p1',
-            type: mySpec.charType || 'bread',
-            level: mySpec.charLevel || 1,
-            name: mySpec.chefName || '나',
-            petId: mySpec.petId || null,
-            x: role === 'host' ? m.bLeft + 90 : m.bRight - 144,
-            footY: midY,
-            facing: role === 'host' ? 1 : -1,
-            isAI: false
+        this.startBattle({
+            p1Type: me?.charType || 'bread',
+            p1Level: me?.charLevel || 1,
+            p1Name: me?.chefName || '나',
+            p1Pet: me?.petId || null,
+            p2Type: peer?.charType || 'egg',
+            p2Level: peer?.charLevel || 1,
+            p2Name: peer?.chefName || '상대 셰프',
+            p2Pet: peer?.petId || null,
+            p2IsAI: false
         });
-
-        const p2 = new Fighter({
-            id: 'p2',
-            type: oppSpec.charType || 'egg',
-            level: oppSpec.charLevel || 1,
-            name: oppSpec.chefName || '상대',
-            petId: oppSpec.petId || 'kema',
-            x: role === 'host' ? m.bRight - 144 : m.bLeft + 90,
-            footY: midY,
-            facing: role === 'host' ? -1 : 1,
-            isAI: false
-        });
-
-        this.players = [p1, p2];
-        this.pets = [
-            ...(p1.petId ? [new PetCompanion(p1, p1.petId)] : []),
-            ...(p2.petId ? [new PetCompanion(p2, p2.petId)] : [])
-        ];
-        this.projectiles = [];
-        this.beams = [];
-        this.puddles = [];
-        this.particles = [];
-        this.ultCinematic = null;
-        this.battleTimer = 99;
-
         this.multiBridge.bindRemoteFighterSync();
-        this.setupBattleHUD();
-        this.setScreen('playing');
-    }
-
-    applyRemoteMultiAction(act) {
-        const [, p2] = this.players;
-        if (!p2) return;
-        if (act.skill === 'basic') p2.useBasic(this);
-        else if (act.skill === 'sp1') p2.useSpecial1(this);
-        else if (act.skill === 'sp2') p2.useSpecial2(this);
-        else if (act.skill === 'ult') p2.useUltimate(this);
-        else if (act.skill === 'fusion') p2.useFusion(this);
     }
 
     updateMultiRoomUI(roomData, role) {
@@ -6817,446 +6691,236 @@ class MinimalBreadGame {
         const roleEl = document.getElementById('multi-room-role-text');
         const peerEl = document.getElementById('multi-room-peer-text');
         const startBtn = document.getElementById('btn-multi-start-battle');
-        if (!codeEl) return;
+        const waitOverlay = document.getElementById('multi-pet-waiting-overlay');
+        const waitSub = document.getElementById('multi-wait-code-sub');
+        const waitStage = document.getElementById('multi-waiting-pets-stage');
 
         if (!roomData) {
-            codeEl.textContent = '------';
-            roleEl.textContent = '상태: 대기 중 (방 생성 또는 코드 입장 필요)';
-            peerEl.textContent = '상대 셰프: 미접속';
-            startBtn.disabled = true;
+            if (codeEl) codeEl.textContent = '------';
+            if (roleEl) roleEl.textContent = '상태: 대기 중 (방 생성 또는 코드 입장 필요)';
+            if (peerEl) peerEl.textContent = '상대 셰프: 미접속';
+            if (startBtn) startBtn.disabled = true;
+            waitOverlay?.classList.add('hidden');
             return;
         }
 
-        codeEl.textContent = roomData.code || '------';
-        if (role === 'host') {
-            roleEl.textContent = roomData.guest ? '상태: 상대 입장 완료! 대전을 시작하세요' : '상태: 호스트 대기 중...';
-            peerEl.textContent = roomData.guest ? `상대 셰프: ${roomData.guest.chefName}` : '상대 셰프: 입장 대기 중';
-            startBtn.disabled = !roomData.guest;
-            if (roomData.guest) {
-                document.getElementById('multi-pet-waiting-overlay')?.classList.add('hidden');
+        if (codeEl) codeEl.textContent = roomData.code || '------';
+        const hasGuest = Boolean(roomData.guest);
+        if (roleEl) {
+            roleEl.textContent = role === 'host'
+                ? (hasGuest ? '호스트 · 상대 셰프 입장 완료!' : '호스트 · 상대 셰프 입장 대기 중...')
+                : '게스트 · 호스트의 대전 시작을 기다리는 중...';
+        }
+        if (peerEl) {
+            const rival = role === 'host' ? roomData.guest : roomData.host;
+            peerEl.textContent = rival ? `상대 셰프: ${rival.chefName}` : '상대 셰프: 미접속';
+        }
+        if (startBtn) startBtn.disabled = !(role === 'host' && hasGuest);
+
+        if (role === 'host' && !hasGuest) {
+            waitOverlay?.classList.remove('hidden');
+            if (waitSub) waitSub.textContent = `방 코드 [${roomData.code}] 를 공유해 상대가 입장하면 시작됩니다!`;
+            if (waitStage && !waitStage.innerHTML) {
+                waitStage.innerHTML = Object.values(PET_ROSTER).map((p, idx) =>
+                    `<div class="pet-wait-bob bg-[#FFFDF9] border-2 border-[#DEC7A8] rounded-2xl p-2" style="animation-delay:${idx * 0.16}s">${p.svg}</div>`
+                ).join('');
             }
         } else {
-            roleEl.textContent = '상태: 방 입장 완료! 호스트 시작 대기 중...';
-            peerEl.textContent = `방장 셰프: ${roomData.host?.chefName || '호스트'}`;
-            startBtn.disabled = true;
+            waitOverlay?.classList.add('hidden');
         }
     }
 
-    renderWaitingPets() {
-        const stage = document.getElementById('multi-waiting-pets-stage');
-        if (!stage) return;
-        stage.innerHTML = Object.values(PET_ROSTER).map((pet, i) => `
-            <div class="pet-wait-bob bg-[#FFFDF9] border-2 border-[#DEC7A8] rounded-2xl p-2 flex flex-col items-center shadow-xs" style="animation-delay: ${i * 0.16}s;">
-                ${pet.svg}
-                <span class="text-[10px] font-black text-[#5C3A21] mt-1">${pet.name}</span>
-            </div>
-        `).join('');
+    applyRemoteMultiAction(act) {
+        const [, p2] = this.players;
+        if (!p2) return;
+        p2.isRemoteControlled = false;
+        if (act.skill === 'basic') p2.useBasic(this);
+        else if (act.skill === 'sp1') p2.useSpecial1(this);
+        else if (act.skill === 'sp2') p2.useSpecial2(this);
+        else if (act.skill === 'ult') p2.useUltimate(this);
+        else if (act.skill === 'fusion') p2.useFusion(this);
+        p2.isRemoteControlled = true;
     }
 
-    renderDevPanel() {
-        const infBtn = document.getElementById('btn-dev-inf-coins');
-        if (infBtn) infBtn.textContent = `코인 무한 토글 (${progression.data.infiniteCoins ? 'ON' : 'OFF'})`;
-        const box = document.getElementById('dev-chapter-toggles');
-        if (!box) return;
-        box.innerHTML = '';
-        STORY_CHAPTERS.forEach(ch => {
-            const cleared = progression.isStoryChapterCleared(ch.id);
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = `px-2 py-0.5 rounded text-[10px] font-black border cursor-pointer ${cleared ? 'bg-[#FFE28A] border-[#7A5236] text-[#4A2C16]' : 'bg-[#FAF3E8] border-[#DEC7A8] text-[#7D5A44]'}`;
-            b.textContent = `CH.${ch.id}`;
-            b.addEventListener('click', () => {
-                progression.setStoryChapterCleared(ch.id, !cleared);
-                progression.save();
-                this.renderDevPanel();
-                this.refreshLobbyUI();
-            });
-            box.appendChild(b);
+    startBattle(opts) {
+        const m = getBoardMetrics();
+        const midY = Math.round((m.minFootY + m.maxFootY) * 0.5);
+
+        const p1 = new Fighter({
+            id: 'p1',
+            type: opts.p1Type || 'bread',
+            level: opts.p1Level || 1,
+            name: opts.p1Name || '1P 식빵이',
+            petId: opts.p1Pet,
+            x: Math.round(WORLD_W * 0.24),
+            footY: midY,
+            facing: 1,
+            isAI: false
         });
-    }
 
-    setupBattleHUD() {
-        const [p1, p2] = this.players;
-        if (!p1 || !p2) return;
-        const s1 = CHARACTER_ROSTER[p1.type];
-        const s2 = CHARACTER_ROSTER[p2.type];
+        const p2 = new Fighter({
+            id: 'p2',
+            type: opts.p2Type || 'egg',
+            variant: opts.p2Variant || null,
+            level: opts.p2Level || 1,
+            name: opts.p2Name || 'AI 계란후라이',
+            petId: opts.p2Pet,
+            x: Math.round(WORLD_W * 0.72),
+            footY: midY,
+            facing: -1,
+            isAI: Boolean(opts.p2IsAI)
+        });
 
-        document.getElementById('p1-hud-portrait').innerHTML = getCharacterSvg(p1.type, p1.level, 26);
-        document.getElementById('p1-name-label').textContent = p1.name;
-        document.getElementById('p1-lv-pill').textContent = `Lv.${p1.level}`;
-        document.getElementById('p1-pet-pill').textContent = `펫: ${p1.petId && PET_ROSTER[p1.petId] ? PET_ROSTER[p1.petId].name : '없음'}`;
-        document.getElementById('p1-ult-name').textContent = `${s1.skills.ult} [V]`;
-
-        document.getElementById('p1-sk1-label').textContent = s1.skills.basic;
-        document.getElementById('p1-sk2-label').textContent = s1.skills.sp1;
-        document.getElementById('p1-sk3-label').textContent = s1.skills.sp2;
-        document.getElementById('mob-sk1-label').textContent = s1.skills.basic;
-        document.getElementById('mob-sk2-label').textContent = s1.skills.sp1;
-        document.getElementById('mob-sk3-label').textContent = s1.skills.sp2;
-        document.getElementById('mob-ult-label').textContent = s1.skills.ult;
-
-        document.getElementById('p2-hud-portrait').innerHTML = getCharacterSvg(p2.type, p2.level, 26, p2.variant || null);
-        document.getElementById('p2-name-label').textContent = p2.name;
-        document.getElementById('p2-lv-pill').textContent = `Lv.${p2.level}`;
-        document.getElementById('p2-pet-pill').textContent = `펫: ${PET_ROSTER[p2.petId]?.name || '버터링'}`;
-        document.getElementById('p2-ult-name').textContent = `${s2.skills.ult} [/]`;
-
-        const isPvp = this.mode === 'pvp' && !this.storyChapterId && !this.multiMode;
-        document.getElementById('pvp-round-banner').classList.toggle('hidden', !isPvp);
-        document.getElementById('p1-round-wins').classList.toggle('hidden', !isPvp);
-        document.getElementById('p2-round-wins').classList.toggle('hidden', !isPvp);
-        if (isPvp) {
-            document.getElementById('pvp-round-label').textContent = `${this.pvpRound}라운드`;
-            document.getElementById('p1-round-wins').textContent = `${this.pvpWins[0]}승`;
-            document.getElementById('p2-round-wins').textContent = `${this.pvpWins[1]}승`;
-        }
-    }
-
-    getOpponent(fighter) {
-        return this.players[0] === fighter ? this.players[1] : this.players[0];
-    }
-
-    returnToLobby() {
-        this.parkourStage = null;
-        this.ultCinematic = null;
-        this.players = [];
+        this.aiDifficulty = opts.aiDiff || this.aiDifficulty;
+        this.players = [p1, p2];
         this.pets = [];
+        if (opts.p1Pet && PET_ROSTER[opts.p1Pet]) {
+            this.pets.push(new PetCompanion(p1, opts.p1Pet));
+        }
+        if (opts.p2Pet && PET_ROSTER[opts.p2Pet]) {
+            this.pets.push(new PetCompanion(p2, opts.p2Pet));
+        }
+
         this.projectiles = [];
         this.beams = [];
         this.puddles = [];
         this.particles = [];
-        if (this.multiMode) {
-            this.multiBridge.leaveRoom();
-            this.multiMode = false;
-        }
-        this.setScreen('lobby');
+        this.ultCinematic = null;
+        this.battleTimer = 99;
+
+        const p1Spec = CHARACTER_ROSTER[p1.type] || CHARACTER_ROSTER.bread;
+        const p2Spec = CHARACTER_ROSTER[p2.type] || CHARACTER_ROSTER.egg;
+        document.getElementById('p1-hud-portrait').innerHTML = getCharacterSvg(p1.type, p1.level, 26);
+        document.getElementById('p1-name-label').textContent = p1.name;
+        document.getElementById('p1-lv-pill').textContent = `Lv.${p1.level}`;
+        document.getElementById('p1-pet-pill').textContent = `펫: ${opts.p1Pet && PET_ROSTER[opts.p1Pet] ? PET_ROSTER[opts.p1Pet].name : '없음'}`;
+        document.getElementById('p1-sk1-label').textContent = p1Spec.skills.basic;
+        document.getElementById('p1-sk2-label').textContent = p1Spec.skills.sp1;
+        document.getElementById('p1-sk3-label').textContent = p1Spec.skills.sp2;
+        document.getElementById('mob-sk1-label').textContent = p1Spec.skills.basic;
+        document.getElementById('mob-sk2-label').textContent = p1Spec.skills.sp1;
+        document.getElementById('mob-sk3-label').textContent = p1Spec.skills.sp2;
+        document.getElementById('mob-ult-label').textContent = p1Spec.skills.ult;
+
+        document.getElementById('p2-hud-portrait').innerHTML = getCharacterSvg(p2.type, p2.level, 26, p2.variant);
+        document.getElementById('p2-name-label').textContent = p2.name;
+        document.getElementById('p2-lv-pill').textContent = `Lv.${p2.level}`;
+        document.getElementById('p2-pet-pill').textContent = `펫: ${opts.p2Pet && PET_ROSTER[opts.p2Pet] ? PET_ROSTER[opts.p2Pet].name : '없음'}`;
+        document.getElementById('p2-sk1-label').textContent = p2Spec.skills.basic;
+        document.getElementById('p2-sk2-label').textContent = p2Spec.skills.sp1;
+        document.getElementById('p2-sk3-label').textContent = p2Spec.skills.sp2;
+
+        this.setScreen('playing');
+        this.updateBattleHUD();
     }
 
-    startBreadSandwichUlt(attacker, target, damage) {
-        if (!attacker || !target) return;
-        attacker.inCinematics = true;
-        attacker.dashState = null;
-        attacker.ultDashState = null;
-        attacker.slamState = null;
-
+    startBreadSandwichUlt(caster, target, damage) {
+        caster.inCinematics = true;
         target.inCinematics = true;
-        target.dashState = null;
-        target.ultDashState = null;
-        target.slamState = null;
-        target.z = 0;
-        target.vz = 0;
-
-        const dir = target.x >= attacker.x ? 1 : -1;
-        attacker.facing = dir;
-        const bounds = getBoardXBounds(target.footY, attacker.w);
-        attacker.x = clamp(target.x - dir * 74, bounds.minX, bounds.maxX);
-        attacker.footY = target.footY;
-
-        sfx.playHit();
-        const cx = target.x + target.w / 2;
-        for (let i = 0; i < 12; i++) {
-            this.particles.push(new SoftParticle(
-                cx,
-                target.footY - 28,
-                (Math.random() - 0.5) * 260,
-                -90 - Math.random() * 140,
-                i % 2 === 0 ? '#FFE28A' : '#D89654',
-                5,
-                0.42
-            ));
-        }
-
+        sfx.playExplosion();
         this.ultCinematic = {
-            kind: 'bread_sandwich',
-            attacker,
+            caster,
             target,
             damage,
-            dir,
-            timer: 0,
-            duration: 1.48,
-            dingPlayed: false,
-            sizzleAcc: 0
+            timer: 1.15,
+            maxTimer: 1.15,
+            hitApplied: false
         };
     }
 
     updateUltCinematic(dt) {
+        if (!this.ultCinematic) return;
         const c = this.ultCinematic;
-        if (!c) return;
-        c.timer += dt;
+        c.timer -= dt;
+        const progress = 1 - Math.max(0, c.timer / c.maxTimer);
 
-        const { attacker, target, damage, dir } = c;
-        const cx = target.x + target.w / 2;
-
-        if (c.timer >= 0.28 && c.timer < 1.05) {
-            target.toastedTimer = 4.5;
-            target.toasted = true;
-            c.sizzleAcc += dt;
-            if (c.sizzleAcc >= 0.08) {
-                c.sizzleAcc = 0;
-                this.particles.push(new SoftParticle(
-                    cx + (Math.random() - 0.5) * 56,
-                    target.footY - 56,
-                    (Math.random() - 0.5) * 60,
-                    -130 - Math.random() * 80,
-                    Math.random() < 0.5 ? 'rgba(255, 255, 255, 0.85)' : '#FF9F43',
-                    5.2,
-                    0.45
-                ));
-            }
-        }
-
-        if (c.timer >= 1.05 && !c.dingPlayed) {
-            c.dingPlayed = true;
+        if (progress >= 0.62 && !c.hitApplied) {
+            c.hitApplied = true;
+            c.target.inCinematics = false;
+            c.target.toasted = true;
+            c.target.toastedTimer = 2.5;
+            c.target.takeDamage(c.damage, c.caster.facing * 420);
+            c.target.inCinematics = true;
             sfx.playDing();
-            sfx.playExplosion();
-            target.inCinematics = false;
-            target.takeDamage(damage, dir * 680);
-            target.vz = 440;
-            target.z = 14;
-            target.inCinematics = true;
-
-            for (let i = 0; i < 18; i++) {
-                this.particles.push(new SoftParticle(
-                    cx,
-                    target.footY - 32,
-                    (Math.random() - 0.5) * 340,
-                    -140 - Math.random() * 190,
-                    i % 3 === 0 ? '#FFE066' : (i % 3 === 1 ? '#EC4863' : '#FFFDF9'),
-                    5.5,
-                    0.55
-                ));
-            }
         }
 
-        if (c.timer >= c.duration) {
-            attacker.inCinematics = false;
-            target.inCinematics = false;
+        if (c.timer <= 0) {
+            c.caster.inCinematics = false;
+            c.target.inCinematics = false;
             this.ultCinematic = null;
         }
     }
 
     drawUltCinematic(ctx) {
+        if (!this.ultCinematic) return;
         const c = this.ultCinematic;
-        if (!c || c.kind !== 'bread_sandwich') return;
-
-        const { target, timer } = c;
-        const cx = target.x + target.w / 2;
-        const cy = target.footY - target.h * 0.52;
+        const tx = c.target.x + c.target.w / 2;
+        const ty = c.target.footY - 30;
+        const progress = 1 - Math.max(0, c.timer / c.maxTimer);
+        const squeeze = Math.sin(Math.min(1, progress * 1.4) * Math.PI) * 34;
 
         ctx.save();
-        ctx.fillStyle = 'rgba(44, 24, 12, 0.24)';
+        ctx.fillStyle = 'rgba(44, 26, 16, 0.32)';
         ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-        const clampProgress = clamp(timer / 0.24, 0, 1);
-        const popProgress = timer >= 1.05 ? clamp((timer - 1.05) / 0.35, 0, 1) : 0;
-        const heatRatio = clamp((timer - 0.25) / 0.8, 0, 1);
-        const shakeX = (timer >= 0.25 && timer < 1.05) ? Math.sin(timer * 68) * 3.8 : 0;
-        const shakeY = (timer >= 0.25 && timer < 1.05) ? Math.cos(timer * 54) * 2.2 : 0;
-
-        let spread = 150 * (1 - clampProgress) + 27;
-        let popLift = 0;
-        let sliceTilt = 0;
-        if (popProgress > 0) {
-            spread = 27 + popProgress * 78;
-            popLift = popProgress * 46;
-            sliceTilt = popProgress * 0.34;
-        }
-
-        const crustColor = heatRatio > 0.55 ? '#9E5422' : (heatRatio > 0.25 ? '#BD6E32' : '#D89654');
-        const crumbColor = heatRatio > 0.55 ? '#E6B273' : '#FFF8EB';
-
-        if (timer >= 0.2 && timer < 1.15) {
-            const glowAlpha = Math.sin(timer * 24) * 0.16 + 0.62;
-            ctx.save();
-            ctx.translate(cx + shakeX, cy + shakeY);
-            ctx.strokeStyle = `rgba(255, 94, 43, ${glowAlpha})`;
-            ctx.lineWidth = 4.5;
-            roundRect(ctx, -56, -48, 112, 88, 16);
-            ctx.stroke();
-
-            ctx.fillStyle = 'rgba(255, 110, 48, 0.18)';
-            roundRect(ctx, -54, -46, 108, 84, 15);
-            ctx.fill();
-            ctx.restore();
-        }
-
-        [-1, 1].forEach((side) => {
-            ctx.save();
-            ctx.translate(cx + side * spread + shakeX, cy - popLift + shakeY);
-            ctx.rotate(side * sliceTilt);
-
-            ctx.fillStyle = crustColor;
-            ctx.strokeStyle = '#4A2E1B';
-            ctx.lineWidth = 3.2;
-            roundRect(ctx, -13, -38, 26, 74, 8);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = crumbColor;
-            roundRect(ctx, -8.5, -33, 17, 64, 5);
-            ctx.fill();
-
-            if (heatRatio > 0.2) {
-                ctx.strokeStyle = 'rgba(122, 54, 18, 0.45)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(-5, -20);
-                ctx.lineTo(5, -10);
-                ctx.moveTo(-5, 0);
-                ctx.lineTo(5, 10);
-                ctx.moveTo(-5, 18);
-                ctx.lineTo(5, 26);
-                ctx.stroke();
-            }
-            ctx.restore();
-        });
-
-        ctx.save();
-        ctx.font = '900 18px "Jua", sans-serif';
-        ctx.textAlign = 'center';
-        const labelText = timer < 0.28
-            ? '샌드위치 압착!'
-            : (timer < 1.05 ? '지글지글 토스팅 중...!' : '띵! 노릇노릇 완성!');
-        ctx.lineWidth = 4;
+        ctx.fillStyle = '#D89654';
         ctx.strokeStyle = '#4A2E1B';
-        ctx.strokeText(labelText, cx, cy - 62 - popLift);
-        ctx.fillStyle = timer >= 1.05 ? '#FFE066' : '#FFFDF9';
-        ctx.fillText(labelText, cx, cy - 62 - popLift);
-        ctx.restore();
+        ctx.lineWidth = 3;
+        roundRect(ctx, tx - 68 + squeeze, ty - 38, 26, 76, 7);
+        ctx.fill();
+        ctx.stroke();
 
+        roundRect(ctx, tx + 42 - squeeze, ty - 38, 26, 76, 7);
+        ctx.fill();
+        ctx.stroke();
         ctx.restore();
     }
 
-    handleMatchEnd(p1Won, reasonText) {
-        this.ultCinematic = null;
-        this.state = 'gameover';
+    getOpponent(fighter) {
+        return this.players.find(p => p !== fighter) || null;
+    }
+
+    handleInput() {
         const [p1, p2] = this.players;
-
-        if (this.mode === 'pvp' && !this.storyChapterId && !this.multiMode) {
-            if (p1Won) this.pvpWins[0] += 1;
-            else this.pvpWins[1] += 1;
-            if (this.pvpWins[0] < 2 && this.pvpWins[1] < 2) {
-                this.pvpRound += 1;
-                this.showToast(`${p1Won ? '1P' : '2P'} 라운드 승리!`, '다음 라운드를 시작합니다');
-                this.startMatch();
-                return;
+        if (p1 && !p1.isAI) {
+            let vx = 0;
+            let vy = 0;
+            if (this.keys['KeyA']) vx -= 1;
+            if (this.keys['KeyD']) vx += 1;
+            if (this.keys['KeyW']) vy -= 1;
+            if (this.keys['KeyS']) vy += 1;
+            if (Math.abs(this.mobileJoyX) > 0.05 || Math.abs(this.mobileJoyY) > 0.05) {
+                vx = this.mobileJoyX;
+                vy = this.mobileJoyY;
             }
+            p1.vx = vx;
+            p1.vy = vy;
         }
-
-        if (this.storyChapterId && p1Won) {
-            const ch = STORY_CHAPTERS.find(c => c.id === this.storyChapterId);
-            if (ch) {
-                const reward = progression.completeStoryChapter(ch.id, p1.type);
-                this.openStoryDialogue(ch, 'outro', () => {
-                    this.showGameOverModal(true, `${ch.title} 클리어!`, reward, true);
-                    if (reward.unlockedTraining || reward.unlockedPetName) {
-                        const toMenuBtn = document.getElementById('btn-to-menu');
-                        const onMenuClick = () => {
-                            toMenuBtn?.removeEventListener('click', onMenuClick);
-                            setTimeout(() => {
-                                if (this.state === 'lobby') {
-                                    this.triggerChapterOneUnlockSpotlight();
-                                }
-                            }, 120);
-                        };
-                        toMenuBtn?.addEventListener('click', onMenuClick);
-                    }
-                });
-                return;
-            }
+        if (p2 && !p2.isAI && !p2.isRemoteControlled) {
+            let vx2 = 0;
+            let vy2 = 0;
+            if (this.keys['ArrowLeft']) vx2 -= 1;
+            if (this.keys['ArrowRight']) vx2 += 1;
+            if (this.keys['ArrowUp']) vy2 -= 1;
+            if (this.keys['ArrowDown']) vy2 += 1;
+            p2.vx = vx2;
+            p2.vy = vy2;
         }
-
-        const reward = progression.grantMatchRewards(p1Won, p1.petId);
-        this.showGameOverModal(p1Won, reasonText, reward, Boolean(this.storyChapterId));
     }
 
-    showGameOverModal(p1Won, subtitle, reward, isStory) {
-        document.getElementById('winner-title').textContent = p1Won ? '승리!' : '아쉬운 패배!';
-        document.getElementById('winner-subtitle').textContent = subtitle;
-        document.getElementById('reward-badge-text').textContent = `+${reward.earnedExp} EXP · +${reward.earnedCoins} G`;
-        document.getElementById('reward-acc-status').textContent =
-            `계정 Lv.${progression.data.accountLevel} · 보유 코인 ${progression.data.infiniteCoins ? '∞' : progression.data.coins} G`;
-        document.getElementById('reward-levelup-tag').classList.toggle('hidden', !reward.leveledUp);
+    updateBattle(dt) {
+        this.handleInput();
 
-        const unlocks = [];
-        if (reward.unlockedTraining) unlocks.push('훈련 해금! 훈련으로 경험치(EXP)를 모을 수 있어요');
-        if (reward.unlockedBreadUpgrade) unlocks.push('식빵이 강화 기능 해금!');
-        if (reward.unlockedCharName) unlocks.push(`신규 캐릭터 [${reward.unlockedCharName}] 합류!`);
-        if (reward.unlockedPetName) unlocks.push(`신규 펫 [${reward.unlockedPetName}] 합류!`);
-        const unlockBox = document.getElementById('reward-unlock-box');
-        if (unlocks.length > 0) {
-            unlockBox.classList.remove('hidden');
-            document.getElementById('reward-unlock-names').textContent = unlocks.join(' · ');
-        } else {
-            unlockBox.classList.add('hidden');
-        }
-
-        document.getElementById('btn-story-next').classList.toggle('hidden', !isStory);
-        document.getElementById('gameover-screen')?.classList.remove('hidden');
-    }
-
-    update(dt) {
-        if (this.state === 'parkour' && this.parkourStage) {
-            this.parkourStage.update(dt);
-            if (!this.parkourStage || this.state !== 'parkour') return;
-            const pct = clamp(Math.round(((this.parkourStage.player.x) / Math.max(1, this.parkourStage.goalX)) * 100), 0, 100);
-            document.getElementById('parkour-progress-bar').style.width = `${pct}%`;
-            document.getElementById('parkour-progress-text').textContent = `${pct}%`;
-            document.getElementById('parkour-coins-earned').textContent = this.parkourStage.coinsEarned;
-            document.getElementById('parkour-hearts-text').textContent = '♥ '.repeat(this.parkourStage.hearts).trim();
+        if (this.ultCinematic) {
+            this.updateUltCinematic(dt);
             return;
         }
 
-        if (this.state !== 'playing') return;
-
         this.battleTimer = Math.max(0, this.battleTimer - dt);
-        document.getElementById('battle-timer').textContent = Math.ceil(this.battleTimer);
 
-        const [p1, p2] = this.players;
-        if (p1) {
-            let kx = 0;
-            let ky = 0;
-            if (this.keys['KeyA']) kx -= 1;
-            if (this.keys['KeyD']) kx += 1;
-            if (this.keys['KeyW']) ky -= 1;
-            if (this.keys['KeyS']) ky += 1;
-            if (this.mode === 'ai' || this.multiMode) {
-                if (this.keys['ArrowLeft']) kx -= 1;
-                if (this.keys['ArrowRight']) kx += 1;
-                if (this.keys['ArrowUp']) ky -= 1;
-                if (this.keys['ArrowDown']) ky += 1;
-            }
-            if (Math.abs(this.mobileJoyX) > 0.05 || Math.abs(this.mobileJoyY) > 0.05) {
-                kx = this.mobileJoyX;
-                ky = this.mobileJoyY;
-            }
-            p1.vx = kx;
-            p1.vy = ky;
-            p1.update(dt, this);
-        }
-
-        if (p2) {
-            if (!p2.isAI && !p2.isRemoteControlled) {
-                let kx2 = 0;
-                let ky2 = 0;
-                if (this.keys['ArrowLeft']) kx2 -= 1;
-                if (this.keys['ArrowRight']) kx2 += 1;
-                if (this.keys['ArrowUp']) ky2 -= 1;
-                if (this.keys['ArrowDown']) ky2 += 1;
-                p2.vx = kx2;
-                p2.vy = ky2;
-            }
-            p2.update(dt, this);
-        }
-
-        if (this.multiMode && p1) {
-            this.multiBridge.syncFighterState(dt, p1);
-        }
-
+        for (const p of this.players) p.update(dt, this);
         for (const pet of this.pets) pet.update(dt, this);
-        if (this.ultCinematic) {
-            this.updateUltCinematic(dt);
-        }
+
         for (let i = this.projectiles.length - 1; i >= 0; i--) {
             this.projectiles[i].update(dt, this);
             if (this.projectiles[i].life <= 0) this.projectiles.splice(i, 1);
@@ -7274,31 +6938,36 @@ class MinimalBreadGame {
             if (this.particles[i].life <= 0) this.particles.splice(i, 1);
         }
 
-        this.updateHUD();
+        if (this.multiMode && this.players[0]) {
+            this.multiBridge.syncFighterState(dt, this.players[0]);
+        }
 
+        this.updateBattleHUD();
+
+        const [p1, p2] = this.players;
         if (p1 && p2) {
-            if (p1.hp <= 0 || p2.hp <= 0) {
-                this.handleMatchEnd(p2.hp <= 0, p2.hp <= 0 ? `${p1.name}의 멋진 승리!` : `${p2.name}에게 패배했습니다.`);
-            } else if (this.battleTimer <= 0) {
-                const p1Won = (p1.hp / p1.maxHp) >= (p2.hp / p2.maxHp);
-                this.handleMatchEnd(p1Won, '시간 종료 판정!');
+            if (p1.hp <= 0 || p2.hp <= 0 || this.battleTimer <= 0) {
+                const p1Won = p1.hp >= p2.hp && p1.hp > 0;
+                this.endMatch(p1Won, this.battleTimer <= 0 ? '시간 종료 판정!' : 'KO 승부 결정!');
             }
         }
     }
 
-    updateHUD() {
+    updateBattleHUD() {
         const [p1, p2] = this.players;
         if (!p1 || !p2) return;
 
-        document.getElementById('p1-hp-bar').style.width = `${(p1.hp / p1.maxHp) * 100}%`;
+        document.getElementById('battle-timer').textContent = Math.ceil(this.battleTimer);
+
         document.getElementById('p1-hp-text').textContent = `${Math.ceil(p1.hp)} / ${p1.maxHp}`;
+        document.getElementById('p1-hp-bar').style.width = `${clamp((p1.hp / p1.maxHp) * 100, 0, 100)}%`;
         const p1UltPct = Math.floor((p1.ult / p1.maxUlt) * 100);
         document.getElementById('p1-ult-bar').style.width = `${p1UltPct}%`;
         document.getElementById('p1-ult-text').textContent = `${p1UltPct}%`;
         document.getElementById('mob-ult-pct').textContent = `${p1UltPct}%`;
 
-        document.getElementById('p2-hp-bar').style.width = `${(p2.hp / p2.maxHp) * 100}%`;
         document.getElementById('p2-hp-text').textContent = `${Math.ceil(p2.hp)} / ${p2.maxHp}`;
+        document.getElementById('p2-hp-bar').style.width = `${clamp((p2.hp / p2.maxHp) * 100, 0, 100)}%`;
         const p2UltPct = Math.floor((p2.ult / p2.maxUlt) * 100);
         document.getElementById('p2-ult-bar').style.width = `${p2UltPct}%`;
         document.getElementById('p2-ult-text').textContent = `${p2UltPct}%`;
@@ -7307,8 +6976,8 @@ class MinimalBreadGame {
             const el = document.getElementById(id);
             if (!el) return;
             if (val > 0.05) {
-                el.classList.remove('hidden');
                 el.textContent = val.toFixed(1);
+                el.classList.remove('hidden');
             } else {
                 el.classList.add('hidden');
             }
@@ -7324,25 +6993,225 @@ class MinimalBreadGame {
         setCd('p2-cd-sp2', p2.cdSp2);
     }
 
-    drawCuttingBoard(ctx) {
+    updateParkourHUD() {
+        const pk = this.parkourStage;
+        if (!pk) return;
+        const heartsStr = Array.from({ length: 3 }, (_, i) => i < pk.hearts ? '♥' : '♡').join(' ');
+        document.getElementById('parkour-hearts-text').textContent = heartsStr;
+        const pct = Math.round(clamp((pk.player.x / Math.max(1, pk.goalX)) * 100, 0, 100));
+        document.getElementById('parkour-progress-text').textContent = `${pct}%`;
+        document.getElementById('parkour-progress-bar').style.width = `${pct}%`;
+        document.getElementById('parkour-coins-earned').textContent = pk.coinsEarned;
+    }
+
+    endMatch(p1Won, reasonText) {
+        this.state = 'gameover';
+        const chId = this.storyChapterId;
+        const ch = chId ? STORY_CHAPTERS.find(c => c.id === chId) : null;
+
+        const finishModal = (rewardInfo) => {
+            const modal = document.getElementById('gameover-screen');
+            modal?.classList.remove('hidden');
+
+            document.getElementById('winner-title').textContent = p1Won ? '승리!' : '아쉬운 패배!';
+            document.getElementById('winner-subtitle').textContent = ch
+                ? `CHAPTER ${ch.id} · ${ch.title} (${reasonText})`
+                : reasonText;
+
+            const unlockBox = document.getElementById('reward-unlock-box');
+            const unlockNames = document.getElementById('reward-unlock-names');
+            const unlocks = [];
+            if (rewardInfo.unlockedCharName) unlocks.push(`신규 캐릭터 [${rewardInfo.unlockedCharName}] 영입!`);
+            if (rewardInfo.unlockedPetName) unlocks.push(`동료 펫 [${rewardInfo.unlockedPetName}] 합류!`);
+            if (rewardInfo.unlockedBreadUpgrade) unlocks.push('식빵이 강화 · 훈련 · 상점 해금!');
+
+            if (unlocks.length > 0 && unlockBox && unlockNames) {
+                unlockNames.textContent = unlocks.join(' · ');
+                unlockBox.classList.remove('hidden');
+            } else {
+                unlockBox?.classList.add('hidden');
+            }
+
+            document.getElementById('reward-badge-text').textContent = `+${rewardInfo.earnedExp} EXP · +${rewardInfo.earnedCoins} G`;
+            document.getElementById('reward-acc-status').textContent = `계정 Lv.${progression.data.accountLevel} · 보유 코인 ${progression.data.coins.toLocaleString()} G`;
+            document.getElementById('reward-levelup-tag')?.classList.toggle('hidden', !rewardInfo.leveledUp);
+            document.getElementById('btn-story-next')?.classList.toggle('hidden', !ch);
+        };
+
+        if (ch && p1Won) {
+            const rewardInfo = progression.completeStoryChapter(ch.id, this.p1Choice || 'bread');
+            if (rewardInfo.unlockedTraining) {
+                this._pendingCh1Spotlight = true;
+            }
+            this.openDialogue(ch, ch.outro, () => finishModal(rewardInfo));
+        } else {
+            const rewardInfo = progression.grantMatchRewards(p1Won, progression.data.p1Pet);
+            finishModal(rewardInfo);
+        }
+    }
+
+    triggerChapterOneUnlockSpotlight() {
+        const steps = [];
+        if (document.getElementById('dock-btn-pet') && !document.getElementById('dock-btn-pet').classList.contains('hidden')) {
+            steps.push({
+                selector: '#dock-btn-pet',
+                text: '첫 번째로 [동료 펫] 창이 열렸어! 방금 합류한 잼돌이를 확인하고 함께 싸울 수 있어!'
+            });
+        }
+        if (document.getElementById('dock-btn-shop') && !document.getElementById('dock-btn-shop').classList.contains('hidden')) {
+            steps.push({
+                selector: '#dock-btn-shop',
+                text: '두 번째는 [상점]이야! 모은 코인으로 새 브런치 캐릭터와 동료 펫을 뽑을 수 있어!'
+            });
+        }
+        steps.push({
+            selector: '#btn-center-upgrade',
+            text: '세 번째는 [캐릭터 강화]! 코인을 사용해 체력과 공격력을 키우고 외형도 진화시켜 보자!'
+        });
+        if (document.getElementById('lobby-mode-buttons') && !document.getElementById('lobby-mode-buttons').classList.contains('hidden')) {
+            steps.push({
+                selector: '#lobby-mode-buttons',
+                text: '마지막으로 [훈련] 모드가 개방됐어! AI·2P·코드 멀티 훈련으로 경험치(EXP)를 모아봐!'
+            });
+        }
+
+        this.spotlightSteps = steps;
+        this.spotlightIdx = 0;
+        document.getElementById('lobby-spotlight-overlay')?.classList.remove('hidden');
+        document.getElementById('spotlight-bread-art').innerHTML = getCharacterSvg('bread', progression.getCharLevel('bread'), 52);
+        this.renderSpotlightStep();
+    }
+
+    renderSpotlightStep() {
+        const step = this.spotlightSteps[this.spotlightIdx];
+        if (!step) return;
+        const target = document.querySelector(step.selector);
+        const rect = target ? target.getBoundingClientRect() : { left: WORLD_W / 2 - 60, top: WORLD_H / 2 - 24, right: WORLD_W / 2 + 60, bottom: WORLD_H / 2 + 24, width: 120, height: 48 };
+        const pad = 8;
+        const l = Math.max(0, rect.left - pad);
+        const t = Math.max(0, rect.top - pad);
+        const r = Math.min(WORLD_W, rect.right + pad);
+        const b = Math.min(WORLD_H, rect.bottom + pad);
+
+        const dimTop = document.getElementById('spotlight-dim-top');
+        const dimBottom = document.getElementById('spotlight-dim-bottom');
+        const dimLeft = document.getElementById('spotlight-dim-left');
+        const dimRight = document.getElementById('spotlight-dim-right');
+        const ring = document.getElementById('spotlight-cutout-ring');
+
+        if (dimTop) dimTop.style.height = `${t}px`;
+        if (dimBottom) dimBottom.style.height = `${Math.max(0, WORLD_H - b)}px`;
+        if (dimLeft) {
+            dimLeft.style.top = `${t}px`;
+            dimLeft.style.height = `${Math.max(0, b - t)}px`;
+            dimLeft.style.width = `${l}px`;
+        }
+        if (dimRight) {
+            dimRight.style.top = `${t}px`;
+            dimRight.style.height = `${Math.max(0, b - t)}px`;
+            dimRight.style.width = `${Math.max(0, WORLD_W - r)}px`;
+        }
+        if (ring) {
+            ring.style.left = `${l}px`;
+            ring.style.top = `${t}px`;
+            ring.style.width = `${Math.max(0, r - l)}px`;
+            ring.style.height = `${Math.max(0, b - t)}px`;
+        }
+
+        document.getElementById('spotlight-step-badge').textContent = `${this.spotlightIdx + 1} / ${this.spotlightSteps.length}`;
+        document.getElementById('spotlight-guide-text').textContent = step.text;
+        const nextBtn = document.getElementById('btn-spotlight-next');
+        if (nextBtn) {
+            nextBtn.textContent = this.spotlightIdx >= this.spotlightSteps.length - 1 ? '알겠어! ✔' : '다음 ▶';
+        }
+    }
+
+    advanceSpotlight() {
+        this.spotlightIdx += 1;
+        if (this.spotlightIdx >= this.spotlightSteps.length) {
+            document.getElementById('lobby-spotlight-overlay')?.classList.add('hidden');
+            return;
+        }
+        this.renderSpotlightStep();
+    }
+
+    returnToLobby(switchScreen = true) {
+        this.players = [];
+        this.pets = [];
+        this.projectiles = [];
+        this.beams = [];
+        this.puddles = [];
+        this.particles = [];
+        this.parkourStage = null;
+        this.ultCinematic = null;
+        this.storyChapterId = null;
+        if (switchScreen) this.setScreen('lobby');
+    }
+
+    openDevAuth() {
+        if (progression.data.devMode) {
+            document.getElementById('dev-panel')?.classList.remove('hidden');
+            this.refreshDevPanel();
+            return;
+        }
+        document.getElementById('dev-auth-modal')?.classList.remove('hidden');
+        const inp = document.getElementById('dev-password-input');
+        if (inp) {
+            inp.value = '';
+            inp.focus();
+        }
+    }
+
+    refreshDevPanel() {
+        const infBtn = document.getElementById('btn-dev-inf-coins');
+        if (infBtn) infBtn.textContent = `코인 무한 토글 (${progression.data.infiniteCoins ? 'ON' : 'OFF'})`;
+
+        const box = document.getElementById('dev-chapter-toggles');
+        if (box) {
+            box.innerHTML = STORY_CHAPTERS.map(ch => {
+                const cleared = progression.isStoryChapterCleared(ch.id);
+                return `
+                    <button type="button" data-dev-ch="${ch.id}" class="px-2 py-1 rounded-lg border text-[10px] font-black cursor-pointer ${cleared ? 'bg-[#FFE28A] border-[#7A5236] text-[#4A2C16]' : 'bg-[#FAF3E8] border-[#DEC7A8] text-[#7D5A44]'}">
+                        CH.${ch.id}
+                    </button>
+                `;
+            }).join('');
+            box.querySelectorAll('[data-dev-ch]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.dataset.devCh);
+                    const next = !progression.isStoryChapterCleared(id);
+                    progression.setStoryChapterCleared(id, next);
+                    progression.save();
+                    this.refreshDevPanel();
+                    this.refreshLobbyUI();
+                });
+            });
+        }
+    }
+
+    drawKitchenBackground(ctx) {
         const m = getBoardMetrics();
+
         ctx.fillStyle = '#FAF3E8';
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        ctx.fillRect(0, 0, WORLD_W, m.counterTopY);
 
         drawWallDecorations(ctx, m.counterTopY);
 
-        ctx.fillStyle = '#EFE4D2';
+        ctx.fillStyle = '#EFE3D0';
         ctx.fillRect(0, m.counterTopY, WORLD_W, WORLD_H - m.counterTopY);
-        ctx.strokeStyle = '#C9B398';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(0, m.counterTopY);
-        ctx.lineTo(WORLD_W, m.counterTopY);
-        ctx.stroke();
 
         drawCounterDecorations(ctx, m);
 
         ctx.save();
+        ctx.fillStyle = 'rgba(74, 44, 20, 0.2)';
+        ctx.beginPath();
+        ctx.moveTo(m.bLeft - 8, m.boardBackY + 10);
+        ctx.lineTo(m.bRight + 8, m.boardBackY + 10);
+        ctx.lineTo(m.fRight + 14, m.boardFrontY + m.boardThick + 12);
+        ctx.lineTo(m.fLeft - 14, m.boardFrontY + m.boardThick + 12);
+        ctx.closePath();
+        ctx.fill();
+
         ctx.fillStyle = '#DDA972';
         ctx.strokeStyle = '#5C3A21';
         ctx.lineWidth = 3.2;
@@ -7364,43 +7233,48 @@ class MinimalBreadGame {
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
+
+        const handleY = Math.round((m.boardBackY + m.boardFrontY) * 0.52);
+        ctx.fillStyle = '#DDA972';
+        roundRect(ctx, m.fRight - 14, handleY - 12, 36, 24, 8);
+        ctx.fill();
+        ctx.stroke();
         ctx.restore();
 
         drawForegroundBoardProps(ctx, m);
     }
 
-    draw() {
-        const ctx = this.ctx;
-        if (this.state === 'lobby' || this.state === 'login' || this.state === 'loading' || this.state === 'shop' || this.state === 'story') {
-            ctx.fillStyle = '#FAF3E8';
-            ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-            return;
-        }
-        if (this.state === 'parkour' && this.parkourStage) {
-            this.parkourStage.draw(ctx);
-            return;
-        }
-
-        this.drawCuttingBoard(ctx);
-
-        for (const p of this.puddles) p.draw(ctx);
-
-        const drawables = [...this.players, ...this.pets].sort((a, b) => a.footY - b.footY);
-        for (const item of drawables) item.draw(ctx);
-
-        for (const proj of this.projectiles) proj.draw(ctx);
-        for (const beam of this.beams) beam.draw(ctx);
-        if (this.ultCinematic) {
-            this.drawUltCinematic(ctx);
-        }
-        for (const part of this.particles) part.draw(ctx);
-    }
-
     loop(now) {
         const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
         this.lastTime = now;
-        this.update(dt);
-        this.draw();
+
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, WORLD_W, WORLD_H);
+
+        if (this.state === 'parkour' && this.parkourStage) {
+            this.parkourStage.update(dt);
+            this.parkourStage.draw(ctx);
+            this.updateParkourHUD();
+        } else if (this.state === 'playing' || this.state === 'gameover') {
+            if (this.state === 'playing') {
+                this.updateBattle(dt);
+            }
+            this.drawKitchenBackground(ctx);
+
+            for (const p of this.puddles) p.draw(ctx);
+
+            const drawables = [...this.players, ...this.pets].sort((a, b) => a.footY - b.footY);
+            for (const d of drawables) d.draw(ctx);
+
+            for (const b of this.beams) b.draw(ctx);
+            for (const pr of this.projectiles) pr.draw(ctx);
+            for (const pt of this.particles) pt.draw(ctx);
+
+            this.drawUltCinematic(ctx);
+        } else {
+            this.drawKitchenBackground(ctx);
+        }
+
         requestAnimationFrame((t) => this.loop(t));
     }
 }
