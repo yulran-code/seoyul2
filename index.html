@@ -464,13 +464,13 @@
                             type="password"
                             maxlength="20"
                             value=""
-                            placeholder="미리 설정된 비밀번호 입력 (1234)"
+                            placeholder="비밀번호 입력 (아무 비밀번호나 가능)"
                             class="login-input w-full px-4 py-3 text-base font-bold"
                         />
                     </div>
 
                     <p id="login-status-guide" class="text-xs font-bold text-[#7A624B] text-center">
-                        * 일반 로그인은 미리 설정된 비밀번호(1234)로 모든 닉네임에 동일하게 입장할 수 있습니다.
+                        * 닉네임이 다르면 별도의 계정으로 저장되어 처음부터 새로 시작할 수 있습니다.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
@@ -674,11 +674,19 @@
             </div>
         </div>
 
+        <!-- 대전 종료 즉시 승리/패배 배너 -->
+        <div id="battle-result-banner" class="hidden fixed inset-0 pointer-events-none flex items-center justify-center z-35 select-none">
+            <div id="battle-result-card" class="px-10 py-5 rounded-3xl bg-[#FFFDF9]/95 border-4 border-[#7A5236] shadow-2xl text-center">
+                <div id="battle-result-main" class="font-jua text-5xl sm:text-6xl tracking-wide text-[#B83B4D]">승리!</div>
+                <div id="battle-result-sub" class="text-xs sm:text-sm font-black text-[#5C3A21] mt-1.5"></div>
+            </div>
+        </div>
+
         <!-- 대전 결과 모달 -->
-        <div id="gameover-screen" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-40 select-none">
+        <div id="gameover-screen" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-45 select-none">
             <div class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
                 <div>
-                    <h2 id="winner-title" class="font-jua text-2xl sm:text-3xl text-[#4A2C16]">승리!</h2>
+                    <h2 id="winner-title" class="font-jua text-3xl sm:text-4xl text-[#B83B4D]">승리!</h2>
                     <p id="winner-subtitle" class="text-xs sm:text-sm font-bold text-[#7D5A44] mt-1"></p>
                 </div>
 
@@ -716,7 +724,7 @@
             <div id="spotlight-dim-right" class="fixed right-0 bg-[#1B1009]/70 transition-all duration-200 pointer-events-none"></div>
             <div id="spotlight-cutout-ring" class="fixed rounded-2xl border-3 border-[#FFE28A] shadow-[0_0_24px_rgba(255,226,138,0.85)] transition-all duration-200 pointer-events-none"></div>
 
-            <div class="fixed inset-x-0 bottom-24 sm:bottom-28 flex justify-center px-4 pointer-events-auto">
+            <div id="spotlight-dialog-wrap" class="fixed inset-x-0 bottom-24 sm:bottom-28 flex justify-center px-4 transition-all duration-200 pointer-events-auto">
                 <div class="max-w-xl w-full bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-4 shadow-2xl flex items-center gap-3.5">
                     <div id="spotlight-bread-art" class="shrink-0 w-16 h-16 rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] flex items-center justify-center"></div>
                     <div class="flex-1 min-w-0">
@@ -2816,9 +2824,26 @@ const BRUNCH_FUSIONS = {
 
 class ProgressionManager {
     constructor() {
-        this.storageKey = 'bread_pvp_progression_v1';
+        this.storageKey = this.getStorageKeyForNick('토스트 마스터');
         this.data = this.getDefaultData();
         this.load();
+    }
+
+    getStorageKeyForNick(nick) {
+        const cleanNick = (nick || '').trim() || '토스트 마스터';
+        return `bread_pvp_progression_v1_nick_${encodeURIComponent(cleanNick)}`;
+    }
+
+    loadForNickname(nick) {
+        const cleanNick = (nick || '').trim() || '토스트 마스터';
+        this.storageKey = this.getStorageKeyForNick(cleanNick);
+        this._cloudSessionMeta = null;
+        const isExisting = this.load();
+        this.data.chefName = cleanNick;
+        if (!isExisting) {
+            this.save();
+        }
+        return isExisting;
     }
 
     getDefaultData() {
@@ -2857,7 +2882,10 @@ class ProgressionManager {
     load() {
         try {
             const raw = localStorage.getItem(this.storageKey);
-            if (!raw) return;
+            if (!raw) {
+                this.data = this.getDefaultData();
+                return false;
+            }
             const parsed = JSON.parse(raw);
             const def = this.getDefaultData();
             this.data = {
@@ -2875,8 +2903,10 @@ class ProgressionManager {
                 this.data.p1Pet = this.data.ownedPets[0] || null;
             }
             this.syncInfiniteCoins();
+            return true;
         } catch (e) {
             this.data = this.getDefaultData();
+            return false;
         }
     }
 
@@ -2926,6 +2956,7 @@ class ProgressionManager {
         if (merged.p1Pet && !merged.ownedPets.includes(merged.p1Pet)) {
             merged.p1Pet = merged.ownedPets[0] || null;
         }
+        this.storageKey = this.getStorageKeyForNick(merged.chefName);
         this.data = merged;
         this._cloudSessionMeta = sessionMeta || null;
         this.syncInfiniteCoins();
@@ -2935,7 +2966,9 @@ class ProgressionManager {
     }
 
     reset() {
+        const currentChef = this.data.chefName || '토스트 마스터';
         this.data = this.getDefaultData();
+        this.data.chefName = currentChef;
         this.save();
     }
 
@@ -5696,26 +5729,13 @@ class MinimalBreadGame {
         });
 
         document.getElementById('btn-normal-login')?.addEventListener('click', () => {
-            const guide = document.getElementById('login-status-guide');
             const rawNick = (document.getElementById('login-nickname-input')?.value || '').trim();
-            const pw = document.getElementById('login-password-input')?.value || '';
-            const presetPw = '1234';
-
-            if (pw !== presetPw) {
-                if (guide) {
-                    guide.textContent = '비밀번호가 일치하지 않습니다. 미리 설정된 비밀번호(1234)를 입력해 주세요.';
-                    guide.className = 'text-xs font-black text-[#E05A6D] text-center';
-                }
-                this.showToast('비밀번호가 일치하지 않습니다!', '미리 설정된 비밀번호(1234)를 입력해 주세요');
-                return;
-            }
-
-            progression.load();
-            const finalNick = rawNick || progression.data.chefName || '토스트 마스터';
-            progression.data.chefName = finalNick;
-            progression._cloudSessionMeta = null;
-            progression.save();
-            this.startLoadingSequence(finalNick, true);
+            const finalNick = rawNick || '토스트 마스터';
+            const isExisting = progression.loadForNickname(finalNick);
+            this.p1Choice = 'bread';
+            this.leftDrawerTab = null;
+            this.rightDrawerOpen = false;
+            this.startLoadingSequence(finalNick, isExisting);
         });
 
         document.getElementById('login-form')?.addEventListener('submit', async (e) => {
@@ -6099,7 +6119,7 @@ class MinimalBreadGame {
     startLoadingSequence(chefName, isExisting) {
         this.setScreen('loading');
         document.getElementById('loading-chef-greeting').textContent =
-            `${chefName} 셰프님, ${isExisting ? '기존 주방 데이터를 불러왔어요!' : '식빵이와 동료들이 도마에 모이고 있어요!'}`;
+            `${chefName} 셰프님, ${isExisting ? '기존 주방 데이터를 불러왔어요!' : '새 계정이 생성되어 처음부터 모험을 시작해요!'}`;
 
         document.getElementById('load-char-egg').innerHTML = getCharacterSvg('egg', 2, 48);
         document.getElementById('load-char-milk').innerHTML = getCharacterSvg('milk', 2, 42);
@@ -6121,7 +6141,6 @@ class MinimalBreadGame {
             if (lbl) lbl.textContent = steps[Math.min(2, Math.floor(pct / 38))];
             if (pct >= 100) {
                 clearInterval(this._loadTimer);
-                progression.ensureChapterOneClearedOnExit();
                 setTimeout(() => this.setScreen('lobby'), 180);
             }
         }, 70);
@@ -6618,6 +6637,22 @@ class MinimalBreadGame {
         ringEl.style.top = `${t}px`;
         ringEl.style.width = `${Math.max(0, r - l)}px`;
         ringEl.style.height = `${h}px`;
+
+        const dialogWrap = document.getElementById('spotlight-dialog-wrap');
+        if (dialogWrap) {
+            const margin = 16;
+            const dialogH = dialogWrap.offsetHeight || 116;
+            const targetCenterY = (t + b) / 2;
+            if (targetCenterY > window.innerHeight * 0.48) {
+                const topPos = Math.min(88, Math.max(16, t - dialogH - margin));
+                dialogWrap.style.top = `${topPos}px`;
+                dialogWrap.style.bottom = 'auto';
+            } else {
+                const bottomPos = Math.min(104, Math.max(16, window.innerHeight - b - dialogH - margin));
+                dialogWrap.style.bottom = `${bottomPos}px`;
+                dialogWrap.style.top = 'auto';
+            }
+        }
     }
 
     advanceLobbySpotlight() {
@@ -6689,6 +6724,8 @@ class MinimalBreadGame {
     }
 
     startStoryBattle(ch) {
+        clearTimeout(this._matchEndTimer);
+        document.getElementById('battle-result-banner')?.classList.add('hidden');
         this.storyChapterId = ch.id;
         this.multiMode = false;
         this.aiDifficulty = ch.aiDiff || 'normal';
@@ -6743,6 +6780,8 @@ class MinimalBreadGame {
     }
 
     startMatch() {
+        clearTimeout(this._matchEndTimer);
+        document.getElementById('battle-result-banner')?.classList.add('hidden');
         const m = getBoardMetrics();
         const midY = Math.round((m.minFootY + m.maxFootY) * 0.52);
         const p1Type = this.p1Choice || 'bread';
@@ -6798,6 +6837,8 @@ class MinimalBreadGame {
     }
 
     startCodeMultiplayerBattle(roomData, role) {
+        clearTimeout(this._matchEndTimer);
+        document.getElementById('battle-result-banner')?.classList.add('hidden');
         document.getElementById('multi-pet-waiting-overlay')?.classList.add('hidden');
         document.getElementById('multi-room-modal')?.classList.add('hidden');
         this.multiMode = true;
@@ -6964,6 +7005,8 @@ class MinimalBreadGame {
     }
 
     returnToLobby() {
+        clearTimeout(this._matchEndTimer);
+        document.getElementById('battle-result-banner')?.classList.add('hidden');
         this.parkourStage = null;
         this.ultCinematic = null;
         this.players = [];
@@ -7175,50 +7218,84 @@ class MinimalBreadGame {
     }
 
     handleMatchEnd(p1Won, reasonText) {
+        if (this.state === 'match_ending' || this.state === 'gameover') return;
         this.ultCinematic = null;
-        this.state = 'gameover';
+        this.state = 'match_ending';
         const [p1, p2] = this.players;
 
-        if (this.mode === 'pvp' && !this.storyChapterId && !this.multiMode) {
-            if (p1Won) this.pvpWins[0] += 1;
-            else this.pvpWins[1] += 1;
-            if (this.pvpWins[0] < 2 && this.pvpWins[1] < 2) {
-                this.pvpRound += 1;
-                this.showToast(`${p1Won ? '1P' : '2P'} 라운드 승리!`, '다음 라운드를 시작합니다');
-                this.startMatch();
-                return;
-            }
+        const banner = document.getElementById('battle-result-banner');
+        const card = document.getElementById('battle-result-card');
+        const mainTxt = document.getElementById('battle-result-main');
+        const subTxt = document.getElementById('battle-result-sub');
+        if (banner && card && mainTxt && subTxt) {
+            mainTxt.textContent = p1Won ? '승리!' : '패배!';
+            mainTxt.className = p1Won
+                ? 'font-jua text-5xl sm:text-6xl tracking-wide text-[#B83B4D]'
+                : 'font-jua text-5xl sm:text-6xl tracking-wide text-[#3F53AD]';
+            card.className = p1Won
+                ? 'px-10 py-5 rounded-3xl bg-[#FFFDF9]/95 border-4 border-[#E05A6D] shadow-2xl text-center'
+                : 'px-10 py-5 rounded-3xl bg-[#FFFDF9]/95 border-4 border-[#5B73D6] shadow-2xl text-center';
+            subTxt.textContent = this.mode === 'pvp' && !this.storyChapterId && !this.multiMode
+                ? (p1Won ? '1P 승리 · 2P 패배' : '1P 패배 · 2P 승리')
+                : reasonText;
+            banner.classList.remove('hidden');
         }
 
-        if (this.storyChapterId && p1Won) {
-            const ch = STORY_CHAPTERS.find(c => c.id === this.storyChapterId);
-            if (ch) {
-                const reward = progression.completeStoryChapter(ch.id, p1.type);
-                this.openStoryDialogue(ch, 'outro', () => {
-                    this.showGameOverModal(true, `${ch.title} 클리어!`, reward, true);
-                    if (reward.unlockedTraining || reward.unlockedPetName) {
-                        const toMenuBtn = document.getElementById('btn-to-menu');
-                        const onMenuClick = () => {
-                            toMenuBtn?.removeEventListener('click', onMenuClick);
-                            setTimeout(() => {
-                                if (this.state === 'lobby') {
-                                    this.triggerChapterOneUnlockSpotlight();
-                                }
-                            }, 120);
-                        };
-                        toMenuBtn?.addEventListener('click', onMenuClick);
-                    }
-                });
-                return;
-            }
-        }
+        if (p1Won) sfx.playDing();
+        else sfx.playHit();
 
-        const reward = progression.grantMatchRewards(p1Won, p1.petId);
-        this.showGameOverModal(p1Won, reasonText, reward, Boolean(this.storyChapterId));
+        clearTimeout(this._matchEndTimer);
+        this._matchEndTimer = setTimeout(() => {
+            banner?.classList.add('hidden');
+            this.state = 'gameover';
+
+            if (this.mode === 'pvp' && !this.storyChapterId && !this.multiMode) {
+                if (p1Won) this.pvpWins[0] += 1;
+                else this.pvpWins[1] += 1;
+                if (this.pvpWins[0] < 2 && this.pvpWins[1] < 2) {
+                    this.pvpRound += 1;
+                    this.showToast(`${p1Won ? '1P 승리! (2P 패배)' : '2P 승리! (1P 패배)'}`, '다음 라운드를 시작합니다');
+                    this.startMatch();
+                    return;
+                }
+            }
+
+            if (this.storyChapterId && p1Won) {
+                const ch = STORY_CHAPTERS.find(c => c.id === this.storyChapterId);
+                if (ch) {
+                    const reward = progression.completeStoryChapter(ch.id, p1.type);
+                    this.openStoryDialogue(ch, 'outro', () => {
+                        this.showGameOverModal(true, `${ch.title} 클리어!`, reward, true);
+                        if (reward.unlockedTraining || reward.unlockedPetName) {
+                            const toMenuBtn = document.getElementById('btn-to-menu');
+                            const onMenuClick = () => {
+                                toMenuBtn?.removeEventListener('click', onMenuClick);
+                                setTimeout(() => {
+                                    if (this.state === 'lobby') {
+                                        this.triggerChapterOneUnlockSpotlight();
+                                    }
+                                }, 120);
+                            };
+                            toMenuBtn?.addEventListener('click', onMenuClick);
+                        }
+                    });
+                    return;
+                }
+            }
+
+            const reward = progression.grantMatchRewards(p1Won, p1.petId);
+            this.showGameOverModal(p1Won, reasonText, reward, Boolean(this.storyChapterId));
+        }, 1100);
     }
 
     showGameOverModal(p1Won, subtitle, reward, isStory) {
-        document.getElementById('winner-title').textContent = p1Won ? '승리!' : '아쉬운 패배!';
+        const titleEl = document.getElementById('winner-title');
+        if (titleEl) {
+            titleEl.textContent = p1Won ? '승리!' : '패배!';
+            titleEl.className = p1Won
+                ? 'font-jua text-3xl sm:text-4xl text-[#B83B4D]'
+                : 'font-jua text-3xl sm:text-4xl text-[#3F53AD]';
+        }
         document.getElementById('winner-subtitle').textContent = subtitle;
         document.getElementById('reward-badge-text').textContent = `+${reward.earnedExp} EXP · +${reward.earnedCoins} G`;
         document.getElementById('reward-acc-status').textContent =
