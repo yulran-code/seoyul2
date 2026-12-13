@@ -1412,31 +1412,31 @@
             </div>
 
             <!-- 모바일 버전 전용 터치 조이스틱 & 스킬 패드 -->
-            <div id="mobile-battle-controls" class="hidden fixed inset-x-0 bottom-3 px-4 flex items-end justify-between pointer-events-none">
+            <div id="mobile-battle-controls" class="hidden fixed inset-x-0 bottom-3 px-4 flex items-end justify-between pointer-events-none touch-none select-none">
                 <div id="mobile-joy-base" class="pointer-events-auto relative w-28 h-28 rounded-full bg-[#FFFDF9]/80 border-3 border-[#7A5236] shadow-lg flex items-center justify-center touch-none">
                     <div class="w-16 h-16 rounded-full border border-dashed border-[#B89674]/60 pointer-events-none"></div>
                     <div id="mobile-joy-knob" class="absolute w-12 h-12 rounded-full bg-[#FFE28A] border-2.5 border-[#5C3A21] shadow-md pointer-events-none"></div>
                 </div>
 
-                <div class="pointer-events-auto flex flex-col items-end gap-2">
-                    <div class="flex items-center gap-2">
-                        <button id="btn-mob-fusion" type="button" class="hidden px-3.5 h-11 rounded-2xl bg-[#FFF6D6] border-2.5 border-[#D4B475] font-jua text-xs text-[#7A5218] shadow-md active:scale-95">
+                <div class="pointer-events-auto flex flex-col items-end gap-2 touch-none">
+                    <div class="flex items-center gap-2 touch-none">
+                        <button id="btn-mob-fusion" type="button" class="hidden touch-none px-3.5 h-11 rounded-2xl bg-[#FFF6D6] border-2.5 border-[#D4B475] font-jua text-xs text-[#7A5218] shadow-md active:scale-95">
                             <span id="mob-sk4-label">합체</span>
                         </button>
-                        <button id="btn-mob-ult" type="button" class="px-4 h-12 rounded-2xl bg-[#F7B731] border-2.5 border-[#5C3A21] font-jua text-sm text-[#4A2C16] shadow-md active:scale-95">
+                        <button id="btn-mob-ult" type="button" class="touch-none px-4 h-12 rounded-2xl bg-[#F7B731] border-2.5 border-[#5C3A21] font-jua text-sm text-[#4A2C16] shadow-md active:scale-95">
                             <span id="mob-ult-label">궁극기</span> <span id="mob-ult-pct" class="text-[11px] font-black">0%</span>
                         </button>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button id="btn-mob-sp1" type="button" class="relative w-16 h-14 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-xs text-[#4A2C16] shadow-md active:scale-95 flex flex-col items-center justify-center">
+                    <div class="flex items-center gap-2 touch-none">
+                        <button id="btn-mob-sp1" type="button" class="touch-none relative w-16 h-14 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-xs text-[#4A2C16] shadow-md active:scale-95 flex flex-col items-center justify-center">
                             <span id="mob-sk2-label">특수1</span>
                             <span id="mob-cd-sp1" class="hidden text-[10px] font-black text-[#E05A6D]">0.0</span>
                         </button>
-                        <button id="btn-mob-sp2" type="button" class="relative w-16 h-14 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-xs text-[#4A2C16] shadow-md active:scale-95 flex flex-col items-center justify-center">
+                        <button id="btn-mob-sp2" type="button" class="touch-none relative w-16 h-14 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-xs text-[#4A2C16] shadow-md active:scale-95 flex flex-col items-center justify-center">
                             <span id="mob-sk3-label">특수2</span>
                             <span id="mob-cd-sp2" class="hidden text-[10px] font-black text-[#E05A6D]">0.0</span>
                         </button>
-                        <button id="btn-mob-basic" type="button" class="relative px-3.5 h-16 rounded-2xl bg-[#FFE28A] border-2.5 border-[#7A5236] font-jua text-sm text-[#4A2C16] shadow-md active:scale-95 flex flex-col items-center justify-center">
+                        <button id="btn-mob-basic" type="button" class="touch-none relative px-3.5 h-16 rounded-2xl bg-[#FFE28A] border-2.5 border-[#7A5236] font-jua text-sm text-[#4A2C16] shadow-md active:scale-95 flex flex-col items-center justify-center">
                             <span id="mob-sk1-label">기본</span>
                             <span id="mob-cd-basic" class="hidden text-[10px] font-black text-[#E05A6D]">0.0</span>
                         </button>
@@ -1480,10 +1480,10 @@
             </div>
 
             <!-- 하단 조작 키 & 터치 컨트롤 -->
-            <div class="fixed inset-x-0 bottom-3 flex items-center justify-between px-4 max-w-5xl mx-auto">
-                <div id="pk-mobile-left-pad" class="hidden flex items-center gap-2 pointer-events-auto">
-                    <button id="btn-pk-touch-left" type="button" class="w-12 h-12 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-lg text-[#4A2C16] shadow-md active:scale-95">◀</button>
-                    <button id="btn-pk-touch-right" type="button" class="w-12 h-12 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-lg text-[#4A2C16] shadow-md active:scale-95">▶</button>
+            <div class="fixed inset-x-0 bottom-3 flex items-center justify-between px-4 max-w-5xl mx-auto touch-none">
+                <div id="pk-mobile-left-pad" class="hidden flex items-center gap-2 pointer-events-auto touch-none">
+                    <button id="btn-pk-touch-left" type="button" class="touch-none w-12 h-12 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-lg text-[#4A2C16] shadow-md active:scale-95">◀</button>
+                    <button id="btn-pk-touch-right" type="button" class="touch-none w-12 h-12 rounded-2xl bg-[#FFFDF9]/95 border-2.5 border-[#7A5236] font-jua text-lg text-[#4A2C16] shadow-md active:scale-95">▶</button>
                 </div>
 
                 <div id="pk-pc-key-guide" class="flex mx-auto bg-[#FFFDF9]/92 border-2 border-[#DEC7A8] rounded-2xl px-4 py-1.5 items-center gap-3 shadow-sm text-xs font-bold text-[#5C3A21]">
@@ -1496,10 +1496,10 @@
                     <span><span class="key-cap">S</span> / <span class="key-cap">↓</span> 급강하</span>
                 </div>
 
-                <div id="pk-mobile-right-pad" class="hidden flex items-center gap-2 pointer-events-auto">
-                    <button id="btn-pk-touch-fastfall" type="button" class="px-3 h-12 rounded-2xl bg-[#E6ECFC] border-2.5 border-[#3B4C99] font-jua text-xs text-[#2B3A7A] shadow-md active:scale-95">급강하 ▼</button>
-                    <button id="btn-pk-touch-dash" type="button" class="px-3.5 h-12 rounded-2xl bg-[#FFD1DC] border-2.5 border-[#8C3B4A] font-jua text-sm text-[#5C1F2B] shadow-md active:scale-95">대시 💨</button>
-                    <button id="btn-pk-touch-jump" type="button" class="px-4 h-12 rounded-2xl bg-[#FFE28A] border-2.5 border-[#7A5236] font-jua text-base text-[#4A2C16] shadow-md active:scale-95">점프 ▲</button>
+                <div id="pk-mobile-right-pad" class="hidden flex items-center gap-2 pointer-events-auto touch-none">
+                    <button id="btn-pk-touch-fastfall" type="button" class="touch-none px-3 h-12 rounded-2xl bg-[#E6ECFC] border-2.5 border-[#3B4C99] font-jua text-xs text-[#2B3A7A] shadow-md active:scale-95">급강하 ▼</button>
+                    <button id="btn-pk-touch-dash" type="button" class="touch-none px-3.5 h-12 rounded-2xl bg-[#FFD1DC] border-2.5 border-[#8C3B4A] font-jua text-sm text-[#5C1F2B] shadow-md active:scale-95">대시 💨</button>
+                    <button id="btn-pk-touch-jump" type="button" class="touch-none px-4 h-12 rounded-2xl bg-[#FFE28A] border-2.5 border-[#7A5236] font-jua text-base text-[#4A2C16] shadow-md active:scale-95">점프 ▲</button>
                 </div>
             </div>
         </div>
@@ -10882,10 +10882,22 @@ class MinimalBreadGame {
 
         const bindHold = (el, onChange) => {
             if (!el) return;
-            el.addEventListener('pointerdown', (e) => { e.preventDefault(); onChange(true); });
-            el.addEventListener('pointerup', () => onChange(false));
-            el.addEventListener('pointerleave', () => onChange(false));
-            el.addEventListener('pointercancel', () => onChange(false));
+            let activePointerId = null;
+            el.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                if (activePointerId !== null) return;
+                activePointerId = e.pointerId;
+                el.setPointerCapture?.(e.pointerId);
+                onChange(true);
+            });
+            const release = (e) => {
+                if (activePointerId === null || e.pointerId !== activePointerId) return;
+                activePointerId = null;
+                onChange(false);
+            };
+            el.addEventListener('pointerup', release);
+            el.addEventListener('pointercancel', release);
+            el.addEventListener('lostpointercapture', release);
         };
         bindHold(document.getElementById('btn-pk-touch-left'), (v) => { if (this.parkourStage) this.parkourStage.touchLeft = v; });
         bindHold(document.getElementById('btn-pk-touch-right'), (v) => { if (this.parkourStage) this.parkourStage.touchRight = v; });
@@ -10902,7 +10914,7 @@ class MinimalBreadGame {
         const joyBase = document.getElementById('mobile-joy-base');
         const joyKnob = document.getElementById('mobile-joy-knob');
         if (joyBase && joyKnob) {
-            let joyActive = false;
+            let joyPointerId = null;
             const updateJoy = (clientX, clientY) => {
                 const rect = joyBase.getBoundingClientRect();
                 const cx = rect.left + rect.width * 0.5;
@@ -10920,21 +10932,35 @@ class MinimalBreadGame {
                 this.mobileJoyY = dy / maxR;
             };
             const resetJoy = () => {
-                joyActive = false;
+                joyPointerId = null;
                 joyKnob.style.transform = 'translate(0px, 0px)';
                 this.mobileJoyX = 0;
                 this.mobileJoyY = 0;
             };
             joyBase.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
-                joyActive = true;
+                if (joyPointerId !== null) return;
+                joyPointerId = e.pointerId;
+                joyBase.setPointerCapture?.(e.pointerId);
                 updateJoy(e.clientX, e.clientY);
             });
-            window.addEventListener('pointermove', (e) => {
-                if (joyActive) updateJoy(e.clientX, e.clientY);
-            });
-            window.addEventListener('pointerup', resetJoy);
-            window.addEventListener('pointercancel', resetJoy);
+            const onJoyMove = (e) => {
+                if (joyPointerId !== null && e.pointerId === joyPointerId) {
+                    updateJoy(e.clientX, e.clientY);
+                }
+            };
+            const onJoyEnd = (e) => {
+                if (joyPointerId !== null && e.pointerId === joyPointerId) {
+                    resetJoy();
+                }
+            };
+            joyBase.addEventListener('pointermove', onJoyMove);
+            joyBase.addEventListener('pointerup', onJoyEnd);
+            joyBase.addEventListener('pointercancel', onJoyEnd);
+            joyBase.addEventListener('lostpointercapture', onJoyEnd);
+            window.addEventListener('pointermove', onJoyMove);
+            window.addEventListener('pointerup', onJoyEnd);
+            window.addEventListener('pointercancel', onJoyEnd);
         }
 
         const triggerP1Skill = (skill) => {
