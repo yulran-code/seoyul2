@@ -430,9 +430,29 @@
 
         <!-- 셰프 로그인 화면 -->
         <div id="login-screen" class="absolute inset-0 bg-[#F7F3EA] flex items-center justify-center p-4 z-50 select-none">
-            <div class="absolute top-3.5 left-4 flex items-center gap-1 bg-[#FFFDF9]/95 border border-[#C9AE8E] rounded-xl p-1 shadow-2xs">
-                <button type="button" data-device-mode="pc" class="device-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-[#FFE28A] text-[#4A2C16] cursor-pointer">💻 PC 버전</button>
-                <button type="button" data-device-mode="mobile" class="device-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-black text-[#6E503B] cursor-pointer">📱 모바일 버전</button>
+            <div class="absolute top-3.5 left-4 inline-flex items-center gap-1 bg-[#FFFDF9]/95 border-2 border-[#C9AE8E] rounded-2xl p-1 shadow-2xs">
+                <button type="button" data-device-mode="pc" class="device-mode-btn px-3 py-1.5 rounded-xl text-xs font-black bg-[#F5DC84] text-[#4A2C16] cursor-pointer inline-flex items-center gap-1.5 transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="13" rx="3" fill="#5A3B28" stroke="#4A2C16" stroke-width="1.8"/>
+                        <rect x="5.2" y="5" width="13.6" height="9" rx="1.6" fill="#8FB3F9"/>
+                        <rect x="6.4" y="6" width="11.2" height="7" rx="1.1" fill="#DCE8FF"/>
+                        <rect x="9.2" y="7.4" width="5.6" height="4.2" rx="1.1" fill="#F6C84C" stroke="#5A3B28" stroke-width="1.3"/>
+                        <rect x="10" y="16" width="4" height="2.2" fill="#5A3B28"/>
+                        <rect x="5" y="18.2" width="14" height="3.3" rx="1.4" fill="#5A3B28" stroke="#4A2C16" stroke-width="1.2"/>
+                        <line x1="7.2" y1="19.8" x2="16.8" y2="19.8" stroke="#FFFDF9" stroke-width="1.4" stroke-dasharray="1.6 1.2" stroke-linecap="round"/>
+                    </svg>
+                    <span>PC 버전</span>
+                </button>
+                <button type="button" data-device-mode="mobile" class="device-mode-btn px-3 py-1.5 rounded-xl text-xs font-black text-[#6E503B] hover:text-[#4A2C16] cursor-pointer inline-flex items-center gap-1.5 transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="6.5" y="2.5" width="11" height="19" rx="2.8" fill="#F29EB0" stroke="#4A2C16" stroke-width="2.1"/>
+                        <line x1="10.8" y1="4.4" x2="13.2" y2="4.4" stroke="#4A2C16" stroke-width="1.3" stroke-linecap="round"/>
+                        <rect x="8.2" y="6" width="7.6" height="11.2" rx="1" fill="#FFFDF9"/>
+                        <rect x="9.8" y="9" width="4.4" height="5.2" rx="1" fill="#F6C84C" stroke="#5A3B28" stroke-width="1.3"/>
+                        <circle cx="12" cy="19.2" r="1.15" fill="#F6C84C" stroke="#4A2C16" stroke-width="1.1"/>
+                    </svg>
+                    <span>모바일 버전</span>
+                </button>
             </div>
             <div class="absolute top-3.5 right-4 flex items-center gap-1.5">
                 <button
@@ -920,7 +940,22 @@
                 </button>
 
                 <div class="text-center">
-                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none">🏰 브런치 공국</h2>
+                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none inline-flex items-center justify-center gap-1.5">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                            <rect x="3.5" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                            <rect x="19" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                            <path d="M2.5 11.5L6.25 6.5L10 11.5H2.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M18 11.5L21.75 6.5L25.5 11.5H18Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                            <rect x="8.5" y="12.5" width="11" height="11.5" rx="1.2" fill="#FFE28A" stroke="#4A2C16" stroke-width="1.9"/>
+                            <rect x="9.5" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
+                            <rect x="12.8" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
+                            <rect x="16.1" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
+                            <line x1="14" y1="3.2" x2="14" y2="10" stroke="#4A2C16" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M14 3.5L19.5 5.4L14 7.3V3.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.3" stroke-linejoin="round"/>
+                            <path d="M11.6 24V19.2C11.6 17.8 12.7 16.8 14 16.8C15.3 16.8 16.4 17.8 16.4 19.2V24H11.6Z" fill="#7A4928" stroke="#4A2C16" stroke-width="1.6"/>
+                        </svg>
+                        <span>브런치 공국</span>
+                    </h2>
                     <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">스토리 1~12장 완주로 세워진 주방의 황금 공국을 번영시키세요!</p>
                 </div>
 
@@ -1311,15 +1346,35 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <div class="flex items-center gap-0.5 bg-[#FFFDF9]/95 border-2 border-[#B89674] rounded-2xl p-0.5 shadow-sm">
-                        <button type="button" data-device-mode="pc" class="device-mode-btn px-2 py-1.5 rounded-xl text-[11px] font-black bg-[#FFE28A] text-[#4A2C16] cursor-pointer">💻 PC</button>
-                        <button type="button" data-device-mode="mobile" class="device-mode-btn px-2 py-1.5 rounded-xl text-[11px] font-black text-[#6E503B] cursor-pointer">📱 모바일</button>
+                    <div class="inline-flex items-center gap-1 bg-[#FFFDF9]/95 border-2 border-[#C9AE8E] rounded-2xl p-1 shadow-2xs">
+                        <button type="button" data-device-mode="pc" class="device-mode-btn px-3 py-1.5 rounded-xl text-xs font-black bg-[#F5DC84] text-[#4A2C16] cursor-pointer inline-flex items-center gap-1.5 transition">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="13" rx="3" fill="#5A3B28" stroke="#4A2C16" stroke-width="1.8"/>
+                                <rect x="5.2" y="5" width="13.6" height="9" rx="1.6" fill="#8FB3F9"/>
+                                <rect x="6.4" y="6" width="11.2" height="7" rx="1.1" fill="#DCE8FF"/>
+                                <rect x="9.2" y="7.4" width="5.6" height="4.2" rx="1.1" fill="#F6C84C" stroke="#5A3B28" stroke-width="1.3"/>
+                                <rect x="10" y="16" width="4" height="2.2" fill="#5A3B28"/>
+                                <rect x="5" y="18.2" width="14" height="3.3" rx="1.4" fill="#5A3B28" stroke="#4A2C16" stroke-width="1.2"/>
+                                <line x1="7.2" y1="19.8" x2="16.8" y2="19.8" stroke="#FFFDF9" stroke-width="1.4" stroke-dasharray="1.6 1.2" stroke-linecap="round"/>
+                            </svg>
+                            <span>PC 버전</span>
+                        </button>
+                        <button type="button" data-device-mode="mobile" class="device-mode-btn px-3 py-1.5 rounded-xl text-xs font-black text-[#6E503B] hover:text-[#4A2C16] cursor-pointer inline-flex items-center gap-1.5 transition">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="6.5" y="2.5" width="11" height="19" rx="2.8" fill="#F29EB0" stroke="#4A2C16" stroke-width="2.1"/>
+                                <line x1="10.8" y1="4.4" x2="13.2" y2="4.4" stroke="#4A2C16" stroke-width="1.3" stroke-linecap="round"/>
+                                <rect x="8.2" y="6" width="7.6" height="11.2" rx="1" fill="#FFFDF9"/>
+                                <rect x="9.8" y="9" width="4.4" height="5.2" rx="1" fill="#F6C84C" stroke="#5A3B28" stroke-width="1.3"/>
+                                <circle cx="12" cy="19.2" r="1.15" fill="#F6C84C" stroke="#4A2C16" stroke-width="1.1"/>
+                            </svg>
+                            <span>모바일 버전</span>
+                        </button>
                     </div>
                     <div class="flex items-center gap-1 bg-[#FFFDF9]/95 border-2 border-[#D4B475] rounded-2xl px-3 py-1.5 shadow-sm">
                         <span class="text-xs font-black text-[#8C6218]">코인</span>
                         <span id="acc-coins-text" class="font-jua text-sm sm:text-base text-[#6E4A0E]">300 G</span>
                     </div>
-                    <button id="btn-admin-mode" type="button" class="px-2.5 py-2 rounded-2xl bg-[#FFE28A]/95 hover:bg-[#FFD454] border-2 border-[#7A5236] text-xs font-black text-[#4A2C16] shadow-sm cursor-pointer inline-flex items-center gap-1">
+                    <button id="btn-admin-mode" type="button" class="hidden px-2.5 py-2 rounded-2xl bg-[#FFE28A]/95 hover:bg-[#FFD454] border-2 border-[#7A5236] text-xs font-black text-[#4A2C16] shadow-sm cursor-pointer items-center gap-1">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M12 2.5L4.5 5.8V11.6C4.5 16.5 7.7 20.9 12 22C16.3 20.9 19.5 16.5 19.5 11.6V5.8L12 2.5Z" fill="#6F94E0" stroke="#4A2C16" stroke-width="2.2" stroke-linejoin="round"/>
                             <path d="M12 5.2L7.2 7.3V11.5C7.2 14.9 9.2 18 12 19.1V5.2Z" fill="#9BB6F0"/>
@@ -1327,7 +1382,7 @@
                         </svg>
                         <span>운영자</span>
                     </button>
-                    <button id="btn-dev-mode" type="button" class="px-2.5 py-2 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#FFE28A] border-2 border-[#B89674] text-xs font-black text-[#5C3A21] shadow-sm cursor-pointer">
+                    <button id="btn-dev-mode" type="button" class="hidden px-2.5 py-2 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#FFE28A] border-2 border-[#B89674] text-xs font-black text-[#5C3A21] shadow-sm cursor-pointer">
                         개발자 모드
                     </button>
                     <button id="btn-reset-progress" type="button" class="px-2.5 py-2 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#FDE4E8] border-2 border-[#C9AE8E] text-xs font-black text-[#7D5A44] shadow-sm cursor-pointer">
@@ -1399,7 +1454,7 @@
             </div>
 
             <!-- 중앙 선택 파이터 쇼케이스 -->
-            <div class="flex flex-col items-center justify-center my-auto gap-3">
+            <div id="lobby-showcase" class="flex flex-col items-center justify-center my-auto gap-3">
                 <div class="inline-flex items-center gap-2 bg-[#FFFDF9]/95 border-2 border-[#E6C5CA] rounded-full px-4 py-1.5 shadow-xs">
                     <span id="sc-p1-lv" class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] text-xs font-black text-[#4A2C16]">Lv.1</span>
                     <span id="sc-p1-name" class="font-jua text-base sm:text-xl text-[#B83B4D]">갓 구운 식빵이</span>
@@ -1431,7 +1486,7 @@
             </div>
 
             <!-- 우측 조작 가이드 독 & 서랍 -->
-            <div class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center gap-2">
+            <div id="lobby-right-dock" class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center gap-2">
                 <div id="right-drawer" class="hidden side-drawer rounded-3xl p-3.5 w-64 sm:w-72 max-h-[62vh] overflow-y-auto space-y-2">
                     <div class="flex items-center justify-between border-b border-[#E5D3BC] pb-2">
                         <span class="font-jua text-base text-[#4A2C16]">조작 & 스킬 안내</span>
@@ -1446,7 +1501,7 @@
             </div>
 
             <!-- 하단 모드 선택 & 출격 바 -->
-            <div class="flex flex-wrap items-center justify-between gap-2.5 bg-[#FFFDF9]/95 border-2.5 border-[#C9AE8E] rounded-3xl px-4 py-2.5 shadow-md">
+            <div id="lobby-bottom-bar" class="flex flex-wrap items-center justify-between gap-2.5 bg-[#FFFDF9]/95 border-2.5 border-[#C9AE8E] rounded-3xl px-4 py-2.5 shadow-md">
                 <div id="lobby-mode-buttons" class="hidden flex flex-wrap items-center gap-1.5">
                     <span class="px-2.5 py-1 rounded-xl bg-[#FFF6D6] border border-[#DFC178] text-[11px] font-black text-[#7A5218]">
                         훈련 (AI · 2P · 코드 멀티)
@@ -1471,7 +1526,20 @@
                         <span id="story-direct-ch-badge" class="px-1.5 py-0.5 rounded-full bg-[#FFFDF9] text-[10px] font-black text-[#8C3B4A]">CH.1</span>
                     </button>
                     <button id="btn-open-principality" type="button" class="hidden principality-btn rounded-2xl px-3.5 py-2 font-jua text-xs sm:text-sm flex items-center gap-1.5">
-                        <span>🏰 브런치 공국</span>
+                        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                            <rect x="3.5" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                            <rect x="19" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                            <path d="M2.5 11.5L6.25 6.5L10 11.5H2.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M18 11.5L21.75 6.5L25.5 11.5H18Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                            <rect x="8.5" y="12.5" width="11" height="11.5" rx="1.2" fill="#FFE28A" stroke="#4A2C16" stroke-width="1.9"/>
+                            <rect x="9.5" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
+                            <rect x="12.8" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
+                            <rect x="16.1" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
+                            <line x1="14" y1="3.2" x2="14" y2="10" stroke="#4A2C16" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M14 3.5L19.5 5.4L14 7.3V3.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.3" stroke-linejoin="round"/>
+                            <path d="M11.6 24V19.2C11.6 17.8 12.7 16.8 14 16.8C15.3 16.8 16.4 17.8 16.4 19.2V24H11.6Z" fill="#7A4928" stroke="#4A2C16" stroke-width="1.6"/>
+                        </svg>
+                        <span>브런치 공국</span>
                         <span id="principality-btn-badge" class="px-1.5 py-0.5 rounded-full bg-[#FFFDF9] text-[10px] font-black text-[#6E470B]">개방</span>
                     </button>
                     <button id="btn-start-match" type="button" class="hidden clean-btn rounded-2xl px-5 py-2 font-jua text-sm sm:text-base">
@@ -1739,8 +1807,8 @@
         <div id="dev-auth-modal" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-[60] select-none">
             <form id="dev-auth-form" class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-5 max-w-xs w-full shadow-2xl space-y-3 text-center">
                 <h3 class="font-jua text-xl text-[#4A2C16]">개발자 모드 인증</h3>
-                <p class="text-xs font-bold text-[#7D5A44]">비밀번호를 입력하세요</p>
-                <input id="dev-password-input" type="password" autocomplete="off" maxlength="8" placeholder="비밀번호" class="login-input w-full px-3.5 py-2 text-center text-base font-bold" />
+                <p class="text-xs font-bold text-[#7D5A44]">4자리 비밀번호를 입력하세요</p>
+                <input id="dev-password-input" type="password" maxlength="8" placeholder="비밀번호" class="login-input w-full px-3.5 py-2 text-center text-base font-bold" />
                 <div class="flex items-center gap-2">
                     <button type="submit" class="clean-btn flex-1 rounded-2xl py-2 font-jua text-sm">확인</button>
                     <button id="btn-close-dev-auth" type="button" class="px-3.5 py-2 rounded-2xl bg-[#EFE6D8] border-2 border-[#8C6232] font-jua text-sm text-[#4A2C16] cursor-pointer">취소</button>
@@ -1759,8 +1827,8 @@
                     </svg>
                     <span>운영자 모드 인증</span>
                 </h3>
-                <p class="text-xs font-bold text-[#7D5A44]">운영자 비밀번호를 입력하세요</p>
-                <input id="admin-password-input" type="password" autocomplete="off" maxlength="8" placeholder="비밀번호" class="login-input w-full px-3.5 py-2 text-center text-base font-bold" />
+                <p class="text-xs font-bold text-[#7D5A44]">운영자 비밀번호(4869)를 입력하세요</p>
+                <input id="admin-password-input" type="password" maxlength="8" placeholder="비밀번호" class="login-input w-full px-3.5 py-2 text-center text-base font-bold" />
                 <div class="flex items-center gap-2">
                     <button type="submit" class="clean-btn flex-1 rounded-2xl py-2 font-jua text-sm">접속</button>
                     <button id="btn-close-admin-auth" type="button" class="px-3.5 py-2 rounded-2xl bg-[#EFE6D8] border-2 border-[#8C6232] font-jua text-sm text-[#4A2C16] cursor-pointer">취소</button>
@@ -4039,8 +4107,8 @@ const DAILY_QUESTS = [
         title: '오늘의 주방 출석 체크',
         desc: '브런치 배틀 주방 도마에 출석하기',
         target: 1,
-        rewardCoins: 80,
-        rewardExp: 45,
+        rewardCoins: 8,
+        rewardExp: 5,
         borderId: null
     },
     {
@@ -4049,8 +4117,8 @@ const DAILY_QUESTS = [
         title: '도마 위 워밍업 대결',
         desc: '대결(AI · 2P · 코드 멀티 · 스토리) 1회 완료하기',
         target: 1,
-        rewardCoins: 110,
-        rewardExp: 65,
+        rewardCoins: 10,
+        rewardExp: 8,
         borderId: null
     },
     {
@@ -4059,8 +4127,8 @@ const DAILY_QUESTS = [
         title: '화려한 브런치 레시피 연타',
         desc: '전투 중 스킬(기본 · 특수 · 궁극기) 15회 사용하기',
         target: 15,
-        rewardCoins: 130,
-        rewardExp: 80,
+        rewardCoins: 10,
+        rewardExp: 8,
         borderId: null
     },
     {
@@ -4069,8 +4137,8 @@ const DAILY_QUESTS = [
         title: '도마 위 질주 본능',
         desc: '스토리 파쿠르 스테이지 1회 완주하기',
         target: 1,
-        rewardCoins: 150,
-        rewardExp: 95,
+        rewardCoins: 12,
+        rewardExp: 10,
         borderId: null
     },
     {
@@ -4079,8 +4147,8 @@ const DAILY_QUESTS = [
         title: '오늘의 브런치 승부사',
         desc: '대결에서 2회 승리 달성하기',
         target: 2,
-        rewardCoins: 200,
-        rewardExp: 120,
+        rewardCoins: 15,
+        rewardExp: 12,
         borderId: null
     },
     {
@@ -4089,8 +4157,8 @@ const DAILY_QUESTS = [
         title: '주방 투자와 성장',
         desc: '상점 뽑기/구매 또는 캐릭터·공국 강화 1회 진행하기',
         target: 1,
-        rewardCoins: 160,
-        rewardExp: 90,
+        rewardCoins: 10,
+        rewardExp: 8,
         borderId: null
     }
 ];
@@ -4102,8 +4170,8 @@ const MAIN_QUESTS = [
         title: '도마 위의 첫 발걸음',
         desc: '스토리 챕터 1 [도마 위의 눈뜸] 클리어하기',
         target: 1,
-        rewardCoins: 150,
-        rewardExp: 80,
+        rewardCoins: 30,
+        rewardExp: 20,
         borderId: 'honey_drip'
     },
     {
@@ -4112,8 +4180,8 @@ const MAIN_QUESTS = [
         title: '첫 승리의 제빵사',
         desc: '대결 누적 3회 승리 달성하기',
         target: 3,
-        rewardCoins: 220,
-        rewardExp: 130,
+        rewardCoins: 35,
+        rewardExp: 25,
         borderId: null
     },
     {
@@ -4122,8 +4190,8 @@ const MAIN_QUESTS = [
         title: '노릇노릇 성장의 맛',
         desc: '아무 캐릭터 Lv.3 이상 달성하기',
         target: 3,
-        rewardCoins: 260,
-        rewardExp: 150,
+        rewardCoins: 40,
+        rewardExp: 25,
         borderId: null
     },
     {
@@ -4132,8 +4200,8 @@ const MAIN_QUESTS = [
         title: '든든한 주방 단짝',
         desc: '동료 펫 2종 이상 영입하기',
         target: 2,
-        rewardCoins: 280,
-        rewardExp: 160,
+        rewardCoins: 45,
+        rewardExp: 30,
         borderId: null
     },
     {
@@ -4142,8 +4210,8 @@ const MAIN_QUESTS = [
         title: '아침식사 왕좌의 주인',
         desc: '스토리 1부 최종장(챕터 6) 클리어하기',
         target: 6,
-        rewardCoins: 420,
-        rewardExp: 260,
+        rewardCoins: 60,
+        rewardExp: 45,
         borderId: 'toaster_flame'
     },
     {
@@ -4152,8 +4220,8 @@ const MAIN_QUESTS = [
         title: '주방 도마의 베테랑',
         desc: '대결 누적 10회 승리 달성하기',
         target: 10,
-        rewardCoins: 480,
-        rewardExp: 320,
+        rewardCoins: 65,
+        rewardExp: 45,
         borderId: null
     },
     {
@@ -4162,8 +4230,8 @@ const MAIN_QUESTS = [
         title: '한낮의 황금 돈까스 정복',
         desc: '스토리 2부 최종장(챕터 9) 클리어하기',
         target: 9,
-        rewardCoins: 550,
-        rewardExp: 380,
+        rewardCoins: 75,
+        rewardExp: 55,
         borderId: null
     },
     {
@@ -4172,8 +4240,8 @@ const MAIN_QUESTS = [
         title: '미슐랭 오븐의 장인',
         desc: '아무 캐릭터 Lv.6 이상 달성하기',
         target: 6,
-        rewardCoins: 620,
-        rewardExp: 420,
+        rewardCoins: 80,
+        rewardExp: 60,
         borderId: 'starlight_michelin'
     },
     {
@@ -4182,8 +4250,8 @@ const MAIN_QUESTS = [
         title: '황혼의 만찬과 공국 건국',
         desc: '스토리 3부 최종장(챕터 12)까지 모두 완주하기',
         target: 12,
-        rewardCoins: 850,
-        rewardExp: 550,
+        rewardCoins: 100,
+        rewardExp: 80,
         borderId: 'grand_duke'
     },
     {
@@ -4192,8 +4260,8 @@ const MAIN_QUESTS = [
         title: '번영하는 브런치 공국',
         desc: '브런치 공국 번영도 Lv.5 이상 달성하기',
         target: 5,
-        rewardCoins: 750,
-        rewardExp: 500,
+        rewardCoins: 90,
+        rewardExp: 65,
         borderId: null
     }
 ];
@@ -9421,8 +9489,8 @@ class MinimalBreadGame {
         document.querySelectorAll('.device-mode-btn').forEach(btn => {
             const active = btn.dataset.deviceMode === this.deviceMode;
             btn.className = active
-                ? 'device-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-[#FFE28A] text-[#4A2C16] cursor-pointer'
-                : 'device-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-black text-[#6E503B] cursor-pointer';
+                ? 'device-mode-btn px-3 py-1.5 rounded-xl text-xs font-black bg-[#F5DC84] text-[#4A2C16] cursor-pointer inline-flex items-center gap-1.5 transition'
+                : 'device-mode-btn px-3 py-1.5 rounded-xl text-xs font-black text-[#6E503B] hover:text-[#4A2C16] cursor-pointer inline-flex items-center gap-1.5 transition';
         });
 
         document.getElementById('pc-battle-keybar')?.classList.toggle('hidden', isMobile);
@@ -9435,16 +9503,37 @@ class MinimalBreadGame {
         const dockWrapper = document.getElementById('lobby-dock-wrapper');
         const dockButtons = document.getElementById('lobby-dock-buttons');
         const leftDrawer = document.getElementById('left-drawer');
+        const showcaseEl = document.getElementById('lobby-showcase');
+        const rightDock = document.getElementById('lobby-right-dock');
+        const bottomBar = document.getElementById('lobby-bottom-bar');
         const dockBtnIds = ['dock-btn-char', 'dock-btn-pet', 'dock-btn-shop', 'dock-btn-quest'];
 
         if (dockWrapper && dockButtons) {
             if (isMobile) {
-                dockWrapper.className = 'flex flex-col items-center justify-center gap-2 mt-1 mb-auto z-20';
+                dockWrapper.className = 'flex flex-col items-center justify-center gap-1.5 mt-1 mb-1 z-20';
                 dockButtons.className = 'flex flex-row items-center justify-center gap-1.5 sm:gap-2';
             } else {
                 dockWrapper.className = 'flex items-center gap-2 my-auto';
                 dockButtons.className = 'flex flex-col gap-2';
             }
+        }
+
+        if (showcaseEl) {
+            showcaseEl.className = isMobile
+                ? 'flex flex-col items-center justify-center my-auto gap-1.5'
+                : 'flex flex-col items-center justify-center my-auto gap-3';
+        }
+
+        if (rightDock) {
+            rightDock.className = isMobile
+                ? 'fixed right-3 sm:right-5 top-[42%] -translate-y-1/2 z-20 flex items-center gap-2'
+                : 'fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center gap-2';
+        }
+
+        if (bottomBar) {
+            bottomBar.className = isMobile
+                ? 'flex flex-wrap items-center justify-center sm:justify-between gap-1.5 sm:gap-2 bg-[#FFFDF9]/95 border-2.5 border-[#C9AE8E] rounded-3xl px-3 py-2 mb-12 sm:mb-14 shadow-md z-20'
+                : 'flex flex-wrap items-center justify-between gap-2.5 bg-[#FFFDF9]/95 border-2.5 border-[#C9AE8E] rounded-3xl px-4 py-2.5 shadow-md';
         }
 
         dockBtnIds.forEach(id => {
