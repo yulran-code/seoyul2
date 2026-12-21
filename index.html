@@ -1483,6 +1483,7 @@
 
         <!-- 로비 화면 (#start-screen) -->
         <div id="start-screen" class="hidden absolute inset-0 bg-[#FAF3E8] flex flex-col justify-between p-3 sm:p-5 z-20 select-none">
+            <audio id="lobby-bgm-audio" src="Ready_Set_Butter.mp3" preload="auto" loop></audio>
             <!-- 상단 계정 바 -->
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 bg-[#FFFDF9]/95 border-2 border-[#C9AE8E] rounded-2xl px-3.5 py-2 shadow-sm">
@@ -5927,7 +5928,16 @@ class SimpleSound {
     }
 
     startLobbyBgm() {
-        this.startBgmLoop('lobby');
+        this.bgmDesired = true;
+        this.bgmMode = 'lobby';
+        this.stopBgm(false);
+        const audio = document.getElementById('lobby-bgm-audio');
+        if (!audio) return;
+        audio.muted = this.muted;
+        audio.volume = 0.75;
+        if (!this.muted && audio.paused) {
+            audio.play().catch(() => {});
+        }
     }
 
     startBattleBgm() {
@@ -5935,10 +5945,12 @@ class SimpleSound {
     }
 
     startStoryBgm() {
+        this.stopLobbyBgm(false);
         this.startBgmLoop('story');
     }
 
     startParkourBgm() {
+        this.stopLobbyBgm(false);
         this.startBgmLoop('parkour');
     }
 
@@ -6640,9 +6652,22 @@ class SimpleSound {
             try { node.disconnect(); } catch (e) {}
         }
         this.bgmNodes.clear();
+        if (clearDesired || this.bgmMode !== 'lobby') {
+            this.stopLobbyAudioOnly();
+        }
+    }
+
+    stopLobbyAudioOnly() {
+        const audio = document.getElementById('lobby-bgm-audio');
+        if (!audio) return;
+        try {
+            audio.pause();
+            audio.currentTime = 0;
+        } catch (e) {}
     }
 
     stopLobbyBgm(clearDesired = true) {
+        this.stopLobbyAudioOnly();
         this.stopBgm(clearDesired);
     }
 
@@ -6673,949 +6698,87 @@ class SimpleSound {
         if (loadingAudio) {
             loadingAudio.muted = this.muted;
         }
+        const lobbyAudio = document.getElementById('lobby-bgm-audio');
+        if (lobbyAudio) {
+            lobbyAudio.muted = this.muted;
+        }
         if (this.muted) {
+            if (lobbyAudio) lobbyAudio.pause();
             this.stopBgm(false);
         } else if (this.bgmDesired && this.bgmMode) {
-            this.startBgmLoop(this.bgmMode);
+            if (this.bgmMode === 'lobby') {
+                this.startLobbyBgm();
+            } else {
+                this.startBgmLoop(this.bgmMode);
+            }
         }
     }
 
-    tone(freq, dur, type = 'sine', gain = 0.08, delay = 0) {
+    playTone(freq, endFreq, dur, type = 'sine', vol = 0.08) {
         const ctx = this.ensureCtx();
         if (!ctx) return;
-        const now = ctx.currentTime + delay;
+        const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(gain, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        if (endFreq !== null && endFreq !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+        }
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
         osc.connect(g);
         g.connect(this.getOut(ctx));
         osc.start(now);
-        osc.stop(now + dur);
+        osc.stop(now + dur + 0.02);
     }
 
-    playJump() { this.tone(360, 0.11, 'triangle', 0.08); }
-    playShoot() { this.tone(540, 0.1, 'sine', 0.07); }
-    playLaser() { this.tone(240, 0.22, 'sawtooth', 0.06); }
-    playHit() { this.tone(175, 0.12, 'square', 0.07); }
-    playHeal() { this.tone(520, 0.18, 'sine', 0.08); this.tone(660, 0.18, 'sine', 0.07, 0.08); }
-    playExplosion() { this.tone(120, 0.24, 'sawtooth', 0.09); }
-    playDing() { this.tone(880, 0.28, 'sine', 0.1); this.tone(1174, 0.34, 'sine', 0.08, 0.07); }
-
-    playButtonClick() {
-        const ctx = this.ensureCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-
-        // 1단계: 경쾌한 나무-마림바 어택 탭 (G5)
-        const osc1 = ctx.createOscillator();
-        const g1 = ctx.createGain();
-        osc1.type = 'triangle';
-        osc1.frequency.setValueAtTime(784, now);
-        osc1.frequency.exponentialRampToValueAtTime(920, now + 0.024);
-        g1.gain.setValueAtTime(0.001, now);
-        g1.gain.linearRampToValueAtTime(0.11, now + 0.003);
-        g1.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
-        osc1.connect(g1);
-        g1.connect(this.getOut(ctx));
-        osc1.start(now);
-        osc1.stop(now + 0.04);
-
-        // 2단계: 맑고 통통 튀는 메뉴 선택 팝 음 (C6 + 옥타브 배음)
-        const t2 = now + 0.02;
-        const osc2 = ctx.createOscillator();
-        const oscHarm = ctx.createOscillator();
-        const g2 = ctx.createGain();
-        const gHarm = ctx.createGain();
-
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(1046.5, t2);
-        osc2.frequency.exponentialRampToValueAtTime(1080, t2 + 0.055);
-
-        oscHarm.type = 'triangle';
-        oscHarm.frequency.setValueAtTime(2093, t2);
-        gHarm.gain.setValueAtTime(0.22, t2);
-        gHarm.gain.exponentialRampToValueAtTime(0.005, t2 + 0.035);
-
-        g2.gain.setValueAtTime(0.001, t2);
-        g2.gain.linearRampToValueAtTime(0.125, t2 + 0.004);
-        g2.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.075);
-
-        osc2.connect(g2);
-        oscHarm.connect(gHarm);
-        gHarm.connect(g2);
-        g2.connect(this.getOut(ctx));
-
-        osc2.start(t2);
-        oscHarm.start(t2);
-        osc2.stop(t2 + 0.08);
-        oscHarm.stop(t2 + 0.08);
+    playButtonClick() { this.playTone(540, 680, 0.06, 'triangle', 0.05); }
+    playJump() { this.playTone(280, 520, 0.14, 'triangle', 0.08); }
+    playShoot() { this.playTone(460, 220, 0.11, 'square', 0.05); }
+    playLaser() { this.playTone(720, 180, 0.24, 'sawtooth', 0.06); }
+    playHit() { this.playTone(180, 70, 0.12, 'sawtooth', 0.09); }
+    playExplosion() { this.playTone(130, 42, 0.26, 'sawtooth', 0.12); }
+    playHeal() {
+        this.playTone(523, 659, 0.16, 'sine', 0.07);
+        setTimeout(() => this.playTone(659, 784, 0.18, 'sine', 0.07), 70);
+    }
+    playDing() {
+        this.playTone(880, 1175, 0.16, 'sine', 0.08);
+        setTimeout(() => this.playTone(1319, 1319, 0.24, 'sine', 0.07), 65);
     }
 }
 
 const sfx = new SimpleSound();
-
-function drawWallDecorations(ctx, counterTopY) {
-    if (counterTopY < 110) return;
-
-    const shelfX = Math.max(40, WORLD_W * 0.08);
-    const shelfY = Math.round(counterTopY * 0.66);
-    const shelfW = 168;
-
-    ctx.save();
-    ctx.fillStyle = '#C7925E';
-    ctx.strokeStyle = '#6E4A26';
-    ctx.lineWidth = 2;
-    roundRect(ctx, shelfX, shelfY, shelfW, 10, 4);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#D8E89E';
-    ctx.strokeStyle = '#5C6E32';
-    roundRect(ctx, shelfX + 18, shelfY - 36, 20, 36, 6);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#8C5A2B';
-    roundRect(ctx, shelfX + 24, shelfY - 43, 8, 7, 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#FFFDF9';
-    ctx.strokeStyle = '#7A5E42';
-    roundRect(ctx, shelfX + 52, shelfY - 24, 16, 24, 4);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#5C3A21';
-    roundRect(ctx, shelfX + 76, shelfY - 26, 16, 26, 4);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#D97B54';
-    ctx.strokeStyle = '#6E3822';
-    ctx.beginPath();
-    ctx.moveTo(shelfX + 114, shelfY - 20);
-    ctx.lineTo(shelfX + 144, shelfY - 20);
-    ctx.lineTo(shelfX + 139, shelfY);
-    ctx.lineTo(shelfX + 119, shelfY);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#68A357';
-    ctx.beginPath();
-    ctx.arc(shelfX + 123, shelfY - 24, 8, 0, Math.PI * 2);
-    ctx.arc(shelfX + 134, shelfY - 25, 8.5, 0, Math.PI * 2);
-    ctx.arc(shelfX + 129, shelfY - 31, 7.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    const railX = WORLD_W - Math.max(210, WORLD_W * 0.21);
-    const railY = Math.round(counterTopY * 0.50);
-    ctx.strokeStyle = '#7A5236';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(railX, railY);
-    ctx.lineTo(railX + 135, railY);
-    ctx.stroke();
-
-    ctx.fillStyle = '#DDA972';
-    ctx.strokeStyle = '#5C3A21';
-    ctx.lineWidth = 2;
-    roundRect(ctx, railX + 32, railY + 2, 6, 28, 3);
-    ctx.fill();
-    ctx.stroke();
-    roundRect(ctx, railX + 24, railY + 28, 22, 24, 5);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#9FB3C8';
-    roundRect(ctx, railX + 86, railY + 2, 7, 22, 3);
-    ctx.fill();
-    ctx.stroke();
-    ctx.strokeStyle = '#627D98';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.ellipse(railX + 89.5, railY + 37, 9, 14, 0, 0, Math.PI * 2);
-    ctx.ellipse(railX + 89.5, railY + 37, 4.5, 14, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-}
-
-function drawCounterDecorations(ctx, m) {
-    const { counterTopY, boardBackY, bLeft, bRight, fLeft } = m;
-    const bandMidY = (counterTopY + boardBackY) * 0.52;
-
-    ctx.save();
-    ctx.fillStyle = '#FFFDF9';
-    ctx.strokeStyle = '#B89F82';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(bLeft - 38, boardBackY + 6);
-    ctx.lineTo(bLeft + 26, boardBackY + 6);
-    ctx.lineTo(fLeft + 10, boardBackY + 95);
-    ctx.lineTo(fLeft - 42, boardBackY + 95);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = 'rgba(224, 90, 109, 0.28)';
-    ctx.beginPath();
-    ctx.moveTo(bLeft - 28, boardBackY + 6);
-    ctx.lineTo(bLeft - 14, boardBackY + 6);
-    ctx.lineTo(fLeft - 20, boardBackY + 95);
-    ctx.lineTo(fLeft - 34, boardBackY + 95);
-    ctx.closePath();
-    ctx.fill();
-
-    const honeyX = bLeft + 44;
-    const honeyY = bandMidY + 4;
-    ctx.fillStyle = 'rgba(74, 44, 20, 0.16)';
-    ctx.beginPath();
-    ctx.ellipse(honeyX, honeyY + 14, 22, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#F7B731';
-    ctx.strokeStyle = '#7A4B14';
-    ctx.lineWidth = 2.2;
-    roundRect(ctx, honeyX - 16, honeyY - 14, 32, 28, 11);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#FFFDF9';
-    roundRect(ctx, honeyX - 15, honeyY - 17, 30, 7, 3);
-    ctx.fill();
-    ctx.stroke();
-    ctx.strokeStyle = '#8C5828';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(honeyX + 6, honeyY - 15);
-    ctx.lineTo(honeyX + 18, honeyY - 28);
-    ctx.stroke();
-
-    const tomX = bLeft + (bRight - bLeft) * 0.28;
-    const tomY = bandMidY + 6;
-    ctx.strokeStyle = '#4E8A3E';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(tomX - 24, tomY - 6);
-    ctx.quadraticCurveTo(tomX, tomY - 12, tomX + 26, tomY - 4);
-    ctx.stroke();
-
-    [
-        [-18, 2, 9],
-        [2, 5, 10],
-        [22, 1, 8.5]
-    ].forEach(([dx, dy, r]) => {
-        ctx.fillStyle = '#E63946';
-        ctx.strokeStyle = '#7A1C24';
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.arc(tomX + dx, tomY + dy, r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.45)';
-        ctx.beginPath();
-        ctx.arc(tomX + dx - 3, tomY + dy - 3, r * 0.28, 0, Math.PI * 2);
-        ctx.fill();
-    });
-
-    const knifeX = bLeft + (bRight - bLeft) * 0.66;
-    const knifeY = bandMidY + 5;
-    ctx.save();
-    ctx.translate(knifeX, knifeY);
-    ctx.rotate(-0.14);
-    ctx.fillStyle = '#D9E2EC';
-    ctx.strokeStyle = '#486581';
-    ctx.lineWidth = 1.8;
-    roundRect(ctx, -38, -4, 42, 8, 4);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#C78B52';
-    ctx.strokeStyle = '#5C3A21';
-    roundRect(ctx, 2, -5, 28, 10, 4);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-
-    const mugX = bRight - 48;
-    const mugY = bandMidY + 4;
-    ctx.fillStyle = 'rgba(74, 44, 20, 0.16)';
-    ctx.beginPath();
-    ctx.ellipse(mugX, mugY + 14, 22, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = '#5C3A21';
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.arc(mugX + 15, mugY, 8, -Math.PI * 0.45, Math.PI * 0.45);
-    ctx.stroke();
-
-    ctx.fillStyle = '#FFFDF9';
-    ctx.strokeStyle = '#5C3A21';
-    ctx.lineWidth = 2.2;
-    roundRect(ctx, mugX - 15, mugY - 14, 30, 27, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#7A4B2A';
-    ctx.beginPath();
-    ctx.ellipse(mugX, mugY - 12, 12, 3.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-    ctx.lineWidth = 2;
-    ctx.lineCap = 'round';
-    [-5, 5].forEach((sx, i) => {
-        ctx.beginPath();
-        ctx.moveTo(mugX + sx, mugY - 19);
-        ctx.quadraticCurveTo(mugX + sx - 4 + i * 8, mugY - 26, mugX + sx, mugY - 33);
-        ctx.stroke();
-    });
-
-    ctx.restore();
-}
-
-function drawForegroundBoardProps(ctx, m) {
-    const { boardFrontY, boardThick, fLeft, fRight } = m;
-    const tableY = boardFrontY + boardThick + 8;
-
-    ctx.save();
-    ctx.translate(fLeft + 34, tableY - 2);
-    ctx.fillStyle = '#68A357';
-    ctx.strokeStyle = '#3B662F';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.ellipse(-8, 0, 11, 5, -0.35, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(8, 1, 11, 5, 0.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    ctx.fillStyle = '#D99B52';
-    [
-        [fRight - 46, tableY - 1, 3.2],
-        [fRight - 34, tableY + 2, 2.5],
-        [fRight - 58, tableY + 2, 2.2]
-    ].forEach(([cx, cy, r]) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fill();
-    });
-    ctx.restore();
-}
-
-class SoftParticle {
-    constructor(x, y, vx, vy, color, size = 4, life = 0.4) {
-        this.x = x;
-        this.y = y;
-        this.vx = vx;
-        this.vy = vy;
-        this.color = color;
-        this.size = size;
-        this.life = life;
-        this.maxLife = life;
-    }
-
-    update(dt) {
-        this.x += this.vx * dt;
-        this.y += this.vy * dt;
-        this.vy += 320 * dt;
-        this.life -= dt;
-    }
-
-    draw(ctx) {
-        if (this.life <= 0) return;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, this.life / this.maxLife);
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-    }
-}
-
-class Puddle {
-    constructor(x, footY, width, ownerId, color, slowFactor = 0.6) {
-        this.x = x;
-        this.footY = footY;
-        this.width = width;
-        this.ownerId = ownerId;
-        this.color = color;
-        this.slowFactor = slowFactor;
-        this.life = 4.2;
-        this.maxLife = 4.2;
-        this.phase = Math.random() * Math.PI * 2;
-    }
-
-    update(dt) {
-        this.life -= dt;
-        this.phase += dt * 4.2;
-    }
-
-    draw(ctx) {
-        if (this.life <= 0) return;
-        const alpha = Math.min(0.9, (this.life / this.maxLife) * 1.35);
-        const rx = this.width * 0.5;
-        const ry = 10.5;
-        const ripple = Math.sin(this.phase) * 1.5;
-
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.moveTo(this.x - rx, this.footY);
-        ctx.bezierCurveTo(
-            this.x - rx * 0.72, this.footY - ry * 1.15 - ripple,
-            this.x - rx * 0.25, this.footY - ry * 0.75 + ripple,
-            this.x + rx * 0.08, this.footY - ry * 1.1 - ripple
-        );
-        ctx.bezierCurveTo(
-            this.x + rx * 0.55, this.footY - ry * 1.25 + ripple,
-            this.x + rx * 0.92, this.footY - ry * 0.65,
-            this.x + rx, this.footY
-        );
-        ctx.bezierCurveTo(
-            this.x + rx * 0.85, this.footY + ry * 0.95 + ripple,
-            this.x + rx * 0.25, this.footY + ry * 1.15 - ripple,
-            this.x - rx * 0.35, this.footY + ry * 0.9 + ripple
-        );
-        ctx.bezierCurveTo(
-            this.x - rx * 0.78, this.footY + ry * 0.75,
-            this.x - rx, this.footY + ry * 0.25,
-            this.x - rx, this.footY
-        );
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.44)';
-        ctx.beginPath();
-        ctx.ellipse(this.x - rx * 0.28, this.footY - 2.5, rx * 0.24, 2.8, -0.12, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(120, 20, 42, 0.42)';
-        [
-            [-rx * 0.42, 1.5, 1.5],
-            [-rx * 0.08, -2.0, 1.4],
-            [rx * 0.22, 2.2, 1.6],
-            [rx * 0.46, -1.2, 1.3]
-        ].forEach(([dx, dy, r]) => {
-            ctx.beginPath();
-            ctx.arc(this.x + dx, this.footY + dy, r, 0, Math.PI * 2);
-            ctx.fill();
-        });
-
-        ctx.restore();
-    }
-}
 
 class Beam {
     constructor(owner, x, footY, dir) {
         this.owner = owner;
         this.x = x;
         this.footY = footY;
-        this.dir = dir;
+        this.dir = dir || 1;
+        this.length = 420;
         this.life = 0.36;
-        this.maxLife = 0.36;
-        this.length = 430;
-        this.damaged = false;
         this.wavePhase = 0;
-    }
-
-    update(dt, game) {
-        this.life -= dt;
-        this.wavePhase += dt * 26;
-        if (!this.damaged) {
-            this.damaged = true;
-            const enemy = game.getOpponent(this.owner);
-            const ex = enemy.x + enemy.w / 2;
-            const ey = enemy.footY;
-            const inX = this.dir === 1 ? (ex >= this.x - 10 && ex <= this.x + this.length) : (ex <= this.x + 10 && ex >= this.x - this.length);
-            const inY = Math.abs(ey - this.footY) < 42;
-            if (inX && inY) {
-                enemy.takeDamage(Math.round(88 * this.owner.dmgMult), this.dir * 320, this.owner);
-                this.owner.gainUlt(16);
-            }
-        }
-    }
-
-    draw(ctx) {
-        if (this.life <= 0) return;
-        const alpha = Math.min(1, this.life / 0.16);
-        const startX = this.x;
-        const endX = this.x + this.dir * this.length;
-        const beamY = this.footY - 34;
-
-        ctx.save();
-        ctx.globalAlpha = alpha;
-
-        ctx.strokeStyle = 'rgba(247, 183, 49, 0.55)';
-        ctx.lineWidth = 24;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(startX, beamY);
-        const steps = 14;
-        for (let i = 1; i <= steps; i++) {
-            const t = i / steps;
-            const px = startX + (endX - startX) * t;
-            const py = beamY + Math.sin(t * 10 + this.wavePhase) * (4.5 * t);
-            ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-
-        ctx.strokeStyle = '#FFF3B0';
-        ctx.lineWidth = 9;
-        ctx.beginPath();
-        ctx.moveTo(startX, beamY);
-        for (let i = 1; i <= steps; i++) {
-            const t = i / steps;
-            const px = startX + (endX - startX) * t;
-            const py = beamY + Math.sin(t * 10 - this.wavePhase * 1.2) * (3.2 * t);
-            ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-
-        ctx.fillStyle = '#FFE066';
-        ctx.strokeStyle = '#7A4B14';
-        ctx.lineWidth = 1.6;
-        for (let i = 2; i <= 7; i++) {
-            const t = i / 8;
-            const dx = startX + (endX - startX) * t;
-            const dy = beamY + Math.sin(t * 9 + this.wavePhase) * 6 + ((this.wavePhase * 2 + i * 7) % 10);
-            ctx.beginPath();
-            ctx.arc(dx, dy, 3.6, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-        }
-
-        ctx.fillStyle = '#FFE066';
-        ctx.strokeStyle = '#5A3B28';
-        ctx.lineWidth = 2.2;
-        roundRect(ctx, startX - 13, beamY - 11, 26, 22, 6);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-    }
-}
-
-class Projectile {
-    constructor(opts) {
-        this.kind = opts.kind;
-        this.owner = opts.owner;
-        this.x = opts.x;
-        this.footY = opts.footY;
-        this.z = opts.z || 28;
-        this.vx = opts.vx || 0;
-        this.vy = opts.vy || 0;
-        this.vz = opts.vz || 0;
-        this.damage = opts.damage || 50;
-        this.color = opts.color || '#EC4863';
-        this.life = opts.life || 2.2;
-        this.angle = 0;
-        this.returnTimer = opts.returnTimer || 0;
         this.hitCooldown = 0;
     }
 
     update(dt, game) {
         this.life -= dt;
-        this.angle += dt * 11;
+        this.wavePhase += dt * 28;
         if (this.hitCooldown > 0) this.hitCooldown -= dt;
-
-        const m = getBoardMetrics();
-
-        if (this.kind === 'jam_meteor' || this.kind === 'seasoning_drop') {
-            this.x += this.vx * dt;
-            this.z -= this.vz * dt;
-            if (this.z <= 0) {
-                this.z = 0;
-                this.life = 0;
-                sfx.playExplosion();
-                const enemy = game.getOpponent(this.owner);
-                const dist = Math.hypot((enemy.x + enemy.w / 2) - this.x, enemy.footY - this.footY);
-                if (dist < 62) {
-                    enemy.takeDamage(this.damage, (enemy.x > this.x ? 1 : -1) * 190, this.owner);
-                    this.owner.gainUlt(12);
-                }
-                if (this.kind === 'jam_meteor') {
-                    game.puddles.push(new Puddle(this.x, this.footY, 88, this.owner.id, 'rgba(236, 72, 99, 0.56)', 0.62));
-                }
-                for (let i = 0; i < 8; i++) {
-                    game.particles.push(new SoftParticle(
-                        this.x,
-                        this.footY - 6,
-                        (Math.random() - 0.5) * 200,
-                        -80 - Math.random() * 140,
-                        this.color,
-                        5,
-                        0.45
-                    ));
-                }
-            }
-            return;
-        }
-
-        if (this.kind === 'egg_yolk') {
-            this.x += this.vx * dt;
-            this.footY = clamp(this.footY + this.vy * dt, m.minFootY, m.maxFootY);
-            this.vz -= 780 * dt;
-            this.z += this.vz * dt;
-            if (this.z <= 0) {
-                this.z = 0;
-                this.vz = 260;
-            }
-        } else if (this.kind === 'shell_boomerang') {
-            this.returnTimer -= dt;
-            if (this.returnTimer <= 0) {
-                const tx = this.owner.x + this.owner.w / 2;
-                const ty = this.owner.footY;
-                const ang = Math.atan2(ty - this.footY, tx - this.x);
-                this.vx = Math.cos(ang) * 520;
-                this.vy = Math.sin(ang) * 320;
-                if (Math.hypot(tx - this.x, ty - this.footY) < 34) {
-                    this.life = 0;
-                }
-            }
-            this.x += this.vx * dt;
-            this.footY = clamp(this.footY + this.vy * dt, m.minFootY, m.maxFootY);
-        } else {
-            this.x += this.vx * dt;
-            this.footY = clamp(this.footY + this.vy * dt, m.minFootY, m.maxFootY);
-        }
-
         const enemy = game.getOpponent(this.owner);
+        if (!enemy || this.hitCooldown > 0) return;
         const ex = enemy.x + enemy.w / 2;
-        const hitW = this.kind === 'milk_tsunami' ? 68 : 38;
-        const hitY = this.kind === 'milk_tsunami' ? 92 : 34;
-
-        if (this.hitCooldown <= 0 && Math.abs(ex - this.x) < hitW && Math.abs(enemy.footY - this.footY) < hitY) {
-            enemy.takeDamage(this.damage, Math.sign(this.vx || this.owner.facing) * 180, this.owner);
-            this.owner.gainUlt(9);
-            if (this.kind === 'pet_jam') {
-                enemy.slowTimer = Math.max(enemy.slowTimer, 2.2);
-            }
-            if (this.kind === 'shell_boomerang' || this.kind === 'milk_tsunami') {
-                this.hitCooldown = 0.28;
-            } else {
-                this.life = 0;
-            }
-        }
-    }
-
-    drawDroplet(ctx, rx, ry, fill, stroke = '#5A3B28', highlight = 'rgba(255,255,255,0.65)') {
-        ctx.fillStyle = fill;
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, -ry * 1.25);
-        ctx.bezierCurveTo(rx * 1.15, -ry * 0.25, rx * 1.05, ry * 1.05, 0, ry * 1.05);
-        ctx.bezierCurveTo(-rx * 1.05, ry * 1.05, -rx * 1.15, -ry * 0.25, 0, -ry * 1.25);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = highlight;
-        ctx.beginPath();
-        ctx.ellipse(-rx * 0.34, -ry * 0.15, rx * 0.26, ry * 0.42, -0.35, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    draw(ctx) {
-        if (this.life <= 0) return;
-
-        if (this.kind === 'jam_meteor' || this.kind === 'seasoning_drop') {
-            const targetAlpha = clamp(1 - this.z / 420, 0.2, 0.85);
-            ctx.save();
-            ctx.strokeStyle = this.color;
-            ctx.globalAlpha = targetAlpha;
-            ctx.lineWidth = 2.4;
-            ctx.setLineDash([6, 4]);
-            ctx.beginPath();
-            ctx.ellipse(this.x, this.footY, 34, 12, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-        } else {
-            ctx.save();
-            ctx.fillStyle = 'rgba(74, 46, 22, 0.16)';
-            ctx.beginPath();
-            ctx.ellipse(this.x, this.footY, 14, 5, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-        }
-
-        const drawY = this.footY - this.z;
-        ctx.save();
-        ctx.translate(this.x, drawY);
-
-        if (this.kind === 'milk_tsunami') {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-            ctx.strokeStyle = '#6F94E0';
-            ctx.lineWidth = 2.8;
-            ctx.beginPath();
-            ctx.moveTo(-34, 18);
-            ctx.bezierCurveTo(-36, -28, -10, -54, 18, -46);
-            ctx.bezierCurveTo(32, -42, 38, -12, 34, 18);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#DCE8FA';
-            ctx.beginPath();
-            ctx.moveTo(-22, 14);
-            ctx.quadraticCurveTo(-4, -22, 22, 14);
-            ctx.closePath();
-            ctx.fill();
-        } else if (this.kind === 'shell_boomerang') {
-            ctx.rotate(this.angle);
-            ctx.fillStyle = '#FFFDF9';
-            ctx.strokeStyle = '#5A3B28';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(-15, -4);
-            ctx.lineTo(-7, -13);
-            ctx.lineTo(0, -7);
-            ctx.lineTo(7, -14);
-            ctx.lineTo(15, -3);
-            ctx.lineTo(10, 6);
-            ctx.lineTo(3, 12);
-            ctx.lineTo(-4, 6);
-            ctx.lineTo(-12, 11);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-        } else if (this.kind === 'cap_shuriken') {
-            ctx.rotate(this.angle);
-            ctx.fillStyle = '#6F94E0';
-            ctx.strokeStyle = '#3B4C99';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            const spikes = 8;
-            for (let i = 0; i < spikes * 2; i++) {
-                const rad = (i * Math.PI) / spikes;
-                const r = i % 2 === 0 ? 15 : 11;
-                const px = Math.cos(rad) * r;
-                const py = Math.sin(rad) * r;
-                if (i === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#FFFDF9';
-            ctx.beginPath();
-            ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
-            ctx.fill();
-        } else if (this.kind === 'egg_yolk') {
-            ctx.fillStyle = '#FFFDF9';
-            ctx.strokeStyle = '#5A3B28';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.ellipse(0, 2, 15, 11, 0.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#FFBE2E';
-            ctx.beginPath();
-            ctx.arc(0, 0, 8.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#FFF7D6';
-            ctx.beginPath();
-            ctx.arc(-2.6, -2.6, 2.4, 0, Math.PI * 2);
-            ctx.fill();
-        } else if (this.kind === 'jam_meteor') {
-            const dir = this.owner?.facing || 1;
-            ctx.strokeStyle = 'rgba(255, 138, 92, 0.72)';
-            ctx.lineWidth = 7;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(-dir * 8, -14);
-            ctx.lineTo(-dir * 22, -38);
-            ctx.stroke();
-
-            this.drawDroplet(ctx, 12, 12, '#EC4863', '#8C1D35', 'rgba(255, 175, 190, 0.8)');
-        } else if (this.kind === 'seasoning_drop') {
-            const isPepper = this.color === '#4A3222';
-            ctx.fillStyle = this.color;
-            ctx.strokeStyle = isPepper ? '#1F130B' : '#9E8A72';
-            ctx.lineWidth = 1.4;
-            [
-                [-7, -4, 3.8],
-                [5, -7, 3.2],
-                [8, 3, 3.6],
-                [-3, 6, 3.0],
-                [1, 0, 2.6]
-            ].forEach(([ox, oy, r]) => {
-                ctx.beginPath();
-                ctx.arc(ox, oy, r, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-            });
-        } else if (this.kind === 'milk_drop') {
-            const dir = Math.sign(this.vx || 1);
-            ctx.rotate(dir < 0 ? -Math.PI * 0.5 : Math.PI * 0.5);
-            this.drawDroplet(ctx, 9, 11, '#FFFFFF', '#6F94E0', 'rgba(210, 228, 255, 0.9)');
-        } else if (this.kind === 'ketchup_shot' || this.kind === 'mustard_shot') {
-            const dir = Math.sign(this.vx || 1);
-            ctx.rotate(dir < 0 ? -Math.PI * 0.5 : Math.PI * 0.5);
-            const isKetchup = this.kind === 'ketchup_shot';
-            this.drawDroplet(
-                ctx,
-                8.5,
-                10.5,
-                isKetchup ? '#EB534F' : '#FFCE3A',
-                isKetchup ? '#821D1A' : '#8F6A08'
-            );
-        } else if (this.kind === 'waffle_crumb') {
-            ctx.rotate(this.angle * 0.55);
-            ctx.fillStyle = this.color;
-            ctx.strokeStyle = '#5A3B28';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(-11, -9);
-            ctx.lineTo(4, -12);
-            ctx.lineTo(12, -2);
-            ctx.lineTo(8, 11);
-            ctx.lineTo(-7, 10);
-            ctx.lineTo(-12, 1);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = 'rgba(90, 59, 40, 0.35)';
-            ctx.fillRect(-5, -4, 4, 4);
-            ctx.fillRect(2, -3, 4, 4);
-            ctx.fillRect(-4, 3, 4, 4);
-        } else {
-            const dir = Math.sign(this.vx || 1);
-            ctx.rotate(dir < 0 ? -Math.PI * 0.5 : Math.PI * 0.5);
-            this.drawDroplet(ctx, 8, 10, this.color, '#5A3B28');
-        }
-
-        ctx.restore();
-    }
-}
-
-class PetCompanion {
-    constructor(owner, petId) {
-        this.owner = owner;
-        this.petId = petId;
-        this.x = owner.x - owner.facing * 42;
-        this.footY = owner.footY - 8;
-        this.bobTime = Math.random() * 6;
-        this.supportTimer = 3.8;
-        this.pokeTimer = 0;
-        this.pokeTargetX = 0;
-        this.pokeTargetY = 0;
-    }
-
-    update(dt, game) {
-        this.bobTime += dt * 4.5;
-        const targetX = (this.owner.x + this.owner.w / 2) - this.owner.facing * 48;
-        const targetY = this.owner.footY - 6;
-
-        if (this.pokeTimer > 0) {
-            this.pokeTimer -= dt;
-            this.x += (this.pokeTargetX - this.x) * Math.min(1, dt * 14);
-            this.footY += (this.pokeTargetY - this.footY) * Math.min(1, dt * 14);
-        } else {
-            this.x += (targetX - this.x) * Math.min(1, dt * 7);
-            this.footY += (targetY - this.footY) * Math.min(1, dt * 7);
-        }
-
-        if (this.owner.inCinematics) return;
-
-        this.supportTimer -= dt;
-        if (this.supportTimer <= 0) {
-            this.triggerSupport(game);
-        }
-    }
-
-    triggerSupport(game) {
-        const enemy = game.getOpponent(this.owner);
-        const dir = enemy.x >= this.x ? 1 : -1;
-
-        if (this.petId === 'jam') {
-            this.supportTimer = 4.6;
-            game.projectiles.push(new Projectile({
-                kind: 'pet_jam',
-                owner: this.owner,
-                x: this.x,
-                footY: this.footY,
-                z: 26,
-                vx: dir * 440,
-                vy: (enemy.footY - this.footY) * 0.9,
-                damage: Math.round(28 * this.owner.dmgMult),
-                color: '#EC4863',
-                life: 1.8
-            }));
-        } else if (this.petId === 'kema') {
-            this.supportTimer = 5.0;
-            game.projectiles.push(new Projectile({
-                kind: 'ketchup_shot',
-                owner: this.owner,
-                x: this.x,
-                footY: this.footY - 8,
-                z: 28,
-                vx: dir * 480,
-                vy: 0,
-                damage: Math.round(22 * this.owner.dmgMult),
-                color: '#EB534F',
-                life: 1.7
-            }));
-            game.projectiles.push(new Projectile({
-                kind: 'mustard_shot',
-                owner: this.owner,
-                x: this.x,
-                footY: this.footY + 8,
-                z: 28,
-                vx: dir * 480,
-                vy: 0,
-                damage: Math.round(22 * this.owner.dmgMult),
-                color: '#FFCE3A',
-                life: 1.7
-            }));
-        } else if (this.petId === 'butter') {
-            this.supportTimer = 7.5;
-            this.owner.shieldTimer = 3.0;
-            sfx.playHeal();
-        } else if (this.petId === 'cheese') {
-            this.supportTimer = 6.2;
-            if (this.owner.hp < this.owner.maxHp * 0.85) {
-                this.owner.hp = Math.min(this.owner.maxHp, this.owner.hp + 55);
-                sfx.playHeal();
-            } else {
-                game.projectiles.push(new Projectile({
-                    kind: 'cheese_shot',
-                    owner: this.owner,
-                    x: this.x,
-                    footY: this.footY,
-                    z: 26,
-                    vx: dir * 450,
-                    vy: 0,
-                    damage: Math.round(32 * this.owner.dmgMult),
-                    color: '#FFCA3A',
-                    life: 1.7
-                }));
-            }
-        } else if (this.petId === 'fork') {
-            const dist = Math.hypot((enemy.x + enemy.w / 2) - this.x, enemy.footY - this.footY);
-            if (dist < 240) {
-                this.supportTimer = 4.4;
-                this.pokeTimer = 0.28;
-                this.pokeTargetX = enemy.x + enemy.w / 2;
-                this.pokeTargetY = enemy.footY;
-                enemy.takeDamage(Math.round(38 * this.owner.dmgMult), dir * 150, this.owner);
-            } else {
-                this.supportTimer = 1.0;
-            }
-        } else if (this.petId === 'sugar') {
-            this.supportTimer = 6.0;
-            this.owner.gainUlt(10);
-            sfx.playJump();
+        const startX = this.x;
+        const endX = this.x + this.dir * this.length;
+        const minX = Math.min(startX, endX);
+        const maxX = Math.max(startX, endX);
+        if (ex >= minX && ex <= maxX && Math.abs(enemy.footY - this.footY) < 42) {
+            this.hitCooldown = 0.16;
+            enemy.takeDamage(Math.round(32 * this.owner.dmgMult), this.dir * 120, this.owner);
+            this.owner.gainUlt(8);
         }
     }
 
@@ -8492,1113 +7655,84 @@ class Fighter {
     }
 }
 
-class ParkourStage {
-    constructor(chapter, game) {
-        this.chapter = chapter;
-        this.game = game;
-        this.hearts = 3;
-        this.coinsEarned = 0;
-        this.completed = false;
-        this.goalTimer = 0;
+function drawWallDecorations(ctx, counterTopY) {
+    ctx.save();
+    // 상단 선반 및 소스 병 실루엣
+    const shelfY = Math.round(counterTopY * 0.48);
+    ctx.fillStyle = '#D9B996';
+    ctx.strokeStyle = '#8C6232';
+    ctx.lineWidth = 2;
+    roundRect(ctx, 48, shelfY, Math.min(220, WORLD_W * 0.22), 10, 4);
+    ctx.fill();
+    ctx.stroke();
 
-        this.touchLeft = false;
-        this.touchRight = false;
-        this.touchFastFall = false;
+    // 딸기잼 유리병
+    ctx.fillStyle = 'rgba(236, 72, 99, 0.55)';
+    ctx.strokeStyle = '#7A4928';
+    roundRect(ctx, 76, shelfY - 30, 22, 30, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#FFE28A';
+    roundRect(ctx, 74, shelfY - 36, 26, 8, 3);
+    ctx.fill();
+    ctx.stroke();
 
-        this.player = new Fighter({
-            id: 'p1',
-            type: game.p1Choice || 'bread',
-            level: progression.getCharLevel(game.p1Choice || 'bread'),
-            name: '식빵이',
-            x: 110,
-            footY: 420,
-            facing: 1
-        });
-        this.player.hideShadowRing = true;
-        this.player.vx = 0;
-        this.player.vy = 0;
-        this.onGround = false;
-        this.jumpsLeft = 2;
-        this.dashTimer = 0;
-        this.dashCooldown = 0;
-        this.flipSpin = 0;
-        this.invulnTimer = 0;
-        this.afterimages = [];
-        this.shockwaves = [];
+    // 꿀병
+    ctx.fillStyle = 'rgba(247, 183, 49, 0.55)';
+    roundRect(ctx, 112, shelfY - 26, 20, 26, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#FFFDF9';
+    roundRect(ctx, 110, shelfY - 31, 24, 6, 3);
+    ctx.fill();
+    ctx.stroke();
 
-        this.checkpoint = { x: 110, y: 380 };
-        this.cameraX = 0;
-        this.theme = this.getChapterTheme();
+    // 우측 벽시계
+    const clockX = WORLD_W - 96;
+    const clockY = Math.round(counterTopY * 0.44);
+    ctx.fillStyle = '#FFFDF9';
+    ctx.strokeStyle = '#7A5236';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(clockX, clockY, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(clockX, clockY);
+    ctx.lineTo(clockX, clockY - 12);
+    ctx.moveTo(clockX, clockY);
+    ctx.lineTo(clockX + 9, clockY + 3);
+    ctx.stroke();
+    ctx.restore();
+}
 
-        this.buildCourse();
-    }
+function drawCounterDecorations(ctx, m) {
+    ctx.save();
+    // 좌측 뒤편 작은 밀대 소품
+    ctx.fillStyle = 'rgba(201, 150, 99, 0.55)';
+    ctx.strokeStyle = '#7A5236';
+    ctx.lineWidth = 2;
+    roundRect(ctx, m.bLeft - 42, m.counterTopY + 12, 68, 12, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+}
 
-    getChapterTheme() {
-        const chId = this.chapter?.id || 1;
-        const themes = {
-            1: {
-                bgTop: '#FAF3E8', bgBottom: '#EFE3D0',
-                bgProp: 'cutting_board',
-                platStyle: 'wood_board',
-                padStyle: 'butter',
-                hazardStyle: 'fork_tines',
-                goalStyle: 'wood_flag',
-                flagColor: '#E05A6D'
-            },
-            2: {
-                bgTop: '#FFF5E6', bgBottom: '#F2DFC4',
-                bgProp: 'frying_pan',
-                platStyle: 'iron_pan',
-                padStyle: 'yolk_pad',
-                hazardStyle: 'stove_flame',
-                goalStyle: 'pan_arch',
-                flagColor: '#FF9F1C'
-            },
-            3: {
-                bgTop: '#EEF6FF', bgBottom: '#DCEBFA',
-                bgProp: 'fridge',
-                platStyle: 'ice_milk',
-                padStyle: 'milk_pudding',
-                hazardStyle: 'icicles',
-                goalStyle: 'milk_gate',
-                flagColor: '#4A7BD0'
-            },
-            4: {
-                bgTop: '#FFF0E6', bgBottom: '#F3D5C0',
-                bgProp: 'bbq_grill',
-                platStyle: 'grill_grate',
-                padStyle: 'sausage_pad',
-                hazardStyle: 'skewer_pins',
-                goalStyle: 'grill_arch',
-                flagColor: '#D94E4E'
-            },
-            5: {
-                bgTop: '#FFF7EB', bgBottom: '#F7E6CE',
-                bgProp: 'dessert_cafe',
-                platStyle: 'wafer_sugar',
-                padStyle: 'sugar_pad',
-                hazardStyle: 'sugar_crystals',
-                goalStyle: 'dessert_tower',
-                flagColor: '#EC4863'
-            },
-            6: {
-                bgTop: '#FFF9E6', bgBottom: '#F5E5B8',
-                bgProp: 'royal_throne',
-                platStyle: 'royal_gold',
-                padStyle: 'royal_pad',
-                hazardStyle: 'royal_spikes',
-                goalStyle: 'royal_throne',
-                flagColor: '#D97706'
-            },
-            7: {
-                bgTop: '#FFF8EB', bgBottom: '#F4E4C8',
-                bgProp: 'lunch_table',
-                platStyle: 'waffle_maple',
-                padStyle: 'pancake_pad',
-                hazardStyle: 'cutlery_blades',
-                goalStyle: 'waffle_arch',
-                flagColor: '#C45A1A'
-            },
-            8: {
-                bgTop: '#FFF3E0', bgBottom: '#F2D9B3',
-                bgProp: 'fryer_station',
-                platStyle: 'fryer_mesh',
-                padStyle: 'croquette_pad',
-                hazardStyle: 'tongs_teeth',
-                goalStyle: 'fryer_gate',
-                flagColor: '#E07A22'
-            },
-            9: {
-                bgTop: '#FFF4E2', bgBottom: '#EED5B0',
-                bgProp: 'katsu_platter',
-                platStyle: 'tonkatsu_slab',
-                padStyle: 'cheese_pad',
-                hazardStyle: 'katsu_picks',
-                goalStyle: 'katsu_flag',
-                flagColor: '#6E3524'
-            },
-            10: {
-                bgTop: '#FDE8D7', bgBottom: '#EBC7B2',
-                bgProp: 'sunset_dinner',
-                platStyle: 'sunset_linen',
-                padStyle: 'brulee_pad',
-                hazardStyle: 'candle_flame',
-                goalStyle: 'sunset_arch',
-                flagColor: '#C84B59'
-            },
-            11: {
-                bgTop: '#FBE4D8', bgBottom: '#E5C1B0',
-                bgProp: 'teppanyaki',
-                platStyle: 'teppan_steel',
-                padStyle: 'herb_butter_pad',
-                hazardStyle: 'spatula_blades',
-                goalStyle: 'teppan_gate',
-                flagColor: '#B83B4D'
-            },
-            12: {
-                bgTop: '#FAE0D4', bgBottom: '#DFB8A8',
-                bgProp: 'steak_banquet',
-                platStyle: 'steak_platter',
-                padStyle: 'garlic_butter_pad',
-                hazardStyle: 'steak_knife',
-                goalStyle: 'dinner_cloche',
-                flagColor: '#9E2A2B'
-            }
-        };
-        return themes[chId] || themes[1];
-    }
-
-    buildCourse() {
-        const chId = this.chapter.id;
-        const baseY = Math.round(WORLD_H * 0.74);
-        this.platforms = [];
-        this.butterPads = [];
-        this.spikes = [];
-        this.coins = [];
-
-        const segCount = 8 + Math.min(4, Math.floor(chId / 2));
-        let curX = 60;
-        let curY = baseY;
-
-        for (let i = 0; i < segCount; i++) {
-            const w = i === 0 ? 270 : Math.max(145, 225 - chId * 4 + (i % 2) * 35);
-            const isMoving = i > 1 && i < segCount - 1 && (i % 3 === 0);
-            const plat = {
-                x: curX,
-                baseX: curX,
-                y: curY,
-                baseY: curY,
-                w,
-                h: 24,
-                moving: isMoving,
-                moveAxis: i % 2 === 0 ? 'x' : 'y',
-                moveAmp: isMoving ? 52 : 0,
-                moveSpeed: 2.0 + (chId % 3) * 0.35,
-                phase: i * 1.1,
-                prevX: curX,
-                prevY: curY
-            };
-            this.platforms.push(plat);
-
-            if (i === 0) {
-                this.checkpoint = { x: curX + 70, y: curY - 40 };
-                this.player.x = curX + 60;
-                this.player.footY = curY;
-            }
-
-            if (i > 0 && i < segCount - 1 && i % 2 === 1) {
-                this.butterPads.push({
-                    x: curX + w * 0.5 - 24,
-                    y: curY - 12,
-                    w: 48,
-                    h: 12,
-                    bounceAnim: 0
-                });
-            }
-
-            if (i > 1 && i < segCount - 1 && i % 2 === 0 && w >= 175) {
-                this.spikes.push({
-                    x: curX + w * 0.5 - 16,
-                    y: curY - 18,
-                    w: 32,
-                    h: 18
-                });
-            }
-
-            for (let c = 0; c < 2; c++) {
-                this.coins.push({
-                    x: curX + w * (0.32 + c * 0.36),
-                    y: curY - 46 - c * 18,
-                    collected: false,
-                    bob: i + c
-                });
-            }
-
-            const gap = 82 + Math.min(54, chId * 3);
-            curX += w + gap;
-            curY = clamp(baseY - ((i % 3) - 1) * 58, Math.round(WORLD_H * 0.42), Math.round(WORLD_H * 0.78));
-        }
-
-        const goalPlat = {
-            x: curX,
-            baseX: curX,
-            y: baseY - 24,
-            baseY: baseY - 24,
-            w: 280,
-            h: 28,
-            moving: false,
-            prevX: curX,
-            prevY: baseY - 24
-        };
-        this.platforms.push(goalPlat);
-        this.goalX = goalPlat.x + 110;
-        this.goalY = goalPlat.y;
-        this.courseEndX = goalPlat.x + goalPlat.w;
-
-        this.goalRival = new Fighter({
-            id: 'p2',
-            type: this.chapter.enemyType,
-            variant: this.chapter.enemyVariant || null,
-            level: this.chapter.enemyLevel || 1,
-            name: this.chapter.enemyName,
-            x: goalPlat.x + 165,
-            footY: goalPlat.y,
-            facing: -1
-        });
-        this.goalRival.hideShadowRing = true;
-    }
-
-    jump() {
-        if (this.completed || this.jumpsLeft <= 0) return;
-        const isSecondJump = !this.onGround && this.jumpsLeft === 1;
-        this.player.vy = isSecondJump ? -610 : -560;
-        this.onGround = false;
-        this.jumpsLeft -= 1;
-        this.player.scaleX = 0.82;
-        this.player.scaleY = 1.22;
-        sfx.playJump();
-        if (isSecondJump) {
-            this.flipSpin = Math.PI * 2 * (this.player.facing || 1);
-            this.shockwaves.push({
-                x: this.player.x + this.player.w / 2,
-                y: this.player.footY,
-                r: 10,
-                life: 0.32
-            });
-        }
-    }
-
-    dash() {
-        if (this.completed || this.dashCooldown > 0) return;
-        this.dashTimer = 0.18;
-        this.dashCooldown = 0.85;
-        this.player.vy = Math.min(this.player.vy, 0);
-        this.player.scaleX = 1.28;
-        this.player.scaleY = 0.78;
-        sfx.playShoot();
-    }
-
-    respawnAtCheckpoint(hurt = true) {
-        if (hurt && this.invulnTimer <= 0) {
-            this.hearts = Math.max(0, this.hearts - 1);
-            this.invulnTimer = 1.1;
-            sfx.playHit();
-            if (this.hearts <= 0) {
-                this.hearts = 3;
-                this.coinsEarned = 0;
-                this.buildCourse();
-                this.game.showToast('체력을 모두 잃어 처음부터 다시 도전합니다!', '');
-                return;
-            }
-        }
-        this.player.x = this.checkpoint.x;
-        this.player.footY = this.checkpoint.y;
-        this.player.vx = 0;
-        this.player.vy = 0;
-        this.jumpsLeft = 2;
-        this.dashTimer = 0;
-    }
-
-    update(dt) {
-        const keys = this.game.keys;
-        if (this.invulnTimer > 0) this.invulnTimer = Math.max(0, this.invulnTimer - dt);
-        if (this.dashCooldown > 0) this.dashCooldown = Math.max(0, this.dashCooldown - dt);
-
-        for (const plat of this.platforms) {
-            plat.prevX = plat.x;
-            plat.prevY = plat.y;
-            if (plat.moving) {
-                plat.phase += dt * plat.moveSpeed;
-                if (plat.moveAxis === 'x') {
-                    plat.x = plat.baseX + Math.sin(plat.phase) * plat.moveAmp;
-                } else {
-                    plat.y = plat.baseY + Math.sin(plat.phase) * plat.moveAmp;
-                }
-            }
-        }
-
-        for (const pad of this.butterPads) {
-            if (pad.bounceAnim > 0) pad.bounceAnim = Math.max(0, pad.bounceAnim - dt * 4);
-        }
-
-        for (let i = this.afterimages.length - 1; i >= 0; i--) {
-            this.afterimages[i].life -= dt;
-            if (this.afterimages[i].life <= 0) this.afterimages.splice(i, 1);
-        }
-        for (let i = this.shockwaves.length - 1; i >= 0; i--) {
-            this.shockwaves[i].r += dt * 165;
-            this.shockwaves[i].life -= dt;
-            if (this.shockwaves[i].life <= 0) this.shockwaves.splice(i, 1);
-        }
-
-        if (this.completed) {
-            this.goalTimer -= dt;
-            this.player.footY = this.goalY - Math.abs(Math.sin(this.goalTimer * 12)) * 22;
-            if (this.goalTimer <= 0) {
-                this.game.onParkourComplete(this.chapter, this.coinsEarned);
-            }
-            return;
-        }
-
-        const moveLeft = keys['KeyA'] || keys['ArrowLeft'] || this.touchLeft;
-        const moveRight = keys['KeyD'] || keys['ArrowRight'] || this.touchRight;
-        const fastFall = keys['KeyS'] || keys['ArrowDown'] || this.touchFastFall;
-
-        let dir = 0;
-        if (moveLeft) dir -= 1;
-        if (moveRight) dir += 1;
-        if (dir !== 0) this.player.facing = dir;
-
-        if (this.dashTimer > 0) {
-            this.dashTimer -= dt;
-            this.player.vx = this.player.facing * 760;
-            this.afterimages.push({
-                x: this.player.x,
-                footY: this.player.footY,
-                life: 0.18
-            });
-        } else {
-            this.player.vx = dir * 340;
-        }
-
-        const prevFootY = this.player.footY;
-        const grav = fastFall && !this.onGround ? 2250 : 1420;
-        this.player.vy += grav * dt;
-
-        this.player.x = Math.max(20, this.player.x + this.player.vx * dt);
-        this.player.footY += this.player.vy * dt;
-
-        const wasOnGround = this.onGround;
-        this.onGround = false;
-
-        if (this.player.vy >= 0) {
-            for (const plat of this.platforms) {
-                const pxCenter = this.player.x + this.player.w * 0.5;
-                if (pxCenter >= plat.x - 10 && pxCenter <= plat.x + plat.w + 10) {
-                    if (prevFootY <= plat.prevY + 14 && this.player.footY >= plat.y - 4) {
-                        this.player.footY = plat.y;
-                        this.player.vy = 0;
-                        this.onGround = true;
-                        this.jumpsLeft = 2;
-                        this.player.x += (plat.x - plat.prevX);
-                        if (!wasOnGround) {
-                            this.player.scaleX = 1.22;
-                            this.player.scaleY = 0.8;
-                        }
-                        if (!plat.moving) {
-                            this.checkpoint = { x: plat.x + Math.min(60, plat.w * 0.3), y: plat.y - 36 };
-                        }
-                        break;
-                    }
-                }
-            }
-        }
-
-        for (const pad of this.butterPads) {
-            const pxCenter = this.player.x + this.player.w * 0.5;
-            if (this.player.vy >= 0 && pxCenter >= pad.x - 8 && pxCenter <= pad.x + pad.w + 8 &&
-                Math.abs(this.player.footY - pad.y) <= 18) {
-                this.player.vy = -790;
-                this.onGround = false;
-                this.jumpsLeft = 2;
-                pad.bounceAnim = 1;
-                this.flipSpin = Math.PI * 2 * (this.player.facing || 1);
-                sfx.playJump();
-            }
-        }
-
-        for (const sp of this.spikes) {
-            const pxCenter = this.player.x + this.player.w * 0.5;
-            if (Math.abs(pxCenter - (sp.x + sp.w * 0.5)) < 22 && Math.abs(this.player.footY - sp.y) < 22) {
-                this.respawnAtCheckpoint(true);
-                break;
-            }
-        }
-
-        for (const coin of this.coins) {
-            coin.bob += dt * 4;
-            if (!coin.collected) {
-                const dist = Math.hypot((this.player.x + this.player.w * 0.5) - coin.x, (this.player.footY - 26) - coin.y);
-                if (dist < 36) {
-                    coin.collected = true;
-                    this.coinsEarned += 10;
-                    sfx.playDing();
-                }
-            }
-        }
-
-        if (this.player.footY > WORLD_H + 60) {
-            this.respawnAtCheckpoint(true);
-        }
-
-        this.player.scaleX += (1 - this.player.scaleX) * Math.min(1, dt * 12);
-        this.player.scaleY += (1 - this.player.scaleY) * Math.min(1, dt * 12);
-        if (Math.abs(this.flipSpin) > 0.05) {
-            const step = Math.sign(this.flipSpin) * Math.min(Math.abs(this.flipSpin), dt * 16);
-            this.flipSpin -= step;
-            this.player.flipAngle += step;
-        } else {
-            this.flipSpin = 0;
-            this.player.flipAngle = 0;
-        }
-        this.player.tiltAngle = (this.player.vx / 340) * 0.14;
-        if (this.onGround && Math.abs(this.player.vx) > 10) {
-            this.player.walkBob += dt * 15;
-        } else {
-            this.player.walkBob = 0;
-        }
-
-        if (this.player.x + this.player.w * 0.5 >= this.goalX) {
-            this.completed = true;
-            this.goalTimer = 0.75;
-            sfx.playDing();
-        }
-
-        const targetCam = Math.max(0, this.player.x - WORLD_W * 0.34);
-        this.cameraX += (targetCam - this.cameraX) * Math.min(1, dt * 8);
-    }
-
-    drawBackgroundProps(ctx, theme) {
-        const floorY = WORLD_H * 0.58;
-        ctx.save();
-        ctx.translate(-this.cameraX * 0.35, 0);
-
-        const repeatSpan = 560;
-        const maxBgX = Math.max(WORLD_W * 2, this.courseEndX * 0.5 + 800);
-
-        for (let bx = 90; bx < maxBgX; bx += repeatSpan) {
-            ctx.save();
-            ctx.translate(bx, floorY);
-
-            if (theme.bgProp === 'cutting_board') {
-                // 원목 밀대 & 딸기잼 단지 조형물
-                ctx.fillStyle = '#E5C7A3';
-                ctx.strokeStyle = '#B89674';
-                ctx.lineWidth = 2;
-                roundRect(ctx, 0, -24, 130, 24, 8);
-                ctx.fill();
-                ctx.stroke();
-                roundRect(ctx, -22, -17, 22, 10, 4);
-                ctx.fill();
-                ctx.stroke();
-                roundRect(ctx, 130, -17, 22, 10, 4);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = 'rgba(236, 72, 99, 0.28)';
-                roundRect(ctx, 185, -54, 42, 54, 10);
-                ctx.fill();
-                ctx.fillStyle = 'rgba(255, 226, 138, 0.55)';
-                roundRect(ctx, 182, -62, 48, 10, 4);
-                ctx.fill();
-            } else if (theme.bgProp === 'frying_pan') {
-                // 벽걸이 무쇠 프라이팬 & 계란 조형물
-                ctx.fillStyle = 'rgba(74, 85, 104, 0.22)';
-                ctx.beginPath();
-                ctx.arc(65, -86, 44, 0, Math.PI * 2);
-                ctx.fill();
-                roundRect(ctx, 105, -92, 62, 12, 5);
-                ctx.fill();
-                ctx.fillStyle = 'rgba(255, 190, 46, 0.35)';
-                ctx.beginPath();
-                ctx.arc(65, -86, 16, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (theme.bgProp === 'fridge') {
-                // 냉장고 캐비닛 & 대형 우유팩 조형물
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-                ctx.strokeStyle = 'rgba(111, 148, 224, 0.45)';
-                ctx.lineWidth = 2;
-                roundRect(ctx, 10, -145, 92, 145, 12);
-                ctx.fill();
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.moveTo(10, -82);
-                ctx.lineTo(102, -82);
-                ctx.stroke();
-
-                ctx.fillStyle = 'rgba(130, 166, 235, 0.3)';
-                roundRect(ctx, 135, -68, 44, 68, 8);
-                ctx.fill();
-            } else if (theme.bgProp === 'bbq_grill') {
-                // 바비큐 그릴 돔 & 케첩·머스타드 조형물
-                ctx.fillStyle = 'rgba(184, 74, 57, 0.24)';
-                ctx.beginPath();
-                ctx.arc(75, -52, 54, Math.PI, 0);
-                ctx.closePath();
-                ctx.fill();
-                ctx.fillRect(36, -52, 10, 52);
-                ctx.fillRect(104, -52, 10, 52);
-            } else if (theme.bgProp === 'dessert_cafe') {
-                // 2단 디저트 스탠드 & 각설탕 조형물
-                ctx.fillStyle = 'rgba(224, 90, 109, 0.22)';
-                roundRect(ctx, 24, -44, 96, 10, 5);
-                ctx.fill();
-                roundRect(ctx, 42, -84, 60, 8, 4);
-                ctx.fill();
-                ctx.fillRect(68, -84, 8, 84);
-            } else if (theme.bgProp === 'royal_throne') {
-                // 왕실 주방 아치 창문 & 황금 왕관 조형물
-                ctx.fillStyle = 'rgba(255, 224, 102, 0.32)';
-                ctx.beginPath();
-                ctx.arc(70, -100, 42, Math.PI, 0);
-                ctx.lineTo(112, 0);
-                ctx.lineTo(28, 0);
-                ctx.closePath();
-                ctx.fill();
-            } else if (theme.bgProp === 'lunch_table') {
-                // 정오의 격자 창문 & 메이플 시럽 병 조형물
-                ctx.fillStyle = 'rgba(255, 253, 249, 0.6)';
-                ctx.strokeStyle = 'rgba(201, 150, 99, 0.45)';
-                ctx.lineWidth = 2;
-                roundRect(ctx, 20, -135, 88, 92, 10);
-                ctx.fill();
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.moveTo(64, -135);
-                ctx.lineTo(64, -43);
-                ctx.moveTo(20, -89);
-                ctx.lineTo(108, -89);
-                ctx.stroke();
-            } else if (theme.bgProp === 'fryer_station') {
-                // 튀김 바스켓 & 채반 조형물
-                ctx.strokeStyle = 'rgba(180, 110, 40, 0.35)';
-                ctx.lineWidth = 3;
-                roundRect(ctx, 20, -64, 96, 64, 8);
-                ctx.stroke();
-                for (let gx = 36; gx < 110; gx += 16) {
-                    ctx.beginPath();
-                    ctx.moveTo(gx, -64);
-                    ctx.lineTo(gx, 0);
-                    ctx.stroke();
-                }
-            } else if (theme.bgProp === 'katsu_platter') {
-                // 양배추 샐러드 볼 & 돈까스 소스 단지
-                ctx.fillStyle = 'rgba(104, 163, 87, 0.28)';
-                ctx.beginPath();
-                ctx.arc(68, -26, 42, Math.PI, 0);
-                ctx.fill();
-                ctx.fillStyle = 'rgba(110, 53, 36, 0.25)';
-                roundRect(ctx, 138, -48, 38, 48, 10);
-                ctx.fill();
-            } else if (theme.bgProp === 'sunset_dinner') {
-                // 노을 진 아치 창문 & 촛대 조형물
-                ctx.fillStyle = 'rgba(255, 168, 107, 0.3)';
-                ctx.beginPath();
-                ctx.arc(65, -96, 40, Math.PI, 0);
-                ctx.lineTo(105, 0);
-                ctx.lineTo(25, 0);
-                ctx.closePath();
-                ctx.fill();
-                ctx.fillStyle = 'rgba(212, 175, 55, 0.42)';
-                ctx.fillRect(145, -44, 6, 44);
-                roundRect(ctx, 136, -6, 24, 6, 3);
-                ctx.fill();
-            } else if (theme.bgProp === 'teppanyaki') {
-                // 디너 철판 후드 & 스패출러 조형물
-                ctx.fillStyle = 'rgba(113, 128, 150, 0.24)';
-                ctx.beginPath();
-                ctx.moveTo(20, -145);
-                ctx.lineTo(120, -145);
-                ctx.lineTo(145, -95);
-                ctx.lineTo(-5, -95);
-                ctx.closePath();
-                ctx.fill();
-            } else if (theme.bgProp === 'steak_banquet') {
-                // 만찬 샹들리에 & 은쟁반 클로슈 조형물
-                ctx.fillStyle = 'rgba(160, 174, 192, 0.35)';
-                ctx.beginPath();
-                ctx.arc(75, -14, 48, Math.PI, 0);
-                ctx.closePath();
-                ctx.fill();
-                roundRect(ctx, 20, -14, 110, 14, 5);
-                ctx.fill();
-                ctx.fillStyle = 'rgba(255, 224, 102, 0.55)';
-                ctx.beginPath();
-                ctx.arc(75, -66, 7, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            ctx.restore();
-        }
-        ctx.restore();
-    }
-
-    drawThemedPlatform(ctx, plat, theme) {
-        const s = theme.platStyle;
-        ctx.save();
-        ctx.lineWidth = 2.6;
-
-        if (s === 'iron_pan') {
-            // 무쇠 프라이팬 발판 + 손잡이 돌기
-            ctx.fillStyle = '#4A5568';
-            ctx.strokeStyle = '#1A202C';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#2D3748';
-            roundRect(ctx, plat.x + 4, plat.y + plat.h - 7, plat.w - 8, 7, 3);
-            ctx.fill();
-            // 팬 리벳 장식
-            ctx.fillStyle = '#CBD5E0';
-            ctx.beginPath();
-            ctx.arc(plat.x + 12, plat.y + 9, 2.5, 0, Math.PI * 2);
-            ctx.arc(plat.x + plat.w - 12, plat.y + 9, 2.5, 0, Math.PI * 2);
-            ctx.fill();
-        } else if (s === 'ice_milk') {
-            // 차가운 냉장고 얼음·우유 발판
-            ctx.fillStyle = '#DCEEFF';
-            ctx.strokeStyle = '#3B6CB7';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#6F94E0';
-            roundRect(ctx, plat.x + 2, plat.y + 2, plat.w - 4, 6, 4);
-            ctx.fill();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(plat.x + 14, plat.y + 11, plat.w - 28, 3);
-        } else if (s === 'grill_grate') {
-            // 화끈한 바비큐 그릴 석쇠 발판
-            ctx.fillStyle = '#5A3E36';
-            ctx.strokeStyle = '#2B1810';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 6);
-            ctx.fill();
-            ctx.stroke();
-            // 석쇠 세로 창살 & 아래 숯불 빛
-            ctx.fillStyle = '#FF6B35';
-            ctx.fillRect(plat.x + 8, plat.y + plat.h - 5, plat.w - 16, 4);
-            ctx.strokeStyle = '#A0AEC0';
-            ctx.lineWidth = 2;
-            for (let gx = plat.x + 16; gx < plat.x + plat.w - 10; gx += 18) {
-                ctx.beginPath();
-                ctx.moveTo(gx, plat.y + 2);
-                ctx.lineTo(gx, plat.y + plat.h - 4);
-                ctx.stroke();
-            }
-        } else if (s === 'wafer_sugar') {
-            // 달콤한 비스킷 & 슈가 크림 발판
-            ctx.fillStyle = '#F3C683';
-            ctx.strokeStyle = '#7A4B24';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#FFFDF9';
-            roundRect(ctx, plat.x + 2, plat.y + 1, plat.w - 4, 7, 4);
-            ctx.fill();
-            ctx.fillStyle = '#EC4863';
-            for (let cx = plat.x + 24; cx < plat.x + plat.w - 18; cx += 42) {
-                ctx.beginPath();
-                ctx.arc(cx, plat.y + 4, 3, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        } else if (s === 'royal_gold') {
-            // 황금 왕실 아침식사 단상
-            ctx.fillStyle = '#F7C948';
-            ctx.strokeStyle = '#6E470B';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#C83E4D';
-            roundRect(ctx, plat.x + 12, plat.y + 2, plat.w - 24, 6, 3);
-            ctx.fill();
-        } else if (s === 'waffle_maple') {
-            // 격자 와플 & 메이플 시럽 발판
-            ctx.fillStyle = '#E8A854';
-            ctx.strokeStyle = '#5C3A21';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#C98232';
-            for (let wx = plat.x + 12; wx < plat.x + plat.w - 16; wx += 18) {
-                ctx.fillRect(wx, plat.y + 7, 10, 10);
-            }
-            ctx.fillStyle = '#B84A14';
-            roundRect(ctx, plat.x + 8, plat.y + 1, plat.w - 16, 5, 3);
-            ctx.fill();
-        } else if (s === 'fryer_mesh') {
-            // 황금빛 튀김 코너 철망 발판
-            ctx.fillStyle = '#EAA23B';
-            ctx.strokeStyle = '#6E3B10';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-            ctx.strokeStyle = '#FFE28A';
-            ctx.lineWidth = 1.6;
-            for (let fx = plat.x + 12; fx < plat.x + plat.w - 12; fx += 14) {
-                ctx.beginPath();
-                ctx.moveTo(fx, plat.y + 4);
-                ctx.lineTo(fx + 6, plat.y + plat.h - 4);
-                ctx.stroke();
-            }
-        } else if (s === 'tonkatsu_slab') {
-            // 두툼한 황금 돈까스 & 특제 소스 발판
-            ctx.fillStyle = '#E6A54C';
-            ctx.strokeStyle = '#5A3B28';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 8);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#6E3524';
-            roundRect(ctx, plat.x + 6, plat.y + 2, plat.w - 12, 7, 4);
-            ctx.fill();
-            ctx.fillStyle = '#FFF6D6';
-            for (let sx = plat.x + 20; sx < plat.x + plat.w - 16; sx += 26) {
-                ctx.fillRect(sx, plat.y + 4, 3, 2);
-            }
-        } else if (s === 'sunset_linen') {
-            // 노을빛 만찬 식탁 & 테이블보 발판
-            ctx.fillStyle = '#8C5230';
-            ctx.strokeStyle = '#3F2110';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#FFF8F0';
-            roundRect(ctx, plat.x + 4, plat.y + 1, plat.w - 8, 8, 4);
-            ctx.fill();
-        } else if (s === 'teppan_steel') {
-            // 뜨거운 디너 철판 스테이션 발판
-            ctx.fillStyle = '#718096';
-            ctx.strokeStyle = '#1A202C';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 6);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#F56565';
-            ctx.fillRect(plat.x + 10, plat.y + plat.h - 5, plat.w - 20, 4);
-        } else if (s === 'steak_platter') {
-            // 황혼의 그릴 스테이크 플래터 발판
-            ctx.fillStyle = '#9E3728';
-            ctx.strokeStyle = '#4A1810';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 8);
-            ctx.fill();
-            ctx.stroke();
-            ctx.strokeStyle = '#4A1810';
-            ctx.lineWidth = 2.2;
-            for (let gx = plat.x + 18; gx < plat.x + plat.w - 14; gx += 22) {
-                ctx.beginPath();
-                ctx.moveTo(gx, plat.y + 3);
-                ctx.lineTo(gx + 8, plat.y + plat.h - 5);
-                ctx.stroke();
-            }
-        } else {
-            // 기본 1챕터 원목 도마 발판
-            ctx.fillStyle = '#C99663';
-            ctx.strokeStyle = '#5C3A21';
-            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 7);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#9E6E3E';
-            roundRect(ctx, plat.x, plat.y + plat.h - 7, plat.w, 7, 4);
-            ctx.fill();
-        }
-
-        ctx.restore();
-    }
-
-    drawThemedPad(ctx, pad, theme) {
-        const squash = pad.bounceAnim * 4;
-        const s = theme.padStyle;
-        ctx.save();
-        ctx.lineWidth = 2.2;
-
-        if (s === 'yolk_pad') {
-            // 반숙 노른자 점프대
-            ctx.fillStyle = '#FFFDF9';
-            ctx.strokeStyle = '#5C3A21';
-            roundRect(ctx, pad.x - 4, pad.y + 4 + squash * 0.5, pad.w + 8, 8, 4);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#FFBE2E';
-            roundRect(ctx, pad.x + 6, pad.y + squash, pad.w - 12, pad.h - squash * 0.5, 6);
-            ctx.fill();
-            ctx.stroke();
-        } else if (s === 'milk_pudding') {
-            // 우유 푸딩 점프대
-            ctx.fillStyle = '#FFFFFF';
-            ctx.strokeStyle = '#3B6CB7';
-            roundRect(ctx, pad.x, pad.y + squash, pad.w, pad.h - squash * 0.5, 6);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#82A6EB';
-            roundRect(ctx, pad.x + 4, pad.y + squash, pad.w - 8, 4, 3);
-            ctx.fill();
-        } else if (s === 'sausage_pad') {
-            // 소시지 트램펄린 점프대
-            ctx.fillStyle = '#EB5E55';
-            ctx.strokeStyle = '#5C3A21';
-            roundRect(ctx, pad.x, pad.y + squash, pad.w, pad.h - squash * 0.5, 6);
-            ctx.fill();
-            ctx.stroke();
-            ctx.strokeStyle = '#FFD166';
-            ctx.beginPath();
-            ctx.moveTo(pad.x + 12, pad.y + 5 + squash);
-            ctx.lineTo(pad.x + pad.w - 12, pad.y + 5 + squash);
-            ctx.stroke();
-        } else if (s === 'sugar_pad') {
-            // 슈가큐브 마시멜로 점프대
-            ctx.fillStyle = '#FFFDF9';
-            ctx.strokeStyle = '#EC4863';
-            roundRect(ctx, pad.x, pad.y + squash, pad.w, pad.h - squash * 0.5, 6);
-            ctx.fill();
-            ctx.stroke();
-        } else if (s === 'pancake_pad' || s === 'croquette_pad') {
-            // 메이플 팬케이크 / 고로케 점프대
-            ctx.fillStyle = '#E8A854';
-            ctx.strokeStyle = '#5C3A21';
-            roundRect(ctx, pad.x, pad.y + squash, pad.w, pad.h - squash * 0.5, 6);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#FFE066';
-            roundRect(ctx, pad.x + 16, pad.y - 2 + squash, 16, 5, 2);
-            ctx.fill();
-        } else if (s === 'cheese_pad' || s === 'brulee_pad') {
-            // 치즈 / 크림 브륄레 점프대
-            ctx.fillStyle = '#FFCA3A';
-            ctx.strokeStyle = '#7A4B14';
-            roundRect(ctx, pad.x, pad.y + squash, pad.w, pad.h - squash * 0.5, 6);
-            ctx.fill();
-            ctx.stroke();
-        } else if (s === 'herb_butter_pad' || s === 'garlic_butter_pad') {
-            // 허브·갈릭 버터 점프대
-            ctx.fillStyle = '#FFE066';
-            ctx.strokeStyle = '#5C3A21';
-            roundRect(ctx, pad.x, pad.y + squash, pad.w, pad.h - squash * 0.5, 5);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#4E8A3E';
-            ctx.beginPath();
-            ctx.arc(pad.x + pad.w * 0.5, pad.y + 4 + squash, 3.5, 0, Math.PI * 2);
-            ctx.fill();
-        } else {
-            // 기본 황금 버터 조각 점프대
-            ctx.fillStyle = '#FFE066';
-            ctx.strokeStyle = '#7A5236';
-            roundRect(ctx, pad.x, pad.y + squash, pad.w, pad.h - squash * 0.5, 5);
-            ctx.fill();
-            ctx.stroke();
-        }
-        ctx.restore();
-    }
-
-    drawThemedHazard(ctx, sp, theme) {
-        const s = theme.hazardStyle;
-        ctx.save();
-        ctx.lineWidth = 2;
-
-        if (s === 'stove_flame' || s === 'candle_flame') {
-            // 붉은 가스 불꽃 / 만찬 촛불 장애물
-            for (let i = 0; i < 3; i++) {
-                const sx = sp.x + i * 11;
-                ctx.fillStyle = i === 1 ? '#FF595E' : '#FF924C';
-                ctx.strokeStyle = '#7A1C24';
-                ctx.beginPath();
-                ctx.moveTo(sx, sp.y + sp.h);
-                ctx.quadraticCurveTo(sx - 1, sp.y + 6, sx + 5, sp.y);
-                ctx.quadraticCurveTo(sx + 11, sp.y + 6, sx + 10, sp.y + sp.h);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-            }
-        } else if (s === 'icicles') {
-            // 시원한 고드름 가시
-            for (let i = 0; i < 3; i++) {
-                const sx = sp.x + i * 11;
-                ctx.fillStyle = '#A8DADC';
-                ctx.strokeStyle = '#3B6CB7';
-                ctx.beginPath();
-                ctx.moveTo(sx, sp.y + sp.h);
-                ctx.lineTo(sx + 5, sp.y);
-                ctx.lineTo(sx + 10, sp.y + sp.h);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-            }
-        } else if (s === 'sugar_crystals') {
-            // 분홍·하양 설탕 결정 가시
-            for (let i = 0; i < 3; i++) {
-                const sx = sp.x + i * 11;
-                ctx.fillStyle = i % 2 === 0 ? '#FFFDF9' : '#FFB3C1';
-                ctx.strokeStyle = '#B83B4D';
-                ctx.beginPath();
-                ctx.moveTo(sx, sp.y + sp.h);
-                ctx.lineTo(sx + 5, sp.y);
-                ctx.lineTo(sx + 10, sp.y + sp.h);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-            }
-        } else if (s === 'royal_spikes') {
-            // 황금 왕관 창살
-            for (let i = 0; i < 3; i++) {
-                const sx = sp.x + i * 11;
-                ctx.fillStyle = '#F7C948';
-                ctx.strokeStyle = '#6E470B';
-                ctx.beginPath();
-                ctx.moveTo(sx, sp.y + sp.h);
-                ctx.lineTo(sx + 5, sp.y);
-                ctx.lineTo(sx + 10, sp.y + sp.h);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-            }
-        } else if (s === 'skewer_pins' || s === 'katsu_picks') {
-            // 꼬치 핀 장애물
-            for (let i = 0; i < 3; i++) {
-                const sx = sp.x + i * 11 + 5;
-                ctx.strokeStyle = '#5C3A21';
-                ctx.lineWidth = 2.6;
-                ctx.beginPath();
-                ctx.moveTo(sx, sp.y + sp.h);
-                ctx.lineTo(sx, sp.y + 4);
-                ctx.stroke();
-                ctx.fillStyle = i === 1 ? '#E05A6D' : '#FFE066';
-                ctx.beginPath();
-                ctx.arc(sx, sp.y + 4, 4, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-            }
-        } else {
-            // 포크·나이프·스패출러 금속 가시
-            ctx.fillStyle = '#9FB3C8';
-            ctx.strokeStyle = '#486581';
-            for (let i = 0; i < 3; i++) {
-                const sx = sp.x + i * 11;
-                ctx.beginPath();
-                ctx.moveTo(sx, sp.y + sp.h);
-                ctx.lineTo(sx + 5, sp.y);
-                ctx.lineTo(sx + 10, sp.y + sp.h);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-            }
-        }
-        ctx.restore();
-    }
-
-    drawThemedGoal(ctx, theme) {
-        ctx.save();
-        ctx.strokeStyle = '#5C3A21';
-        ctx.lineWidth = 2.5;
-
-        // 공통 깃대
-        ctx.fillStyle = theme.goalStyle === 'royal_throne' ? '#F7C948' : '#7A5236';
-        roundRect(ctx, this.goalX - 4, this.goalY - 86, 8, 86, 3);
-        ctx.fill();
-        ctx.stroke();
-
-        // 챕터 테마 컬러 깃발
-        ctx.fillStyle = theme.flagColor || '#E05A6D';
+function drawForegroundBoardProps(ctx, m) {
+    ctx.save();
+    // 도마 앞쪽 가장자리 작은 빵부스러기 포인트
+    ctx.fillStyle = 'rgba(216, 150, 84, 0.65)';
+    [
+        [m.fLeft + 48, m.boardFrontY - 14, 3],
+        [m.fLeft + 62, m.boardFrontY - 10, 2.2],
+        [m.fRight - 58, m.boardFrontY - 13, 2.8],
+        [m.fRight - 44, m.boardFrontY - 9, 2]
+    ].forEach(([cx, cy, r]) => {
         ctx.beginPath();
-        ctx.moveTo(this.goalX + 4, this.goalY - 84);
-        ctx.lineTo(this.goalX + 50, this.goalY - 69);
-        ctx.lineTo(this.goalX + 4, this.goalY - 54);
-        ctx.closePath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
-
-        // 깃대 꼭대기 챕터 전용 장식 조형물
-        if (theme.goalStyle === 'royal_throne') {
-            ctx.fillStyle = '#FFE066';
-            ctx.beginPath();
-            ctx.moveTo(this.goalX - 10, this.goalY - 86);
-            ctx.lineTo(this.goalX - 12, this.goalY - 98);
-            ctx.lineTo(this.goalX - 4, this.goalY - 92);
-            ctx.lineTo(this.goalX, this.goalY - 101);
-            ctx.lineTo(this.goalX + 4, this.goalY - 92);
-            ctx.lineTo(this.goalX + 12, this.goalY - 98);
-            ctx.lineTo(this.goalX + 10, this.goalY - 86);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-        } else if (theme.goalStyle === 'dinner_cloche') {
-            ctx.fillStyle = '#CBD5E0';
-            ctx.beginPath();
-            ctx.arc(this.goalX, this.goalY - 86, 11, Math.PI, 0);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-        } else {
-            ctx.fillStyle = '#FFE28A';
-            ctx.beginPath();
-            ctx.arc(this.goalX, this.goalY - 90, 7, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-        }
-
-        ctx.restore();
-    }
-
-    draw(ctx) {
-        const theme = this.theme || this.getChapterTheme();
-        ctx.fillStyle = theme.bgTop;
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-
-        ctx.fillStyle = theme.bgBottom;
-        ctx.fillRect(0, WORLD_H * 0.58, WORLD_W, WORLD_H * 0.42);
-
-        this.drawBackgroundProps(ctx, theme);
-
-        ctx.save();
-        ctx.translate(-this.cameraX, 0);
-
-        for (const plat of this.platforms) {
-            this.drawThemedPlatform(ctx, plat, theme);
-        }
-
-        for (const pad of this.butterPads) {
-            this.drawThemedPad(ctx, pad, theme);
-        }
-
-        for (const sp of this.spikes) {
-            this.drawThemedHazard(ctx, sp, theme);
-        }
-
-        for (const coin of this.coins) {
-            if (coin.collected) continue;
-            const cy = coin.y + Math.sin(coin.bob) * 4;
-            ctx.fillStyle = '#FFE066';
-            ctx.strokeStyle = '#8C6218';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(coin.x, cy, 11, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#8C6218';
-            ctx.font = '900 11px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('G', coin.x, cy + 4);
-        }
-
-        this.drawThemedGoal(ctx, theme);
-
-        if (this.goalRival) {
-            this.goalRival.draw(ctx);
-        }
-
-        for (const sw of this.shockwaves) {
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, sw.life / 0.32);
-            ctx.strokeStyle = '#FFE066';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.ellipse(sw.x, sw.y, sw.r, sw.r * 0.35, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        for (const img of this.afterimages) {
-            ctx.save();
-            ctx.globalAlpha = (img.life / 0.18) * 0.35;
-            ctx.fillStyle = '#FFE28A';
-            roundRect(ctx, img.x + 6, img.footY - 48, 42, 46, 8);
-            ctx.fill();
-            ctx.restore();
-        }
-
-        if (this.invulnTimer <= 0 || Math.floor(this.invulnTimer * 16) % 2 === 0) {
-            this.player.draw(ctx);
-        }
-
-        ctx.restore();
-    }
+    });
+    ctx.restore();
 }
 
 class MinimalBreadGame {
@@ -9864,7 +7998,7 @@ class MinimalBreadGame {
         let pct = 0;
         clearInterval(this._loadTimer);
         this._loadTimer = setInterval(() => {
-            pct = Math.min(100, pct + 10);
+            pct = Math.min(100, pct + 4);
             if (bar) bar.style.width = `${pct}%`;
             if (pctEl) pctEl.textContent = `${pct}%`;
             if (lblEl) lblEl.textContent = steps[Math.min(steps.length - 1, Math.floor(pct / 28))];
@@ -9883,7 +8017,7 @@ class MinimalBreadGame {
                     }
                 }, 180);
             }
-        }, 70);
+        }, 93);
     }
 
     forceLogoutSuspended(reason) {
