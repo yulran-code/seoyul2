@@ -401,25 +401,25 @@
             0%, 100% { transform: translateY(8px); }
             50% { transform: translateY(-10px); }
         }
-        .pet-wait-bob {
-            animation: petWaitBob 1.25s ease-in-out infinite;
+        /* 브런치 공국 화면 (#principality-screen) - 쿼터뷰(아이소메트릭) 왕국 영지 */
+        #principality-screen {
+            background: #9ED682;
         }
-
-        @keyframes citizenBubblePop {
-            0% { transform: translate(-50%, 6px) scale(0.82); opacity: 0; }
-            100% { transform: translate(-50%, 0px) scale(1); opacity: 1; }
+        .kingdom-hud-pill {
+            background: rgba(255, 253, 249, 0.95);
+            border: 2.5px solid #7A5236;
+            box-shadow: 0 3px 0 #7A5236;
         }
-        .citizen-speech-bubble {
-            animation: citizenBubblePop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            box-shadow: 0 4px 10px rgba(74, 46, 22, 0.18);
+        .kingdom-plot-pin {
+            transition: transform 0.14s ease, filter 0.14s ease;
         }
-
-        @keyframes profileFrameGlow {
-            0%, 100% { filter: drop-shadow(0 2px 3px rgba(74, 46, 22, 0.22)) brightness(1); }
-            50% { filter: drop-shadow(0 3px 7px rgba(245, 158, 11, 0.42)) brightness(1.06); }
+        .kingdom-plot-pin:hover {
+            transform: translate(-50%, -56%) scale(1.06);
+            filter: brightness(1.04);
         }
-        .profile-frame-deluxe {
-            animation: profileFrameGlow 2.8s ease-in-out infinite;
+        .kingdom-plot-pin.selected {
+            transform: translate(-50%, -58%) scale(1.09);
+            filter: drop-shadow(0 0 10px rgba(255, 224, 102, 0.95));
         }
     </style>
 </head>
@@ -548,7 +548,13 @@
                             type="button"
                             class="enter-gold-btn w-full py-3.5 font-jua text-lg sm:text-xl flex items-center justify-center gap-2"
                         >
-                            <span>🔑 일반 로그인</span>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="7.8" cy="12" r="5" fill="#FFE066" stroke="#4A2C16" stroke-width="2.2"/>
+                                <circle cx="7.8" cy="12" r="1.9" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.6"/>
+                                <path d="M12.6 10.6H20.4C21.3 10.6 22 11.2 22 12C22 12.8 21.3 13.4 20.4 13.4H19.6V16H17.3V13.4H15.6V15.3H13.5V13.4H12.6" fill="#F7B731" stroke="#4A2C16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.8 9.4C6.7 8.6 7.9 8.4 8.9 8.8" stroke="#FFFBEB" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span>일반 로그인</span>
                         </button>
 
                         <button
@@ -571,6 +577,7 @@
 
         <!-- 도마 위 식빵이 클로즈업 & 주변 캐릭터 로딩 화면 -->
         <div id="loading-screen" class="hidden absolute inset-0 bg-[#FAF3E8] flex flex-col items-center justify-between p-4 sm:p-8 z-50 select-none overflow-hidden">
+            <audio id="loading-bgm-audio" src="The_Breakfast_Sprint (mp3cut.net).mp3" preload="auto" loop></audio>
             <div class="text-center mt-1 z-10">
                 <span class="px-3 py-1 rounded-full bg-[#FFE28A] border-2 border-[#7A5236] text-xs font-black text-[#4A2C16]">
                     KITCHEN BOARD LOADING
@@ -791,230 +798,383 @@
             <div id="spotlight-dim-bottom" class="fixed left-0 right-0 bottom-0 bg-[#1B1009]/70 transition-all duration-200 pointer-events-none"></div>
             <div id="spotlight-dim-left" class="fixed left-0 bg-[#1B1009]/70 transition-all duration-200 pointer-events-none"></div>
             <div id="spotlight-dim-right" class="fixed right-0 bg-[#1B1009]/70 transition-all duration-200 pointer-events-none"></div>
-            <div id="spotlight-cutout-ring" class="fixed rounded-2xl border-3 border-[#FFE28A] shadow-[0_0_24px_rgba(255,226,138,0.85)] transition-all duration-200 pointer-events-none"></div>
-
-            <div id="spotlight-dialog-wrap" class="fixed inset-x-0 bottom-24 sm:bottom-28 flex justify-center px-4 transition-all duration-200 pointer-events-auto">
-                <div class="max-w-xl w-full bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-4 shadow-2xl flex items-center gap-3.5">
-                    <div id="spotlight-bread-art" class="shrink-0 w-16 h-16 rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] flex items-center justify-center"></div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-jua text-base sm:text-lg text-[#B83B4D]">식빵이</span>
-                            <span id="spotlight-step-badge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#FFE28A] text-[#4A2C16]">1 / 2</span>
-                        </div>
-                        <p id="spotlight-guide-text" class="text-xs sm:text-sm font-bold text-[#4A3222] mt-1 leading-relaxed"></p>
+            <div id="spotlight-cutout-ring" class="fixed rounded-3xl border-3 border-[#FFE28A] shadow-[0_0_24px_rgba(255,226,138,0.85)] transition-all duration-200 pointer-events-none"></div>
+            <div id="spotlight-dialog-wrap" class="fixed left-1/2 -translate-x-1/2 bottom-24 w-[min(92vw,540px)] bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-4 shadow-2xl flex items-center gap-3.5 z-10">
+                <div id="spotlight-bread-art" class="shrink-0 w-14 h-14 rounded-2xl bg-[#FFF6D6] border-2 border-[#DEC7A8] flex items-center justify-center"></div>
+                <div class="flex-1 min-w-0 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-jua text-sm text-[#B83B4D]">식빵이의 주방 안내</span>
+                        <span id="spotlight-step-badge" class="px-2 py-0.5 rounded-full bg-[#FFE28A] text-[10px] font-black text-[#4A2C16]">1 / 1</span>
                     </div>
-                    <button id="btn-spotlight-next" type="button" class="clean-btn shrink-0 rounded-2xl px-4 py-2 font-jua text-sm">
-                        다음 ▶
-                    </button>
+                    <p id="spotlight-guide-text" class="text-xs sm:text-sm font-bold text-[#4A3222] leading-relaxed cursor-pointer"></p>
                 </div>
+                <button id="btn-spotlight-next" type="button" class="clean-btn shrink-0 rounded-2xl px-4 py-2 font-jua text-xs sm:text-sm">다음 ▶</button>
             </div>
         </div>
 
-        <!-- 전용 스토리 모험 화면 -->
+        <!-- 스토리 모험 화면 (#story-screen) -->
         <div id="story-screen" class="hidden absolute inset-0 bg-[#FAF3E8] flex flex-col justify-between p-3 sm:p-5 z-30 overflow-hidden select-none">
-            <!-- 스토리 상단 헤더 -->
             <div class="flex items-center justify-between gap-2 shrink-0">
                 <button id="btn-story-back" type="button" class="px-3.5 py-2 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2 border-[#7A5236] shadow-2xs font-jua text-sm sm:text-base text-[#4A2C16] flex items-center gap-1.5 transition cursor-pointer">
                     <span>← 로비로</span>
                 </button>
-
                 <div class="text-center">
-                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none">주방의 아침식사 대모험</h2>
-                    <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">도마 위에서 깨어난 식빵이와 함께 주방 동료들을 만나 영입하세요!</p>
+                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none">주방 도마 스토리 모험</h2>
+                    <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">1~3부(CH.1~12) 파쿠르와 보스 대결을 완주하고 동료들을 영입하세요!</p>
                 </div>
-
-                <div class="flex items-center gap-1.5 bg-[#FFFDF9] border-2 border-[#E0A8B0] rounded-2xl px-3 py-1.5 shadow-2xs">
-                    <span class="text-xs font-black text-[#B83B4D]">모험 진행</span>
-                    <span id="story-progress-pill" class="font-jua text-sm sm:text-base text-[#5C3A21]">0 / 12</span>
+                <div class="flex items-center gap-1.5 bg-[#FFFDF9] border-2 border-[#E6C5CA] rounded-2xl px-3 py-1.5 shadow-2xs">
+                    <span class="text-xs font-black text-[#8C3B4A]">진행도</span>
+                    <span id="story-progress-pill" class="font-jua text-sm sm:text-base text-[#B83B4D]">0 / 12</span>
                 </div>
             </div>
 
-            <!-- 스토리 메인 컨텐츠 -->
             <div class="flex-1 overflow-y-auto my-3 pr-1">
-                <div class="max-w-4xl mx-auto space-y-3.5">
-                    <!-- 선택된 챕터 상세 브리핑 배너 -->
-                    <div class="rounded-3xl bg-gradient-to-r from-[#FFFDF9] via-[#FFF7EB] to-[#FDEEF1] border-3 border-[#D9B38C] p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-                        <div class="flex-1 min-w-0 text-center md:text-left">
-                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1">
-                                <span id="story-detail-tag" class="px-2.5 py-0.5 rounded-full bg-[#E05A6D] text-white font-black text-[11px]">CHAPTER 1</span>
-                                <span id="story-detail-location" class="text-xs font-bold text-[#8C6A4E]">장소: 햇살 비치는 원목 도마</span>
+                <div class="max-w-5xl mx-auto space-y-4">
+                    <div class="rounded-3xl bg-gradient-to-r from-[#FFFDF9] via-[#FFF6F8] to-[#FFF8EB] border-2.5 border-[#E6C5CA] p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-20 h-20 rounded-2xl bg-[#FFFDF9] border-2 border-[#E6C5CA] flex flex-col items-center justify-center shrink-0 p-1">
+                                <div id="story-detail-enemy-art"></div>
                             </div>
-                            <h3 id="story-detail-title" class="font-jua text-xl sm:text-2xl text-[#4A3222]">도마 위의 눈뜸</h3>
-                            <p id="story-detail-synopsis" class="text-xs sm:text-sm text-[#6E503B] mt-1 leading-relaxed">
-                                따스한 아침 햇살 아래 막 구워져 눈을 뜬 식빵이! 도마의 문지기 호밀 식빵이와 첫 대련을 펼쳐 주방 모험을 시작합니다.
-                            </p>
-                            <div class="mt-2.5 flex flex-wrap items-center justify-center md:justify-start gap-2">
-                                <span class="text-[11px] font-black px-2.5 py-1 rounded-xl bg-[#FFF6D6] border border-[#DFC178] text-[#7A5218]">
-                                    최초 클리어 보상: <span id="story-detail-reward">식빵이 강화 해금 · 펫 [버터링] 합류 + 150 G</span>
-                                </span>
-                            </div>
-
-                            <!-- 스토리 파쿠르 조작 안내 -->
-                            <div class="mt-3 pt-2.5 border-t border-[#E8D6C0]">
-                                <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 mb-1">
-                                    <span class="font-jua text-xs sm:text-sm text-[#B83B4D]">도마 파쿠르 모험 규칙</span>
-                                    <span class="text-[10px] font-bold text-[#8C6A4E]">(완주 후 상대 셰프와 대결합니다!)</span>
+                            <div class="min-w-0 space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="story-detail-tag" class="px-2.5 py-0.5 rounded-full bg-[#E05A6D] text-white text-[11px] font-black">CHAPTER 1</span>
+                                    <span id="story-detail-location" class="text-xs font-black text-[#8C6A4E]">장소: 햇살 비치는 원목 도마</span>
                                 </div>
-                                <p id="story-synergy-desc" class="text-[11px] font-bold text-[#7D5A44]">
-                                    [A / D] 또는 [← / →] 이동 · [W / Space / ↑] 2단 점프 · [Shift / Z] 대시 · [S / ↓] 급강하
-                                </p>
+                                <h3 id="story-detail-title" class="font-jua text-lg sm:text-2xl text-[#4A2C16] truncate">도마 위의 눈뜸</h3>
+                                <p id="story-detail-synopsis" class="text-xs font-bold text-[#6E503B] leading-relaxed"></p>
+                                <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] font-black">
+                                    <span id="story-detail-enemy-name" class="px-2 py-0.5 rounded-lg bg-[#FDE4E8] text-[#B83B4D]">Lv.1 보스</span>
+                                    <span id="story-detail-reward" class="px-2 py-0.5 rounded-lg bg-[#FFF6D6] text-[#7A5218]">보상</span>
+                                </div>
                             </div>
                         </div>
-
-                        <!-- 상대 정보 & 출격 버튼 -->
-                        <div class="flex flex-col items-center justify-center gap-2 shrink-0 bg-[#FFFDF9] border-2 border-[#E6C5CA] rounded-2xl p-3 min-w-[164px]">
-                            <div id="story-detail-enemy-art" class="w-16 h-16 flex items-center justify-center"></div>
-                            <div id="story-detail-enemy-name" class="font-jua text-xs sm:text-sm text-[#3F53AD] text-center">Lv.1 호밀 문지기 식빵이</div>
-                            <button id="btn-story-launch" type="button" class="clean-btn w-full rounded-xl px-4 py-2 font-jua text-sm sm:text-base">
-                                파쿠르 도전 ▶
-                            </button>
-                        </div>
+                        <button id="btn-story-launch" type="button" class="story-btn shrink-0 rounded-2xl px-6 py-3 font-jua text-base sm:text-lg">
+                            모험 출발 ▶
+                        </button>
                     </div>
 
-                    <!-- 챕터 목록 그리드 -->
                     <div id="story-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
                 </div>
             </div>
         </div>
 
-        <!-- 스토리 대화 컷신 오버레이 (완전 불투명 무대 연출) -->
-        <div id="story-dialogue-overlay" class="hidden absolute inset-0 bg-[#2C1A10] flex flex-col justify-between p-3 sm:p-6 z-40 select-none overflow-hidden">
-            <!-- 배경 무대 레이어 (챕터/파트별 주방 배경 SVG) -->
-            <div id="dlg-bg-scene" class="pointer-events-none absolute inset-0 overflow-hidden bg-[#FAF3E8]"></div>
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24140B]/60 via-transparent to-[#24140B]/25"></div>
-
-            <!-- 상단 챕터 리본 & 건너뛰기 바 -->
-            <div class="relative z-10 flex items-center justify-between gap-2 max-w-4xl w-full mx-auto">
-                <div class="flex items-center gap-2 bg-[#FFFDF9] border-2 border-[#8C6232] rounded-2xl px-3.5 py-1.5 shadow-md">
-                    <span class="px-2 py-0.5 rounded-lg bg-[#E05A6D] text-white font-black text-[10px]">STORY STAGE</span>
-                    <span id="dlg-chapter-tag" class="font-jua text-xs sm:text-sm text-[#4A2C16]">CHAPTER 1 · 도마 위의 눈뜸</span>
-                </div>
-                <button id="btn-dlg-skip" type="button" class="px-3 py-1.5 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2 border-[#8C6232] shadow-md text-xs font-black text-[#5C3A21] cursor-pointer inline-flex items-center gap-1.5">
-                    <span>대화 건너뛰기</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M3.5 5.5L11.5 12L3.5 18.5V5.5Z" fill="#E05A6D" stroke="#5C3A21" stroke-width="2.1" stroke-linejoin="round"/>
-                        <path d="M11 5.5L18.5 12L11 18.5V5.5Z" fill="#FFE066" stroke="#5C3A21" stroke-width="2.1" stroke-linejoin="round"/>
-                        <rect x="18.8" y="5.5" width="2.7" height="13" rx="1.2" fill="#E05A6D" stroke="#5C3A21" stroke-width="1.8"/>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- 중앙 캐릭터 스탠드 스테이지 (좌: 아군 / 우: 상대) -->
-            <div class="relative z-10 flex-1 flex items-end justify-between max-w-4xl w-full mx-auto px-2 sm:px-10 pb-2 pointer-events-none">
-                <div id="dlg-left-slot" class="flex flex-col items-center">
-                    <div id="dlg-left-badge" class="mb-1 px-2.5 py-0.5 rounded-full bg-[#FFE28A] border-2 border-[#5C3A21] font-jua text-[11px] text-[#4A2C16] shadow-xs">아군</div>
-                    <div id="dlg-left-art" class="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center transition-all duration-200"></div>
-                    <div class="w-24 sm:w-32 h-4 -mt-1 rounded-full bg-[#1C0F08]/45 blur-[2px]"></div>
-                </div>
-
-                <div id="dlg-right-slot" class="flex flex-col items-center">
-                    <div id="dlg-right-badge" class="mb-1 px-2.5 py-0.5 rounded-full bg-[#E6ECFC] border-2 border-[#3B4C99] font-jua text-[11px] text-[#3B4C99] shadow-xs">상대</div>
-                    <div id="dlg-right-art" class="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center transition-all duration-200"></div>
-                    <div class="w-24 sm:w-32 h-4 -mt-1 rounded-full bg-[#1C0F08]/45 blur-[2px]"></div>
-                </div>
-            </div>
-
-            <!-- 하단 스토리 대화 상자 -->
-            <div class="relative z-10 max-w-4xl w-full mx-auto bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-4 sm:p-5 shadow-xl space-y-2.5">
+        <!-- 스토리 컷신 대화 오버레이 (#story-dialogue-overlay) -->
+        <div id="story-dialogue-overlay" class="hidden fixed inset-0 bg-[#2C1A10]/75 backdrop-blur-xs flex flex-col justify-end items-center p-4 sm:p-6 z-[52] select-none">
+            <div class="w-full max-w-3xl flex flex-col gap-3">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span id="dlg-speaker-name" class="font-jua text-base sm:text-xl text-[#B83B4D]">식빵이</span>
-                        <span id="dlg-location-sub" class="text-[11px] font-bold text-[#8C6A4E]">햇살 비치는 원목 도마</span>
+                    <div class="px-3.5 py-1.5 rounded-2xl bg-[#FFFDF9]/95 border-2 border-[#7A5236] shadow-sm">
+                        <span id="dlg-chapter-tag" class="font-jua text-xs sm:text-sm text-[#B83B4D]">CHAPTER 1</span>
+                        <span class="mx-1.5 text-[#C9AE8E]">|</span>
+                        <span id="dlg-location-sub" class="text-xs font-bold text-[#6E503B]">주방 도마</span>
                     </div>
-                    <span id="dlg-step" class="text-xs font-black text-[#7D5A44]">1 / 3</span>
-                </div>
-                <p id="dlg-text" class="text-sm sm:text-base font-bold text-[#4A3222] min-h-[46px] leading-relaxed"></p>
-                <div class="flex justify-end">
-                    <button id="btn-dlg-next" type="button" class="clean-btn rounded-2xl px-5 py-2 font-jua text-sm sm:text-base">
-                        다음 [Enter] ▶
+                    <button id="btn-dlg-skip" type="button" class="px-3.5 py-1.5 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#FFE28A] border-2 border-[#7A5236] font-jua text-xs sm:text-sm text-[#4A2C16] shadow-sm cursor-pointer inline-flex items-center gap-1.5">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 6.5L11 12L4 17.5V6.5Z" fill="#E05A6D" stroke="#4A2C16" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M11.5 6.5L18.5 12L11.5 17.5V6.5Z" fill="#FFE066" stroke="#4A2C16" stroke-width="2" stroke-linejoin="round"/>
+                            <rect x="19" y="6.5" width="2.4" height="11" rx="1" fill="#4A2C16"/>
+                        </svg>
+                        <span>대화창 건너뛰기</span>
                     </button>
+                </div>
+
+                <div class="flex items-end justify-between px-4 sm:px-10">
+                    <div id="dlg-left-art" class="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center"></div>
+                    <div id="dlg-right-art" class="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center"></div>
+                </div>
+
+                <div class="bg-[#FFFDF9] border-3 border-[#7A5236] rounded-3xl p-4 sm:p-5 shadow-2xl space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="dlg-speaker-name" class="px-3 py-1 rounded-xl bg-[#FFE28A] border-2 border-[#7A5236] font-jua text-sm sm:text-base text-[#4A2C16]">식빵이</span>
+                        <span id="dlg-step" class="text-xs font-black text-[#8C6A4E]">1 / 3</span>
+                    </div>
+                    <p id="dlg-text" class="text-sm sm:text-base font-bold text-[#4A3222] leading-relaxed min-h-[52px] cursor-pointer"></p>
+                    <div class="flex justify-end">
+                        <button id="btn-dlg-next" type="button" class="clean-btn rounded-2xl px-5 py-2 font-jua text-sm">다음 ▶</button>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- 브런치 공국 화면 (#principality-screen) -->
-        <div id="principality-screen" class="hidden absolute inset-0 bg-[#FAF3E8] flex flex-col justify-between p-3 sm:p-5 z-30 overflow-hidden select-none">
-            <div class="flex items-center justify-between gap-2 shrink-0">
-                <button id="btn-principality-back" type="button" class="px-3.5 py-2 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2 border-[#7A5236] shadow-2xs font-jua text-sm sm:text-base text-[#4A2C16] flex items-center gap-1.5 transition cursor-pointer">
-                    <span>← 로비로</span>
-                </button>
+        <!-- 브런치 공국 화면 (#principality-screen) - 쿠킹덤 스타일 풀스크린 쿼터뷰 왕국 -->
+        <div id="principality-screen" class="hidden absolute inset-0 overflow-hidden z-30 select-none">
+            <!-- 풀스크린 쿼터뷰 왕국 영지 뷰포트 -->
+            <div id="kingdom-viewport" class="relative w-full h-full overflow-hidden cursor-grab active:cursor-grabbing"
+                style="background: radial-gradient(circle at 50% 32%, #FFF5DC 0%, #D9EFA8 55%, #A5D47C 100%);">
 
-                <div class="text-center">
-                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none inline-flex items-center justify-center gap-1.5">
-                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <!-- 이동/확대 가능한 왕국 월드 캔버스 컨테이너 (1440 x 900 기준 쿼터뷰 영지) -->
+                <div id="kingdom-world" class="relative origin-center" style="width: 1440px; height: 900px; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1);">
+                    <!-- 쿼터뷰 브런치 왕국 배경 지형 SVG (팬케이크 언덕, 메이플 시럽 호수, 케이크 절벽, 토스트 성벽, 브로콜리·바질 숲, 계란후라이 꽃밭) -->
+                    <svg viewBox="0 0 1440 900" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="kgSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFF6E3"/>
+                                <stop offset="55%" stop-color="#FDE8C8"/>
+                                <stop offset="100%" stop-color="#CBEB9E"/>
+                            </linearGradient>
+                            <linearGradient id="kgSyrupGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#F7B731"/>
+                                <stop offset="55%" stop-color="#E58E26"/>
+                                <stop offset="100%" stop-color="#C96E18"/>
+                            </linearGradient>
+                            <pattern id="kgGrassCheck" width="56" height="32" patternUnits="userSpaceOnUse">
+                                <path d="M28 0 L56 16 L28 32 L0 16 Z" fill="#AEDF86" opacity="0.5"/>
+                                <circle cx="28" cy="16" r="2.2" fill="#FFF7D6" opacity="0.55"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- 아침 햇살 브런치 하늘 & 팬케이크·바질 언덕 -->
+                        <rect width="1440" height="900" fill="url(#kgSkyGrad)"/>
+                        <circle cx="1220" cy="95" r="46" fill="#FFE066" opacity="0.55"/>
+                        <circle cx="1220" cy="95" r="30" fill="#FFF3B0" opacity="0.85"/>
+                        <path d="M0 155 Q170 72 360 128 Q540 52 720 112 Q920 48 1130 118 Q1300 68 1440 132 L1440 430 L0 430 Z" fill="#96CC78"/>
+                        <path d="M0 208 Q230 132 460 186 Q720 118 990 182 Q1230 128 1440 192 L1440 500 L0 500 Z" fill="#A9DA88"/>
+
+                        <!-- 휘핑크림 머랭 구름 -->
+                        <g>
+                            <ellipse cx="220" cy="84" rx="56" ry="18" fill="#FFFDF9" stroke="#E5D3BC" stroke-width="1.8"/>
+                            <ellipse cx="255" cy="76" rx="38" ry="15" fill="#FFFDF9"/>
+                            <ellipse cx="195" cy="79" rx="30" ry="13" fill="#FFFDF9"/>
+                            <circle cx="235" cy="64" r="5.5" fill="#EC4863"/>
+
+                            <ellipse cx="1040" cy="78" rx="60" ry="19" fill="#FFFDF9" stroke="#E5D3BC" stroke-width="1.8"/>
+                            <ellipse cx="1002" cy="83" rx="36" ry="14" fill="#FFFDF9"/>
+                            <ellipse cx="1076" cy="82" rx="34" ry="14" fill="#FFFDF9"/>
+                            <circle cx="1042" cy="59" r="5.5" fill="#EC4863"/>
+                        </g>
+
+                        <!-- 좌측 하단 황금 메이플 시럽 호수 & 비스킷 크럼 해변 -->
+                        <polygon points="0,470 290,620 490,900 0,900" fill="url(#kgSyrupGrad)"/>
+                        <path d="M0 465 L295 618 L495 900 L450 900 L266 640 L0 498 Z" fill="#FFF3D1" stroke="#D89654" stroke-width="2"/>
+                        <path d="M40 620 Q110 605 175 635 M95 720 Q185 702 265 735 M30 810 Q135 792 220 825" stroke="#FFE699" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+
+                        <!-- 메인 쿼터뷰 브런치 피크닉 잔디 영지 -->
+                        <polygon points="720,145 1370,485 720,865 130,520" fill="#C4EA9B" stroke="#7A5236" stroke-width="4.5"/>
+                        <polygon points="720,145 1370,485 720,865 130,520" fill="url(#kgGrassCheck)"/>
+
+                        <!-- 3단 카스텔라 · 생크림 · 딸기잼 케이크 절벽 단면 -->
+                        <polygon points="130,520 720,865 720,900 130,558" fill="#E8A854" stroke="#5C3A21" stroke-width="3"/>
+                        <polygon points="130,532 720,877 720,886 130,541" fill="#FFFDF9"/>
+                        <polygon points="130,541 720,886 720,893 130,548" fill="#EC4863"/>
+                        <polygon points="1370,485 720,865 720,900 1370,522" fill="#C98232" stroke="#5C3A21" stroke-width="3"/>
+                        <polygon points="1370,497 720,877 720,886 1370,506" fill="#F5EDE0"/>
+                        <polygon points="1370,506 720,886 720,893 1370,513" fill="#C83750"/>
+
+                        <!-- 상단 버터 토스트 왕실 테라스 -->
+                        <polygon points="720,175 1030,338 720,500 410,338" fill="#FFF8E7" stroke="#D89654" stroke-width="3.5"/>
+                        <!-- 식빵 크러스트 & 딸기잼 성벽 울타리 -->
+                        <path d="M415 335 L720 175 L1025 335" fill="none" stroke="#D89654" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M415 335 L720 175 L1025 335" fill="none" stroke="#FFFDF9" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>
+                        <path d="M415 335 L720 175 L1025 335" fill="none" stroke="#EC4863" stroke-width="3" stroke-dasharray="6 20" stroke-linecap="round"/>
+
+                        <!-- 영지 외곽 브로콜리 나무 & 신선한 바질 잎 숲 -->
+                        <g>
+                            <!-- 우측 상단 브로콜리 나무 군락 -->
+                            <rect x="1091" y="274" width="10" height="22" rx="4" fill="#9ED682" stroke="#3B662F" stroke-width="2"/>
+                            <circle cx="1084" cy="264" r="16" fill="#5E9E4C" stroke="#3B662F" stroke-width="2.2"/>
+                            <circle cx="1108" cy="264" r="16" fill="#68A357" stroke="#3B662F" stroke-width="2.2"/>
+                            <circle cx="1096" cy="251" r="18" fill="#7AB868" stroke="#3B662F" stroke-width="2.2"/>
+
+                            <rect x="1156" y="302" width="10" height="22" rx="4" fill="#9ED682" stroke="#3B662F" stroke-width="2"/>
+                            <circle cx="1149" cy="292" r="15" fill="#5E9E4C" stroke="#3B662F" stroke-width="2.2"/>
+                            <circle cx="1172" cy="292" r="15" fill="#68A357" stroke="#3B662F" stroke-width="2.2"/>
+                            <circle cx="1161" cy="280" r="17" fill="#7AB868" stroke="#3B662F" stroke-width="2.2"/>
+
+                            <!-- 좌측 상단 브로콜리 나무 & 바질 덤불 -->
+                            <rect x="325" y="298" width="10" height="22" rx="4" fill="#9ED682" stroke="#3B662F" stroke-width="2"/>
+                            <circle cx="318" cy="288" r="16" fill="#5E9E4C" stroke="#3B662F" stroke-width="2.2"/>
+                            <circle cx="342" cy="288" r="16" fill="#68A357" stroke="#3B662F" stroke-width="2.2"/>
+                            <circle cx="330" cy="275" r="18" fill="#7AB868" stroke="#3B662F" stroke-width="2.2"/>
+
+                            <!-- 우측 바질 잎 & 딸기 열매 덤불 -->
+                            <ellipse cx="1255" cy="436" rx="24" ry="15" fill="#68A357" stroke="#3B662F" stroke-width="2.2"/>
+                            <ellipse cx="1272" cy="444" rx="18" ry="12" fill="#7AB868" stroke="#3B662F" stroke-width="2"/>
+                            <circle cx="1248" cy="434" r="4.5" fill="#EC4863"/>
+                            <circle cx="1264" cy="438" r="4.5" fill="#EC4863"/>
+                            <circle cx="1256" cy="444" r="4" fill="#FFE066"/>
+                        </g>
+
+                        <!-- 영지 곳곳의 계란후라이 데이지 꽃밭 & 딸기 풀숲 -->
+                        <g>
+                            <!-- 계란후라이 꽃 1 (좌측 풀밭) -->
+                            <ellipse cx="275" cy="535" rx="13" ry="8" fill="#FFFDF9" stroke="#5C3A21" stroke-width="1.6"/>
+                            <circle cx="275" cy="535" r="5" fill="#FFBE2E"/>
+                            <!-- 계란후라이 꽃 2 (좌측 하단) -->
+                            <ellipse cx="425" cy="635" rx="14" ry="8.5" fill="#FFFDF9" stroke="#5C3A21" stroke-width="1.6"/>
+                            <circle cx="425" cy="635" r="5.5" fill="#FFBE2E"/>
+                            <!-- 계란후라이 꽃 3 (중앙 하단) -->
+                            <ellipse cx="715" cy="765" rx="15" ry="9" fill="#FFFDF9" stroke="#5C3A21" stroke-width="1.6"/>
+                            <circle cx="715" cy="765" r="5.8" fill="#FFBE2E"/>
+                            <!-- 계란후라이 꽃 4 (우측 풀밭) -->
+                            <ellipse cx="1135" cy="515" rx="14" ry="8.5" fill="#FFFDF9" stroke="#5C3A21" stroke-width="1.6"/>
+                            <circle cx="1135" cy="515" r="5.5" fill="#FFBE2E"/>
+                            <!-- 계란후라이 꽃 5 (우측 하단) -->
+                            <ellipse cx="975" cy="665" rx="13" ry="8" fill="#FFFDF9" stroke="#5C3A21" stroke-width="1.6"/>
+                            <circle cx="975" cy="665" r="5" fill="#FFBE2E"/>
+
+                            <!-- 바질 새싹 & 딸기 풀잎 포인트 -->
+                            <path d="M355 585 Q348 573 360 575 Q366 565 372 576 Q382 574 375 585 Z" fill="#68A357" stroke="#3B662F" stroke-width="1.5"/>
+                            <circle cx="365" cy="582" r="3.2" fill="#EC4863"/>
+
+                            <path d="M1055 605 Q1048 593 1060 595 Q1066 585 1072 596 Q1082 594 1075 605 Z" fill="#68A357" stroke="#3B662F" stroke-width="1.5"/>
+                            <circle cx="1065" cy="602" r="3.2" fill="#EC4863"/>
+
+                            <path d="M615 725 Q608 713 620 715 Q626 705 632 716 Q642 714 635 725 Z" fill="#68A357" stroke="#3B662F" stroke-width="1.5"/>
+                            <circle cx="625" cy="722" r="3.2" fill="#EC4863"/>
+                        </g>
+                    </svg>
+
+                    <!-- 중앙 오븐 왕국성 (클릭하여 본관 증축) -->
+                    <div id="kingdom-castle-node" style="left: 720px; top: 245px; transform: translate(-50%, -50%); z-index: 22;"
+                        class="absolute cursor-pointer group flex flex-col items-center">
+                        <div class="mb-1 px-3 py-0.5 rounded-full bg-[#FFE28A] border-2 border-[#5C3A21] shadow-xs flex items-center gap-1.5 group-hover:scale-105 transition">
+                            <span id="kingdom-castle-lv-badge" class="font-jua text-xs text-[#4A2C16]">왕국성 Lv.1</span>
+                            <span class="text-[10px] font-black text-[#B83B4D]">클릭 증축</span>
+                        </div>
+                        <div id="kingdom-castle-svg" class="drop-shadow-lg group-hover:scale-105 transition-transform"></div>
+                    </div>
+
+                    <!-- 중앙 왕실 분수 광장 (우유 분수 광장 레벨에 따라 우유 분수로 진화) -->
+                    <div id="kingdom-fountain-node" style="left: 720px; top: 432px; transform: translate(-50%, -50%); z-index: 26;"
+                        class="pointer-events-none absolute flex flex-col items-center">
+                        <div id="kingdom-fountain-svg"></div>
+                        <span id="kingdom-fountain-label" class="-mt-1 px-2.5 py-0.5 rounded-full bg-[#FFFDF9]/95 border-2 border-[#8C6232] text-[10px] font-black text-[#4A2C16] shadow-2xs inline-flex items-center gap-1">
+                            왕실 브런치 분수
+                        </span>
+                    </div>
+
+                    <!-- 좌측 크루아상 & 커피 브런치 교역소 조형물 -->
+                    <div style="left: 335px; top: 472px; transform: translate(-50%, -50%); z-index: 24;"
+                        class="pointer-events-none absolute flex flex-col items-center">
+                        <svg width="132" height="96" viewBox="0 0 132 96" fill="none">
+                            <ellipse cx="66" cy="83" rx="54" ry="10" fill="rgba(74,46,22,0.2)"/>
+                            <!-- 커피 굴뚝 & 모락모락 김 -->
+                            <rect x="86" y="14" width="12" height="18" rx="3" fill="#FFFDF9" stroke="#5C3A21" stroke-width="2.2"/>
+                            <path d="M92 4C90 7 94 9 92 12" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round"/>
+                            <!-- 토스트 본체 -->
+                            <rect x="22" y="38" width="88" height="42" rx="9" fill="#FFF6E0" stroke="#5C3A21" stroke-width="2.6"/>
+                            <!-- 딸기·크림 줄무늬 차양 지붕 -->
+                            <path d="M14 40L66 16L118 40H14Z" fill="#EC4863" stroke="#7A1C24" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M36 40L66 16L96 40H36Z" fill="#FFFDF9"/>
+                            <path d="M52 40L66 16L80 40H52Z" fill="#FFE066"/>
+                            <!-- 황금 크루아상 간판 엠블럼 -->
+                            <path d="M52 29C56 23 76 23 80 29C76 34 56 34 52 29Z" fill="#E8A854" stroke="#5C3A21" stroke-width="2"/>
+                            <!-- 아치 문 & 브런치 창문 -->
+                            <rect x="50" y="50" width="32" height="30" rx="7" fill="#C98232" stroke="#4A2C16" stroke-width="2.2"/>
+                            <rect x="28" y="49" width="15" height="15" rx="4" fill="#FFE28A" stroke="#5C3A21" stroke-width="2"/>
+                            <rect x="89" y="49" width="15" height="15" rx="4" fill="#FFE28A" stroke="#5C3A21" stroke-width="2"/>
+                        </svg>
+                        <span class="-mt-1 px-2 py-0.5 rounded-full bg-[#FFFDF9]/95 border border-[#8C6232] text-[10px] font-black text-[#8C3B4A]">브런치 교역소</span>
+                    </div>
+
+                    <!-- 12개 쿼터뷰 건물 부지 레이어 -->
+                    <div id="kingdom-plots-layer" class="absolute inset-0"></div>
+
+                    <!-- 자유 조경 배치 레이어 -->
+                    <div id="kingdom-decos-layer" class="absolute inset-0"></div>
+
+                    <!-- 왕국을 자유롭게 산책하는 쿠키/브런치 주민들 레이어 -->
+                    <div id="principality-citizens-layer" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+                </div>
+            </div>
+
+            <!-- 상단 왕국 HUD 오버레이 바 -->
+            <div class="fixed inset-x-0 top-0 p-2.5 sm:p-4 z-40 pointer-events-none flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 pointer-events-auto">
+                    <button id="btn-principality-back" type="button" class="kingdom-hud-pill px-3.5 py-2 rounded-2xl hover:bg-[#FFE28A] font-jua text-xs sm:text-sm text-[#4A2C16] flex items-center gap-1 cursor-pointer">
+                        <span>← 로비로</span>
+                    </button>
+
+                    <div class="kingdom-hud-pill rounded-2xl px-3.5 py-1.5 flex items-center gap-2.5">
+                        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                             <rect x="3.5" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
                             <rect x="19" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
                             <path d="M2.5 11.5L6.25 6.5L10 11.5H2.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
                             <path d="M18 11.5L21.75 6.5L25.5 11.5H18Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
                             <rect x="8.5" y="12.5" width="11" height="11.5" rx="1.2" fill="#FFE28A" stroke="#4A2C16" stroke-width="1.9"/>
-                            <rect x="9.5" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
-                            <rect x="12.8" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
-                            <rect x="16.1" y="10" width="2.4" height="3" rx="0.6" fill="#FFFDF9" stroke="#4A2C16" stroke-width="1.4"/>
-                            <line x1="14" y1="3.2" x2="14" y2="10" stroke="#4A2C16" stroke-width="1.8" stroke-linecap="round"/>
-                            <path d="M14 3.5L19.5 5.4L14 7.3V3.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.3" stroke-linejoin="round"/>
-                            <path d="M11.6 24V19.2C11.6 17.8 12.7 16.8 14 16.8C15.3 16.8 16.4 17.8 16.4 19.2V24H11.6Z" fill="#7A4928" stroke="#4A2C16" stroke-width="1.6"/>
                         </svg>
-                        <span>브런치 공국</span>
-                    </h2>
-                    <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">스토리 1~12장 완주로 세워진 주방의 황금 공국을 번영시키세요!</p>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span id="principality-ruler-title" class="font-jua text-xs sm:text-base text-[#4A2C16]">브런치 왕국</span>
+                                <span id="principality-rank-badge" class="px-2 py-0.5 rounded-full bg-[#FFE28A] border border-[#8C6232] text-[10px] font-black text-[#4A2C16]">번영도 Lv.1</span>
+                            </div>
+                            <div id="principality-buff-summary" class="text-[10px] font-bold text-[#6E503B] hidden sm:block">
+                                체력 +50 · 공격 +3% · 쿨감 -0% · 궁충 +0%
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="flex items-center gap-1.5 bg-[#FFFDF9] border-2 border-[#D4B475] rounded-2xl px-3 py-1.5 shadow-2xs">
-                    <span class="text-xs font-black text-[#8C6218]">보유 코인</span>
-                    <span id="principality-coins-text" class="font-jua text-sm sm:text-base text-[#6E4A0E]">300 G</span>
+                <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+                    <button id="btn-principality-tribute" type="button" class="clean-btn rounded-2xl px-3.5 py-2 font-jua text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>왕실 조공</span>
+                        <span id="principality-tribute-amount" class="px-1.5 py-0.5 rounded-full bg-[#FFFDF9] text-[10px] font-black text-[#B83B4D]">+170 G</span>
+                    </button>
+
+                    <div class="kingdom-hud-pill rounded-2xl px-3 py-2 flex items-center gap-1.5">
+                        <span class="text-xs font-black text-[#8C6218]">코인</span>
+                        <span id="principality-coins-text" class="font-jua text-xs sm:text-base text-[#6E4A0E]">300 G</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto my-3 pr-1">
-                <div class="max-w-4xl mx-auto space-y-3.5">
-                    <!-- 공국 왕실 현황 & 세금 수령 배너 -->
-                    <div class="rounded-3xl bg-gradient-to-r from-[#FFFDF9] via-[#FFF6D6] to-[#FDEEF1] border-3 border-[#D4A74A] p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-                        <div class="flex-1 min-w-0 text-center md:text-left space-y-1">
-                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#F7C948] border border-[#6E470B] text-[#4A2C16] font-black text-[11px]">STORY 1~12 COMPLETE</span>
-                                <span id="principality-rank-badge" class="text-xs font-black text-[#8C6218]">공국 번영도 Lv.1</span>
-                            </div>
-                            <h3 id="principality-ruler-title" class="font-jua text-xl sm:text-2xl text-[#4A2C16]">토스트 마스터 대공의 브런치 공국</h3>
-                            <p id="principality-buff-summary" class="text-xs sm:text-sm font-bold text-[#6E503B]">
-                                공국 영구 버프: 최대 체력 +50 · 공격력 +3% · 쿨타임 -0% · 궁극기 충전 +0%
-                            </p>
-                        </div>
+            <!-- 우측 카메라 줌 & 시점 초기화 컨트롤 -->
+            <div class="fixed right-3 sm:right-5 top-20 z-40 flex flex-col gap-1.5">
+                <button id="btn-kingdom-zoom-in" type="button" class="kingdom-hud-pill w-9 h-9 rounded-xl font-jua text-lg text-[#4A2C16] hover:bg-[#FFE28A] cursor-pointer">+</button>
+                <button id="btn-kingdom-zoom-out" type="button" class="kingdom-hud-pill w-9 h-9 rounded-xl font-jua text-lg text-[#4A2C16] hover:bg-[#FFE28A] cursor-pointer">-</button>
+                <button id="btn-kingdom-reset-cam" type="button" class="kingdom-hud-pill px-2 py-1.5 rounded-xl text-[10px] font-black text-[#5C3A21] hover:bg-[#FFE28A] cursor-pointer">중앙</button>
+            </div>
 
-                        <div class="flex flex-col items-center justify-center gap-1.5 shrink-0 bg-[#FFFDF9] border-2 border-[#DFC178] rounded-2xl p-3 min-w-[190px]">
-                            <div class="text-[11px] font-black text-[#8C6218]">왕실 브런치 조공</div>
-                            <div id="principality-tribute-amount" class="font-jua text-lg text-[#B83B4D]">+170 G</div>
-                            <button id="btn-principality-tribute" type="button" class="clean-btn w-full rounded-xl px-4 py-2 font-jua text-xs sm:text-sm">
-                                조공 코인 수령 ✨
-                            </button>
-                        </div>
+            <!-- 하단 쿠킹덤 스타일 플로팅 왕국 건축 · 조경 · 주민 도크 -->
+            <div class="fixed inset-x-0 bottom-3 px-3 sm:px-6 z-40 pointer-events-none flex flex-col items-center gap-2">
+                <!-- 선택된 부지 / 왕국성 / 조경 팔레트 팝업 패널 -->
+                <div id="kingdom-floating-drawer" class="hidden pointer-events-auto w-full max-w-3xl bg-[#FFFDF9]/97 border-3 border-[#7A5236] rounded-3xl p-3.5 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-[#E5D3BC] pb-2 mb-2.5">
+                        <span id="kingdom-drawer-title" class="font-jua text-sm sm:text-base text-[#4A2C16] inline-flex items-center gap-1.5">왕국 건축 & 증축</span>
+                        <button id="btn-close-kingdom-drawer" type="button" class="px-2.5 py-0.5 rounded-xl bg-[#EFE6D8] hover:bg-[#E2D5C3] text-xs font-black text-[#5C3A21] cursor-pointer">닫기</button>
                     </div>
+                    <div id="kingdom-drawer-body"></div>
+                </div>
 
-                    <!-- 중앙 오븐 본관 증축 -->
-                    <div id="principality-main-hall-card" class="rounded-3xl bg-[#FFFDF9] border-2.5 border-[#D4A74A] p-4 shadow-xs"></div>
-
-                    <!-- 공국 12개 부지 건설 및 관리 -->
-                    <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#DEC7A8] p-4 shadow-xs space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="font-jua text-base sm:text-lg text-[#5C3A21]">공국 12개 건설 부지</span>
-                                <span id="principality-plot-count-badge" class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#8C6232] text-[11px] font-black text-[#4A2C16]">0 / 12 건설됨</span>
-                            </div>
-                            <span class="text-[11px] font-bold text-[#8C6A4E]">부지를 선택해 딸기잼 공방·버터 풍차방앗간·우유 분수 광장·브런치 노천카페·꿀벌 유리온실을 건설하세요</span>
-                        </div>
-
-                        <div id="principality-plots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
-
-                        <div id="principality-plot-editor" class="rounded-2xl bg-[#FAF3E8] border-2 border-[#D9C3AC] p-3.5"></div>
-                    </div>
-
-                    <!-- 공국 자유 배치 광장 조경 -->
-                    <div id="principality-plaza-deco-card" class="rounded-3xl bg-[#FFFDF9] border-2 border-[#DEC7A8] p-4 shadow-xs space-y-3"></div>
-
-                    <!-- 공국 광장 주민들 -->
-                    <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#E6C5CA] p-4 shadow-xs space-y-2">
-                        <div class="font-jua text-base text-[#B83B4D]">공국 광장에 모인 주방 동료들</div>
-                        <div id="principality-citizens-row" class="flex flex-wrap items-center gap-2.5"></div>
-                    </div>
+                <!-- 하단 메인 왕국 툴바 버튼 -->
+                <div class="pointer-events-auto kingdom-hud-pill rounded-3xl px-3 py-2 flex flex-wrap items-center justify-center gap-2">
+                    <button id="btn-kingdom-tab-castle" type="button" class="clean-btn rounded-2xl px-3.5 py-2 font-jua text-xs sm:text-sm inline-flex items-center gap-1.5">
+                        <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                            <rect x="3.5" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                            <rect x="19" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                            <path d="M2.5 11.5L6.25 6.5L10 11.5H2.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M18 11.5L21.75 6.5L25.5 11.5H18Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                            <rect x="8.5" y="12.5" width="11" height="11.5" rx="1.2" fill="#FFE28A" stroke="#4A2C16" stroke-width="1.9"/>
+                            <line x1="14" y1="3.5" x2="14" y2="12.5" stroke="#4A2C16" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M14 4L19.5 5.8L14 7.6V4Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.3" stroke-linejoin="round"/>
+                            <path d="M11.6 24V19.2C11.6 17.8 12.7 16.8 14 16.8C15.3 16.8 16.4 17.8 16.4 19.2V24H11.6Z" fill="#7A4928" stroke="#4A2C16" stroke-width="1.6"/>
+                        </svg>
+                        <span>왕국성 증축</span>
+                    </button>
+                    <button id="btn-kingdom-tab-build" type="button" class="px-3.5 py-2 rounded-2xl bg-[#FFF6D6] hover:bg-[#FFE28A] border-2 border-[#8C6232] font-jua text-xs sm:text-sm text-[#4A2C16] cursor-pointer inline-flex items-center gap-1.5">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="4" y="11" width="16" height="9" rx="2.5" fill="#E8A854" stroke="#4A2C16" stroke-width="2"/>
+                            <path d="M2.5 12L12 5L21.5 12H2.5Z" fill="#FFE066" stroke="#4A2C16" stroke-width="2" stroke-linejoin="round"/>
+                            <rect x="9.5" y="14" width="5" height="6" rx="1.2" fill="#7A4928" stroke="#4A2C16" stroke-width="1.6"/>
+                            <circle cx="12" cy="9" r="1.5" fill="#EC4863"/>
+                        </svg>
+                        <span>영지 건설 (<span id="principality-plot-count-badge">0/12</span>)</span>
+                    </button>
+                    <button id="btn-kingdom-tab-deco" type="button" class="px-3.5 py-2 rounded-2xl bg-[#E7F5E1] hover:bg-[#D2ECC7] border-2 border-[#4E8A3E] font-jua text-xs sm:text-sm text-[#2F6622] cursor-pointer inline-flex items-center gap-1.5">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 20V11" stroke="#3B662F" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M12 13C7.5 13 5 10 5.5 6C9.5 5.5 12 8.5 12 13Z" fill="#7AB868" stroke="#2F6622" stroke-width="1.9" stroke-linejoin="round"/>
+                            <path d="M12 11C16.5 11 19 8 18.5 4C14.5 3.5 12 6.5 12 11Z" fill="#9ED682" stroke="#2F6622" stroke-width="1.9" stroke-linejoin="round"/>
+                            <ellipse cx="12" cy="20" rx="5.5" ry="2" fill="#88C46C" stroke="#2F6622" stroke-width="1.6"/>
+                        </svg>
+                        <span>조경 꾸미기</span>
+                    </button>
+                    <button id="btn-kingdom-greet-all" type="button" class="px-3.5 py-2 rounded-2xl bg-[#FDEEF1] hover:bg-[#FAD1D8] border-2 border-[#B83B4D] font-jua text-xs sm:text-sm text-[#8C1D35] cursor-pointer inline-flex items-center gap-1.5">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 6.5C4 4.8 5.4 3.5 7.2 3.5H16.8C18.6 3.5 20 4.8 20 6.5V13.5C20 15.2 18.6 16.5 16.8 16.5H10.5L6.5 20V16.5H7.2C5.4 16.5 4 15.2 4 13.5V6.5Z" fill="#FFFDF9" stroke="#8C1D35" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M12 13.2C12 13.2 8.4 10.9 8.4 8.7C8.4 7.6 9.3 6.8 10.3 6.8C11.1 6.8 11.7 7.3 12 7.9C12.3 7.3 12.9 6.8 13.7 6.8C14.7 6.8 15.6 7.6 15.6 8.7C15.6 10.9 12 13.2 12 13.2Z" fill="#EC4863"/>
+                        </svg>
+                        <span>주민 인사</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1827,8 +1987,8 @@
                     </svg>
                     <span>운영자 모드 인증</span>
                 </h3>
-                <p class="text-xs font-bold text-[#7D5A44]">운영자 비밀번호(4869)를 입력하세요</p>
-                <input id="admin-password-input" type="password" maxlength="8" placeholder="비밀번호" class="login-input w-full px-3.5 py-2 text-center text-base font-bold" />
+                <p class="text-xs font-bold text-[#7D5A44]">운영자 비밀번호를 입력하세요</p>
+                <input id="admin-password-input" type="password" maxlength="8" autocomplete="new-password" placeholder="비밀번호" class="login-input w-full px-3.5 py-2 text-center text-base font-bold" />
                 <div class="flex items-center gap-2">
                     <button type="submit" class="clean-btn flex-1 rounded-2xl py-2 font-jua text-sm">접속</button>
                     <button id="btn-close-admin-auth" type="button" class="px-3.5 py-2 rounded-2xl bg-[#EFE6D8] border-2 border-[#8C6232] font-jua text-sm text-[#4A2C16] cursor-pointer">취소</button>
@@ -2787,11 +2947,11 @@ function getBoardXBounds(footY, entityW = 0) {
 
 const ACCOUNT_TITLES = [
     { minLv: 1, title: '견습 제빵사' },
-    { minLv: 3, title: '아침 식탁 루키' },
-    { minLv: 5, title: '브런치 셰프' },
-    { minLv: 7, title: '황금 오븐 마스터' },
-    { minLv: 10, title: '미슐랭 베이커' },
-    { minLv: 15, title: '전설의 식탁 지배자' }
+    { minLv: 10, title: '아침 식탁 루키' },
+    { minLv: 20, title: '브런치 셰프' },
+    { minLv: 30, title: '황금 오븐 마스터' },
+    { minLv: 40, title: '미슐랭 베이커' },
+    { minLv: 50, title: '전설의 식탁 지배자' }
 ];
 
 const CHAR_MODIFIERS = {
@@ -3781,7 +3941,13 @@ const PRINCIPALITY_BUILDINGS = {
     jam_workshop: {
         id: 'jam_workshop',
         name: '딸기잼 공방',
-        icon: '🍓',
+        icon: `<svg class="inline-block align-middle shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21C7.5 18.2 5.2 14.3 5.8 10.4C6.3 7.5 8.8 6 12 6C15.2 6 17.7 7.5 18.2 10.4C18.8 14.3 16.5 18.2 12 21Z" fill="#EC4863" stroke="#7A1C24" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M7.5 6.8L10.2 8.6L12 6.2L13.8 8.6L16.5 6.8" stroke="#4E8A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.8" cy="11.5" r="0.9" fill="#FFE066"/>
+            <circle cx="14.2" cy="11.5" r="0.9" fill="#FFE066"/>
+            <circle cx="12" cy="15" r="0.9" fill="#FFE066"/>
+        </svg>`,
         buildCost: 150,
         upStep: 110,
         maxLv: 5,
@@ -3791,7 +3957,11 @@ const PRINCIPALITY_BUILDINGS = {
     butter_mill: {
         id: 'butter_mill',
         name: '버터 풍차방앗간',
-        icon: '🧈',
+        icon: `<svg class="inline-block align-middle shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="17.5" rx="9" ry="3.2" fill="#FFFDF9" stroke="#5C3A21" stroke-width="1.9"/>
+            <rect x="6" y="8" width="12" height="9" rx="2.5" fill="#FFE066" stroke="#6E470B" stroke-width="2"/>
+            <path d="M8.5 10.8H14" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`,
         buildCost: 150,
         upStep: 110,
         maxLv: 5,
@@ -3801,7 +3971,11 @@ const PRINCIPALITY_BUILDINGS = {
     milk_plaza: {
         id: 'milk_plaza',
         name: '우유 분수 광장',
-        icon: '🥛',
+        icon: `<svg class="inline-block align-middle shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 9.5L9.5 6H14.5L17 9.5V19.5C17 20.3 16.3 21 15.5 21H8.5C7.7 21 7 20.3 7 19.5V9.5Z" fill="#FFFDF9" stroke="#2F4396" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="9.5" y="3.5" width="5" height="2.6" rx="1" fill="#6F94E0" stroke="#2F4396" stroke-width="1.6"/>
+            <rect x="7.8" y="12.5" width="8.4" height="4" fill="#82A6EB"/>
+        </svg>`,
         buildCost: 150,
         upStep: 110,
         maxLv: 5,
@@ -3811,7 +3985,11 @@ const PRINCIPALITY_BUILDINGS = {
     brunch_cafe: {
         id: 'brunch_cafe',
         name: '브런치 노천카페',
-        icon: '☕',
+        icon: `<svg class="inline-block align-middle shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16.5 10.5H18.5C19.9 10.5 21 11.6 21 13C21 14.4 19.9 15.5 18.5 15.5H16.5" stroke="#5C3A21" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5 9.5H16.5V16C16.5 18.2 14.7 20 12.5 20H9C6.8 20 5 18.2 5 16V9.5Z" fill="#FFFDF9" stroke="#5C3A21" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 4.5C8.5 5.8 7.5 6.3 7.5 7.5M12.5 4.5C12.5 5.8 11.5 6.3 11.5 7.5" stroke="#8C5230" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`,
         buildCost: 180,
         upStep: 130,
         maxLv: 5,
@@ -3821,7 +3999,11 @@ const PRINCIPALITY_BUILDINGS = {
     honey_greenhouse: {
         id: 'honey_greenhouse',
         name: '꿀벌 유리온실',
-        icon: '🍯',
+        icon: `<svg class="inline-block align-middle shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="12" height="12.5" rx="4.5" fill="#F7B731" stroke="#6E470B" stroke-width="2"/>
+            <rect x="7.5" y="4.5" width="9" height="3.8" rx="1.6" fill="#FFFDF9" stroke="#6E470B" stroke-width="1.8"/>
+            <path d="M7.5 11.5C9.2 11.5 9.5 14 11 14C12.5 14 12.8 11.5 14.5 11.5" stroke="#FFE066" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
         buildCost: 180,
         upStep: 130,
         maxLv: 5,
@@ -6464,8 +6646,33 @@ class SimpleSound {
         this.stopBgm(clearDesired);
     }
 
+    startLoadingBgm() {
+        this.stopBgm(true);
+        const audio = document.getElementById('loading-bgm-audio');
+        if (!audio) return;
+        audio.muted = this.muted;
+        audio.volume = 0.75;
+        audio.currentTime = 0;
+        if (!this.muted) {
+            audio.play().catch(() => {});
+        }
+    }
+
+    stopLoadingBgm() {
+        const audio = document.getElementById('loading-bgm-audio');
+        if (!audio) return;
+        try {
+            audio.pause();
+            audio.currentTime = 0;
+        } catch (e) {}
+    }
+
     setMuted(muted) {
         this.muted = Boolean(muted);
+        const loadingAudio = document.getElementById('loading-bgm-audio');
+        if (loadingAudio) {
+            loadingAudio.muted = this.muted;
+        }
         if (this.muted) {
             this.stopBgm(false);
         } else if (this.bgmDesired && this.bgmMode) {
@@ -9440,6 +9647,8 @@ class MinimalBreadGame {
         this.selectedPrincipalityPlot = 0;
         this.selectedDecoTool = 'sugar_lamp';
         this.selectedPlacedDecoId = null;
+        this.kingdomDrawerMode = null; // null | 'castle' | 'build' | 'deco'
+        this.kingdomCam = { x: 0, y: 0, scale: 1 };
         this.principalityCitizens = [];
         this.principalityChatCooldown = 0;
         this.lastGachaKind = 'char';
@@ -9588,6 +9797,12 @@ class MinimalBreadGame {
         document.getElementById('parkour-hud')?.classList.toggle('hidden', nextState !== 'parkour');
         document.getElementById('gameover-screen')?.classList.toggle('hidden', nextState !== 'gameover');
 
+        if (nextState === 'loading') {
+            sfx.startLoadingBgm();
+        } else {
+            sfx.stopLoadingBgm();
+        }
+
         if (nextState === 'lobby') {
             this.refreshLobbyUI();
             this.checkPlayerMessages(true);
@@ -9599,6 +9814,8 @@ class MinimalBreadGame {
             this.renderStoryScreen();
             if (!this.isStoryDialogueOpen()) sfx.startLobbyBgm();
         } else if (nextState === 'principality') {
+            this.kingdomDrawerMode = null;
+            this.resetKingdomCamera();
             this.renderPrincipalityScreen();
             if (!this.isStoryDialogueOpen()) sfx.startLobbyBgm();
         } else if (nextState === 'mypage') {
@@ -10621,66 +10838,542 @@ class MinimalBreadGame {
         }
     }
 
-    renderPrincipalityScreen() {
+    getProfileAvatarHtml(size = 44, overrideBorderId = null) {
         const d = progression.data;
-        const pData = progression.normalizePrincipality(d.principality);
-        d.principality = pData;
+        const avatar = progression.normalizeProfileAvatar(d.profileAvatar);
+        const borderId = overrideBorderId && PROFILE_BORDERS[overrideBorderId]
+            ? overrideBorderId
+            : progression.normalizeProfileBorder(d.profileBorder);
+        const borderSpec = PROFILE_BORDERS[borderId] || PROFILE_BORDERS.wood;
+        const innerSize = Math.max(16, Math.round(size * 0.72));
 
-        document.getElementById('principality-coins-text').textContent = d.infiniteCoins ? '∞ G' : `${d.coins} G`;
-        const totalLv = progression.getPrincipalityTotalLevel();
-        document.getElementById('principality-rank-badge').textContent = `공국 번영도 Lv.${totalLv}`;
-        document.getElementById('principality-ruler-title').textContent = `${d.chefName || '토스트 마스터'} 대공의 브런치 공국`;
-
-        const bonuses = progression.getPrincipalityBonuses();
-        const atkPct = Math.round((bonuses.dmgMult - 1) * 100);
-        const cdPct = Math.round((1 - bonuses.cdMult) * 100);
-        const ultPct = Math.round((bonuses.ultGainMult - 1) * 100);
-        document.getElementById('principality-buff-summary').textContent =
-            `공국 영구 버프: 최대 체력 +${bonuses.bonusHp} · 공격력 +${atkPct}% · 쿨타임 -${cdPct}% · 궁극기 충전 +${ultPct}%`;
-
-        const tribute = progression.getTributeStatus();
-        document.getElementById('principality-tribute-amount').textContent = `+${tribute.amount} G`;
-        const tribBtn = document.getElementById('btn-principality-tribute');
-        if (tribBtn) {
-            if (tribute.ready) {
-                tribBtn.disabled = false;
-                tribBtn.textContent = '조공 코인 수령 ✨';
-            } else {
-                tribBtn.disabled = true;
-                tribBtn.textContent = `다음 조공까지 ${tribute.remainSec}초`;
-            }
+        let artHtml = '';
+        if (avatar.kind === 'pet' && PET_ROSTER[avatar.id]) {
+            const scale = (innerSize / 32).toFixed(2);
+            artHtml = `<div style="transform: scale(${scale}); transform-origin: center;" class="flex items-center justify-center">${PET_ROSTER[avatar.id].svg}</div>`;
+        } else {
+            const cid = CHARACTER_ROSTER[avatar.id] ? avatar.id : 'bread';
+            artHtml = getCharacterSvg(cid, progression.getCharLevel(cid), innerSize);
         }
 
-        // 중앙 오븐 본관 증축 카드
-        const hallLv = pData.mainHallLevel;
-        const hallMax = hallLv >= 10;
-        const hallCost = progression.getMainHallUpgradeCost(hallLv);
-        const hallEffPct = (hallLv - 1) * 8;
-        const mainHallEl = document.getElementById('principality-main-hall-card');
-        if (mainHallEl) {
-            mainHallEl.innerHTML = `
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-16 h-16 rounded-2xl bg-[#FFF6D6] border-2 border-[#D4A74A] flex items-center justify-center shrink-0">
-                            <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
-                                <path d="M12 28L32 12L52 28V52H12V28Z" fill="#E6A54C" stroke="#5C3A21" stroke-width="3" stroke-linejoin="round"/>
-                                <path d="M8 29L32 10L56 29" stroke="#B83B4D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M23 52V37C23 32.5 27 29 32 29C37 29 41 32.5 41 37V52H23Z" fill="#FF7B54" stroke="#5C3A21" stroke-width="2.6"/>
-                                <circle cx="32" cy="21" r="3.5" fill="#FFE066" stroke="#5C3A21" stroke-width="2"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-jua text-lg sm:text-xl text-[#4A2C16]">🏛️ 중앙 오븐 본관</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#8C6232] text-xs font-black text-[#4A2C16]">Lv.${hallLv} / 10</span>
+        const radius = Math.max(8, Math.round(size * 0.28));
+        return `
+            <div class="relative inline-flex items-center justify-center shrink-0 overflow-visible" style="width: ${size}px; height: ${size}px; border-radius: ${radius}px; ${borderSpec.style}">
+                <div class="relative z-10 flex items-center justify-center">${artHtml}</div>
+                ${borderSpec.overlaySvg ? `<div class="pointer-events-none absolute -inset-1 z-20">${borderSpec.overlaySvg}</div>` : ''}
+            </div>
+        `;
+    }
+
+    renderMyPageScreen() {
+        const d = progression.data;
+        const lv = d.accountLevel || 1;
+        const expNeed = progression.getExpNeeded(lv);
+        const title = progression.getAccountTitle(lv);
+        const avatar = progression.normalizeProfileAvatar(d.profileAvatar);
+        const borderId = progression.normalizeProfileBorder(d.profileBorder);
+        const borderSpec = PROFILE_BORDERS[borderId] || PROFILE_BORDERS.wood;
+        const avatarLabel = avatar.kind === 'pet'
+            ? (PET_ROSTER[avatar.id]?.name || '잼돌이')
+            : (CHARACTER_ROSTER[avatar.id]?.name || '식빵이');
+
+        document.getElementById('mypage-top-lv').textContent = `Lv.${lv}`;
+        document.getElementById('mypage-top-title').textContent = title;
+        document.getElementById('mypage-preview-avatar').innerHTML = this.getProfileAvatarHtml(76);
+        document.getElementById('mypage-cur-nick').textContent = d.chefName || '토스트 마스터';
+        document.getElementById('mypage-cur-rank').textContent = title;
+        document.getElementById('mypage-avatar-caption').textContent = `프로필 사진: ${avatarLabel} · 테두리: ${borderSpec.name}`;
+        document.getElementById('mypage-exp-caption').textContent = `계정 Lv.${lv} · PVP EXP ${d.accountExp || 0} / ${expNeed}`;
+
+        const nickInput = document.getElementById('mypage-nickname-input');
+        if (nickInput) nickInput.value = d.chefName || '토스트 마스터';
+
+        // 캐릭터 프로필 사진 선택
+        const charAvatarsEl = document.getElementById('mypage-char-avatars');
+        if (charAvatarsEl) {
+            charAvatarsEl.innerHTML = Object.values(CHARACTER_ROSTER).map(ch => {
+                const unlocked = progression.isCharUnlocked(ch.id);
+                const selected = avatar.kind === 'char' && avatar.id === ch.id;
+                return `
+                    <button type="button" data-mp-avatar-kind="char" data-mp-avatar-id="${ch.id}"
+                        class="rounded-2xl p-2 border-2 flex flex-col items-center gap-1 transition cursor-pointer ${
+                            selected
+                                ? 'border-[#E05A6D] bg-[#FFF5F6] shadow-xs'
+                                : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-55')
+                        }">
+                        ${getCharacterSvg(ch.id, progression.getCharLevel(ch.id), 38)}
+                        <span class="text-[11px] font-black text-[#4A2C16] truncate max-w-full">${ch.name}</span>
+                        <span class="text-[9px] font-bold ${selected ? 'text-[#E05A6D]' : 'text-[#8C6A4E]'}">${selected ? '적용 중' : (unlocked ? `Lv.${progression.getCharLevel(ch.id)}` : '미보유')}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 동료 펫 프로필 사진 선택
+        const petAvatarsEl = document.getElementById('mypage-pet-avatars');
+        if (petAvatarsEl) {
+            petAvatarsEl.innerHTML = Object.values(PET_ROSTER).map(pet => {
+                const unlocked = progression.isPetUnlocked(pet.id);
+                const selected = avatar.kind === 'pet' && avatar.id === pet.id;
+                return `
+                    <button type="button" data-mp-avatar-kind="pet" data-mp-avatar-id="${pet.id}"
+                        class="rounded-2xl p-2 border-2 flex flex-col items-center gap-1 transition cursor-pointer ${
+                            selected
+                                ? 'border-[#5B73D6] bg-[#F4F7FF] shadow-xs'
+                                : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-55')
+                        }">
+                        ${pet.svg}
+                        <span class="text-[11px] font-black text-[#4A2C16] truncate max-w-full">${pet.name}</span>
+                        <span class="text-[9px] font-bold ${selected ? 'text-[#3F53AD]' : 'text-[#8C6A4E]'}">${selected ? '적용 중' : (unlocked ? '보유' : '미보유')}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        document.querySelectorAll('[data-mp-avatar-kind]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const kind = btn.dataset.mpAvatarKind;
+                const id = btn.dataset.mpAvatarId;
+                if (!progression.setProfileAvatar(kind, id)) {
+                    this.showToast('아직 보유하지 않은 캐릭터/펫입니다!', '스토리나 상점에서 먼저 영입해 주세요');
+                    return;
+                }
+                sfx.playDing();
+                this.showToast('프로필 사진이 변경되었습니다!', '');
+                this.renderMyPageScreen();
+            });
+        });
+
+        // 프로필 테두리 선택
+        const borderGrid = document.getElementById('mypage-border-grid');
+        if (borderGrid) {
+            borderGrid.innerHTML = Object.values(PROFILE_BORDERS).map(b => {
+                const unlocked = progression.isBorderUnlocked(b.id);
+                const selected = borderId === b.id;
+                return `
+                    <button type="button" data-mp-border="${b.id}"
+                        class="rounded-2xl p-3 border-2 text-left flex items-center gap-3 transition cursor-pointer ${
+                            selected
+                                ? 'border-[#E05A6D] bg-[#FFF6F8] shadow-xs'
+                                : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-65')
+                        }">
+                        ${this.getProfileAvatarHtml(48, b.id)}
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-jua text-sm text-[#4A2C16] truncate">${b.name}</span>
+                                ${selected ? '<span class="px-1.5 py-0.5 rounded-full bg-[#E05A6D] text-white text-[9px] font-black">장착 중</span>' : ''}
                             </div>
-                            <p class="text-xs font-bold text-[#6E503B] mt-0.5">
-                                본관 보너스: 기본 체력 +${hallLv * 50} · 공격력 +${hallLv * 3}% · 기본 조공 +${hallLv * 70}G · 12개 부지 효율 +${hallEffPct}%
-                            </p>
+                            <div class="text-[10px] font-bold text-[#7D5A44] mt-0.5 leading-snug">${unlocked ? b.desc : (b.unlockHint || '메인 퀘스트 달성 해금')}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            borderGrid.querySelectorAll('[data-mp-border]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const bid = btn.dataset.mpBorder;
+                    if (!progression.setProfileBorder(bid)) {
+                        this.showToast('아직 해금되지 않은 테두리입니다!', PROFILE_BORDERS[bid]?.unlockHint || '메인 퀘스트를 달성해 보세요');
+                        return;
+                    }
+                    sfx.playDing();
+                    this.showToast(`[${PROFILE_BORDERS[bid].name}] 장착 완료!`, '');
+                    this.renderMyPageScreen();
+                });
+            });
+        }
+
+        // 스토리 1~3부 완주 기록
+        const storySummaryEl = document.getElementById('mypage-story-summary');
+        if (storySummaryEl) {
+            const clearedSet = new Set(d.storyCleared || []);
+            storySummaryEl.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-jua text-base text-[#B83B4D]">스토리 1~3부 완주 기록</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#FDE4E8] text-[11px] font-black text-[#B83B4D]">${clearedSet.size} / ${STORY_CHAPTERS.length} 클리어</span>
+                </div>
+                <div class="space-y-2">
+                    ${STORY_PARTS.map(part => {
+                        const done = part.chapters.filter(id => clearedSet.has(id)).length;
+                        const total = part.chapters.length;
+                        const pct = Math.round((done / total) * 100);
+                        const complete = done === total;
+                        return `
+                            <div class="rounded-2xl bg-[#FAF3E8] border border-[#E5D3BC] p-2.5 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-jua text-xs sm:text-sm text-[#4A2C16]">${part.code} · ${part.title}</span>
+                                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${complete ? 'bg-[#DFF2D8] text-[#2F6622]' : 'bg-[#FFE28A] text-[#5C3A21]'}">
+                                        ${complete ? '완주 ✔' : `${done} / ${total}`}
+                                    </span>
+                                </div>
+                                <div class="w-full h-2 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#D4BFA5]">
+                                    <div class="h-full ${complete ? 'bg-[#68A357]' : 'bg-[#E05A6D]'}" style="width: ${pct}%;"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // 브런치 공국 번영도 요약
+        const prinSummaryEl = document.getElementById('mypage-principality-summary');
+        if (prinSummaryEl) {
+            const unlocked = progression.isPrincipalityUnlocked();
+            const pData = progression.normalizePrincipality(d.principality);
+            const totalLv = progression.getPrincipalityTotalLevel();
+            const builtCnt = pData.plots.filter(Boolean).length;
+            const decoCnt = (pData.decorations || []).length;
+            const bonuses = progression.getPrincipalityBonuses();
+            prinSummaryEl.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-jua text-base text-[#6E470B]">브런치 공국 번영도</span>
+                    <span class="px-2.5 py-0.5 rounded-full ${unlocked ? 'bg-[#FFE28A] text-[#4A2C16]' : 'bg-[#EFE6D8] text-[#8C6A4E]'} text-[11px] font-black">
+                        ${unlocked ? `번영도 Lv.${totalLv}` : '미개방 (CH.12 완주 필요)'}
+                    </span>
+                </div>
+                ${unlocked ? `
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] p-2">
+                            <div class="text-[10px] font-bold text-[#8C6A4E]">왕국성</div>
+                            <div class="font-jua text-sm text-[#4A2C16]">Lv.${pData.mainHallLevel}</div>
+                        </div>
+                        <div class="rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] p-2">
+                            <div class="text-[10px] font-bold text-[#8C6A4E]">건설 부지</div>
+                            <div class="font-jua text-sm text-[#4A2C16]">${builtCnt} / 12</div>
+                        </div>
+                        <div class="rounded-xl bg-[#FAF3E8] border border-[#DEC7A8] p-2">
+                            <div class="text-[10px] font-bold text-[#8C6A4E]">광장 조경</div>
+                            <div class="font-jua text-sm text-[#4A2C16]">${decoCnt}개</div>
                         </div>
                     </div>
+                    <div class="text-[11px] font-bold text-[#6E503B]">
+                        영구 버프: 체력 +${bonuses.bonusHp} · 공격 +${Math.round((bonuses.dmgMult - 1) * 100)}% · 쿨감 -${Math.round((1 - bonuses.cdMult) * 100)}% · 궁충 +${Math.round((bonuses.ultGainMult - 1) * 100)}%
+                    </div>
+                    <button id="btn-mp-goto-principality" type="button" class="principality-btn w-full rounded-2xl py-2 font-jua text-xs sm:text-sm">
+                        브런치 공국으로 이동 ▶
+                    </button>
+                ` : `
+                    <p class="text-xs font-bold text-[#7D5A44] leading-relaxed">
+                        스토리 1~3부(챕터 12)까지 모두 완주하면 나만의 쿼터뷰 브런치 왕국을 건설하고 영구 전투 버프를 얻을 수 있습니다!
+                    </p>
+                `}
+            `;
+            document.getElementById('btn-mp-goto-principality')?.addEventListener('click', () => {
+                this.setScreen('principality');
+            });
+        }
+
+        // 보유 캐릭터 레벨·능력치 & 대표 선택
+        const allChars = Object.values(CHARACTER_ROSTER);
+        const ownedChars = allChars.filter(c => progression.isCharUnlocked(c.id));
+        document.getElementById('mypage-char-owned-badge').textContent = `보유 ${ownedChars.length} / ${allChars.length}`;
+        document.getElementById('mypage-rep-char-label').textContent = `현재 대표 캐릭터: ${CHARACTER_ROSTER[this.p1Choice || 'bread']?.name || '식빵이'}`;
+
+        const rosterCharsEl = document.getElementById('mypage-roster-chars');
+        if (rosterCharsEl) {
+            rosterCharsEl.innerHTML = allChars.map(ch => {
+                const unlocked = progression.isCharUnlocked(ch.id);
+                const charLv = progression.getCharLevel(ch.id);
+                const stat = progression.getCharStatBonus(charLv);
+                const isRep = this.p1Choice === ch.id;
+                return `
+                    <div class="rounded-2xl p-3 border-2 flex items-center justify-between gap-2.5 ${
+                        isRep
+                            ? 'border-[#E05A6D] bg-[#FFF5F6]'
+                            : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-60')
+                    }">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${getCharacterSvg(ch.id, charLv, 44)}
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-jua text-sm text-[#4A2C16] truncate">${ch.name}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-[#FFE28A] text-[10px] font-black text-[#4A2C16]">Lv.${charLv}</span>
+                                </div>
+                                <div class="text-[10px] font-bold text-[#7D5A44] mt-0.5">
+                                    체력 ${1000 + stat.bonusHp} · 공격 ${Math.round(stat.dmgMult * 100)}% · 이속 ${ch.speed}
+                                </div>
+                                <div class="text-[10px] font-black text-[#B83B4D] truncate">궁극기: ${ch.skills.ult}</div>
+                            </div>
+                        </div>
+                        ${unlocked ? `
+                            <button type="button" data-mp-rep-char="${ch.id}" ${isRep ? 'disabled' : ''} class="${isRep ? 'px-3 py-1.5 rounded-xl bg-[#E05A6D] text-white font-jua text-xs' : 'clean-btn rounded-xl px-3 py-1.5 font-jua text-xs'} shrink-0">
+                                ${isRep ? '대표 중' : '대표 선택'}
+                            </button>
+                        ` : '<span class="text-[10px] font-black text-[#8C6A4E] shrink-0">미보유</span>'}
+                    </div>
+                `;
+            }).join('');
+
+            rosterCharsEl.querySelectorAll('[data-mp-rep-char]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cid = btn.dataset.mpRepChar;
+                    if (!progression.isCharUnlocked(cid)) return;
+                    this.p1Choice = cid;
+                    sfx.playDing();
+                    this.showToast(`대표 캐릭터가 [${CHARACTER_ROSTER[cid].name}](으)로 변경되었습니다!`, '');
+                    this.renderMyPageScreen();
+                });
+            });
+        }
+
+        // 보유 동료 펫 능력치 & 동행 선택
+        const allPets = Object.values(PET_ROSTER);
+        const ownedPets = allPets.filter(p => progression.isPetUnlocked(p.id));
+        const curPetId = d.p1Pet && progression.isPetUnlocked(d.p1Pet) ? d.p1Pet : null;
+        document.getElementById('mypage-pet-owned-badge').textContent = `보유 ${ownedPets.length} / ${allPets.length}`;
+        document.getElementById('mypage-rep-pet-label').textContent = `현재 동행 펫: ${curPetId ? PET_ROSTER[curPetId].name : '없음'}`;
+
+        const rosterPetsEl = document.getElementById('mypage-roster-pets');
+        if (rosterPetsEl) {
+            rosterPetsEl.innerHTML = allPets.map(pet => {
+                const unlocked = progression.isPetUnlocked(pet.id);
+                const isRep = curPetId === pet.id;
+                return `
+                    <div class="rounded-2xl p-3 border-2 flex flex-col justify-between gap-2 ${
+                        isRep
+                            ? 'border-[#5B73D6] bg-[#F4F7FF]'
+                            : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-60')
+                    }">
+                        <div class="flex items-center gap-2.5">
+                            <div class="shrink-0">${pet.svg}</div>
+                            <div class="min-w-0">
+                                <div class="font-jua text-sm text-[#4A2C16]">${pet.name}</div>
+                                <div class="text-[10px] font-bold text-[#7D5A44] leading-snug">${pet.passiveText}</div>
+                            </div>
+                        </div>
+                        ${unlocked ? `
+                            <button type="button" data-mp-rep-pet="${pet.id}" ${isRep ? 'disabled' : ''} class="${isRep ? 'w-full py-1.5 rounded-xl bg-[#5B73D6] text-white font-jua text-xs' : 'clean-btn w-full rounded-xl py-1.5 font-jua text-xs'}">
+                                ${isRep ? '동행 중' : '동행 선택'}
+                            </button>
+                        ` : '<span class="text-center text-[10px] font-black text-[#8C6A4E]">미보유</span>'}
+                    </div>
+                `;
+            }).join('');
+
+            rosterPetsEl.querySelectorAll('[data-mp-rep-pet]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const pid = btn.dataset.mpRepPet;
+                    if (!progression.selectPet(pid)) return;
+                    sfx.playDing();
+                    this.showToast(`동행 펫이 [${PET_ROSTER[pid].name}](으)로 변경되었습니다!`, PET_ROSTER[pid].passiveText);
+                    this.renderMyPageScreen();
+                });
+            });
+        }
+    }
+
+    getKingdomBuildingIsoSvg(buildingType, level = 1) {
+        const lvBadge = `<rect x="44" y="4" width="28" height="15" rx="6" fill="#FFE28A" stroke="#4A2C16" stroke-width="1.8"/><text x="58" y="14.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#4A2C16">Lv.${level}</text>`;
+        if (buildingType === 'jam_workshop') {
+            return `<svg width="116" height="96" viewBox="0 0 116 96" fill="none">
+                <ellipse cx="58" cy="82" rx="44" ry="11" fill="rgba(74,46,22,0.22)"/>
+                <polygon points="58,36 96,54 96,76 58,92 20,76 20,54" fill="#FFF3E0" stroke="#5C3A21" stroke-width="2.4" stroke-linejoin="round"/>
+                <polygon points="58,16 102,38 58,58 14,38" fill="#EC4863" stroke="#7A1C24" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="58" cy="34" r="11" fill="#FF8FA3" stroke="#7A1C24" stroke-width="2"/>
+                <path d="M51 25L58 29L65 25" stroke="#4E8A3E" stroke-width="3" stroke-linecap="round"/>
+                <rect x="49" y="64" width="18" height="22" rx="4" fill="#8C5230" stroke="#4A2C16" stroke-width="2"/>
+                ${lvBadge}
+            </svg>`;
+        }
+        if (buildingType === 'butter_mill') {
+            return `<svg width="116" height="104" viewBox="0 0 116 104" fill="none">
+                <ellipse cx="58" cy="90" rx="42" ry="10" fill="rgba(74,46,22,0.22)"/>
+                <path d="M36 86L44 34H72L80 86H36Z" fill="#FFE8A3" stroke="#5C3A21" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M38 35L58 18L78 35H38Z" fill="#E07A22" stroke="#5C3A21" stroke-width="2.4" stroke-linejoin="round"/>
+                <g stroke="#5C3A21" stroke-width="2.2">
+                    <line x1="26" y1="22" x2="90" y2="66"/>
+                    <line x1="90" y1="22" x2="26" y2="66"/>
+                    <rect x="22" y="18" width="16" height="10" rx="2" fill="#FFFDF9"/>
+                    <rect x="78" y="58" width="16" height="10" rx="2" fill="#FFFDF9"/>
+                    <rect x="78" y="18" width="16" height="10" rx="2" fill="#FFFDF9"/>
+                    <rect x="22" y="58" width="16" height="10" rx="2" fill="#FFFDF9"/>
+                </g>
+                <circle cx="58" cy="44" r="6" fill="#FFE066" stroke="#5C3A21" stroke-width="2"/>
+                ${lvBadge}
+            </svg>`;
+        }
+        if (buildingType === 'milk_plaza') {
+            return `<svg width="116" height="94" viewBox="0 0 116 94" fill="none">
+                <ellipse cx="58" cy="78" rx="46" ry="12" fill="#DCE8FA" stroke="#4863C7" stroke-width="2.4"/>
+                <ellipse cx="58" cy="76" rx="36" ry="8" fill="#FFFFFF"/>
+                <rect x="44" y="34" width="28" height="38" rx="6" fill="#FFFDF9" stroke="#4863C7" stroke-width="2.4"/>
+                <path d="M44 35L58 22L72 35H44Z" fill="#6F94E0" stroke="#2F4396" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M42 48C30 52 24 62 24 72M74 48C86 52 92 62 92 72" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                ${lvBadge}
+            </svg>`;
+        }
+        if (buildingType === 'brunch_cafe') {
+            return `<svg width="116" height="96" viewBox="0 0 116 96" fill="none">
+                <ellipse cx="58" cy="82" rx="44" ry="11" fill="rgba(74,46,22,0.22)"/>
+                <rect x="24" y="42" width="68" height="38" rx="8" fill="#FFFDF9" stroke="#5C3A21" stroke-width="2.4"/>
+                <path d="M18 44L26 28H90L98 44H18Z" fill="#F7B731" stroke="#5C3A21" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M34 28V44M50 28V44M66 28V44M82 28V44" stroke="#EC4863" stroke-width="4"/>
+                <rect x="46" y="54" width="24" height="26" rx="4" fill="#C99663" stroke="#5C3A21" stroke-width="2"/>
+                ${lvBadge}
+            </svg>`;
+        }
+        return `<svg width="116" height="96" viewBox="0 0 116 96" fill="none">
+            <ellipse cx="58" cy="82" rx="44" ry="11" fill="rgba(74,46,22,0.22)"/>
+            <path d="M24 52C24 30 40 20 58 20C76 20 92 30 92 52V78H24V52Z" fill="#E6F7FF" stroke="#4E8A3E" stroke-width="2.4"/>
+            <path d="M58 20V78M36 28V78M80 28V78M24 52H92" stroke="#7AB868" stroke-width="1.8"/>
+            <circle cx="58" cy="20" r="6" fill="#FFE066" stroke="#8C6218" stroke-width="2"/>
+            ${lvBadge}
+        </svg>`;
+    }
+
+    getKingdomCastleSvg(hallLevel = 1) {
+        const extraTowers = hallLevel >= 3 ? `
+            <!-- Lv.3 이상 우유팩 & 크루아상 외곽 첨탑 -->
+            <rect x="24" y="52" width="26" height="68" rx="5" fill="#FFFDF9" stroke="#2F4396" stroke-width="2.6"/>
+            <rect x="25.5" y="70" width="23" height="10" fill="#82A6EB"/>
+            <path d="M20 54L37 30L54 54H20Z" fill="#6F94E0" stroke="#2F4396" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="170" y="52" width="26" height="68" rx="5" fill="#FFFDF9" stroke="#2F4396" stroke-width="2.6"/>
+            <rect x="171.5" y="70" width="23" height="10" fill="#82A6EB"/>
+            <path d="M166 54L183 30L200 54H166Z" fill="#6F94E0" stroke="#2F4396" stroke-width="2.4" stroke-linejoin="round"/>
+        ` : '';
+        return `<svg width="224" height="154" viewBox="0 0 224 154" fill="none">
+            <ellipse cx="112" cy="138" rx="94" ry="14" fill="rgba(74,46,22,0.24)"/>
+            <!-- 오븐 굴뚝 모락모락 김 -->
+            <circle cx="88" cy="14" r="4" fill="#FFFDF9" opacity="0.85"/>
+            <circle cx="94" cy="7" r="5" fill="#FFFDF9" opacity="0.65"/>
+            ${extraTowers}
+            <!-- 좌측 격자 와플 타워 & 생크림 딸기 지붕 -->
+            <rect x="46" y="46" width="30" height="84" rx="6" fill="#E8A854" stroke="#4A2C16" stroke-width="2.8"/>
+            <rect x="52" y="58" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="63" y="58" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="52" y="70" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="63" y="70" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="52" y="82" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="63" y="82" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <path d="M40 48L61 20L82 48H40Z" fill="#EC4863" stroke="#7A1C24" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M41 48H81" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- 우측 격자 와플 타워 & 생크림 딸기 지붕 -->
+            <rect x="148" y="46" width="30" height="84" rx="6" fill="#E8A854" stroke="#4A2C16" stroke-width="2.8"/>
+            <rect x="154" y="58" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="165" y="58" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="154" y="70" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="165" y="70" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="154" y="82" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <rect x="165" y="82" width="7" height="7" rx="1.5" fill="#C98232"/>
+            <path d="M142 48L163 20L184 48H142Z" fill="#EC4863" stroke="#7A1C24" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M143 48H183" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- 중앙 거대 식빵 본관 (황금 크러스트 + 부드러운 식빵 속살) -->
+            <path d="M68 58C68 38 84 26 112 26C140 26 156 38 156 58V132H68V58Z" fill="#D89654" stroke="#4A2C16" stroke-width="3"/>
+            <path d="M75 61C75 44 89 34 112 34C135 34 149 44 149 61V126H75V61Z" fill="#FFF9EE"/>
+
+            <!-- 지붕 위 달콤한 딸기잼 글레이즈 드리핑 -->
+            <path d="M75 56C75 43 89 34 112 34C135 34 149 43 149 56V63C144 63 142 57 137 57C132 57 131 67 125 67C119 67 118 57 112 57C106 57 105 66 99 66C93 66 92 57 87 57C82 57 80 63 75 63V56Z" fill="#EC4863" stroke="#8C1D35" stroke-width="1.6" stroke-linejoin="round"/>
+
+            <!-- 식빵 성 꼭대기 황금 버터 & 브런치 깃발 -->
+            <rect x="97" y="19" width="30" height="12" rx="4" fill="#FFE066" stroke="#5C3A21" stroke-width="2.2"/>
+            <line x1="112" y1="4" x2="112" y2="19" stroke="#4A2C16" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M112 5L135 11.5L112 18V5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.6" stroke-linejoin="round"/>
+
+            <!-- 계란후라이 왕실 문장 -->
+            <ellipse cx="112" cy="73" rx="14" ry="10" fill="#FFFDF9" stroke="#5C3A21" stroke-width="2"/>
+            <circle cx="112" cy="73" r="5.5" fill="#FFBE2E" stroke="#5C3A21" stroke-width="1.5"/>
+
+            <!-- 따뜻한 오븐 아치 성문 -->
+            <path d="M92 132V101C92 91 100 84 112 84C124 84 132 91 132 101V132H92Z" fill="#FF7B54" stroke="#4A2C16" stroke-width="2.8"/>
+            <path d="M98 132V104C98 97 104 92 112 92C120 92 126 97 126 104V132H98Z" fill="#FFE066" opacity="0.55"/>
+        </svg>`;
+    }
+
+    applyKingdomCameraTransform() {
+        const world = document.getElementById('kingdom-world');
+        if (!world) return;
+        const { x, y, scale } = this.kingdomCam;
+        world.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale})`;
+    }
+
+    resetKingdomCamera() {
+        const fitScale = clamp(Math.min(window.innerWidth / 1380, window.innerHeight / 860), 0.56, 1.05);
+        this.kingdomCam = { x: 0, y: -12, scale: Number(fitScale.toFixed(2)) };
+        this.applyKingdomCameraTransform();
+    }
+
+    getPrincipalityUiSvg(kind, size = 18) {
+        if (kind === 'castle') {
+            return `<svg class="inline-block align-middle shrink-0" width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="3.5" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                <rect x="19" y="11" width="5.5" height="13" rx="1.2" fill="#F2B863" stroke="#4A2C16" stroke-width="1.9"/>
+                <path d="M2.5 11.5L6.25 6.5L10 11.5H2.5Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M18 11.5L21.75 6.5L25.5 11.5H18Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="8.5" y="12.5" width="11" height="11.5" rx="1.2" fill="#FFE28A" stroke="#4A2C16" stroke-width="1.9"/>
+                <line x1="14" y1="3.5" x2="14" y2="12.5" stroke="#4A2C16" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M14 4L19.5 5.8L14 7.6V4Z" fill="#EC4863" stroke="#4A2C16" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M11.6 24V19.2C11.6 17.8 12.7 16.8 14 16.8C15.3 16.8 16.4 17.8 16.4 19.2V24H11.6Z" fill="#7A4928" stroke="#4A2C16" stroke-width="1.6"/>
+            </svg>`;
+        }
+        if (kind === 'build') {
+            return `<svg class="inline-block align-middle shrink-0" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="9" rx="2.5" fill="#E8A854" stroke="#4A2C16" stroke-width="2"/>
+                <path d="M2.5 12L12 5L21.5 12H2.5Z" fill="#FFE066" stroke="#4A2C16" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="9.5" y="14" width="5" height="6" rx="1.2" fill="#7A4928" stroke="#4A2C16" stroke-width="1.6"/>
+                <circle cx="12" cy="9" r="1.5" fill="#EC4863"/>
+            </svg>`;
+        }
+        if (kind === 'deco') {
+            return `<svg class="inline-block align-middle shrink-0" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 20V11" stroke="#3B662F" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M12 13C7.5 13 5 10 5.5 6C9.5 5.5 12 8.5 12 13Z" fill="#7AB868" stroke="#2F6622" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M12 11C16.5 11 19 8 18.5 4C14.5 3.5 12 6.5 12 11Z" fill="#9ED682" stroke="#2F6622" stroke-width="1.9" stroke-linejoin="round"/>
+                <ellipse cx="12" cy="20" rx="5.5" ry="2" fill="#88C46C" stroke="#2F6622" stroke-width="1.6"/>
+            </svg>`;
+        }
+        if (kind === 'demolish') {
+            return `<svg class="inline-block align-middle shrink-0" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 7H19.5" stroke="#8C1D35" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M9.5 7V4.8C9.5 4.1 10.1 3.5 10.8 3.5H13.2C13.9 3.5 14.5 4.1 14.5 4.8V7" stroke="#8C1D35" stroke-width="2"/>
+                <path d="M6.5 7L7.5 19.5C7.6 20.4 8.3 21 9.2 21H14.8C15.7 21 16.4 20.4 16.5 19.5L17.5 7H6.5Z" fill="#FAD1D8" stroke="#8C1D35" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="10.3" y1="10.5" x2="10.6" y2="17.5" stroke="#8C1D35" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="13.7" y1="10.5" x2="13.4" y2="17.5" stroke="#8C1D35" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>`;
+        }
+        if (kind === 'milk') {
+            return `<svg class="inline-block align-middle shrink-0" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 9.5L9.5 6H14.5L17 9.5V19.5C17 20.3 16.3 21 15.5 21H8.5C7.7 21 7 20.3 7 19.5V9.5Z" fill="#FFFDF9" stroke="#2F4396" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="9.5" y="3.5" width="5" height="2.6" rx="1" fill="#6F94E0" stroke="#2F4396" stroke-width="1.6"/>
+                <rect x="7.8" y="12.5" width="8.4" height="4" fill="#82A6EB"/>
+            </svg>`;
+        }
+        return `<svg class="inline-block align-middle shrink-0" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="18.5" rx="9" ry="3" fill="#BCE6FF" stroke="#4863C7" stroke-width="1.9"/>
+            <rect x="10.2" y="11" width="3.6" height="7" rx="1.4" fill="#E8DCC8" stroke="#5C3A21" stroke-width="1.7"/>
+            <path d="M12 6C9.5 8 7.5 10.5 7 14M12 6C14.5 8 16.5 10.5 17 14" stroke="#6F94E0" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="5.5" r="2" fill="#FFE066" stroke="#5C3A21" stroke-width="1.4"/>
+        </svg>`;
+    }
+
+    openKingdomDrawer(mode) {
+        this.kingdomDrawerMode = mode;
+        const drawer = document.getElementById('kingdom-floating-drawer');
+        const titleEl = document.getElementById('kingdom-drawer-title');
+        const bodyEl = document.getElementById('kingdom-drawer-body');
+        if (!drawer || !titleEl || !bodyEl) return;
+
+        drawer.classList.remove('hidden');
+        const pData = progression.normalizePrincipality(progression.data.principality);
+
+        if (mode === 'castle') {
+            const hallLv = pData.mainHallLevel;
+            const hallMax = hallLv >= 10;
+            const hallCost = progression.getMainHallUpgradeCost(hallLv);
+            const hallEffPct = (hallLv - 1) * 8;
+            titleEl.innerHTML = `${this.getPrincipalityUiSvg('castle', 18)}<span>중앙 오븐 왕국성 (Lv.${hallLv} / 10)</span>`;
+            bodyEl.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="space-y-1 text-center sm:text-left">
+                        <div class="font-jua text-base text-[#4A2C16]">왕국성 증축 보너스</div>
+                        <p class="text-xs font-bold text-[#6E503B]">
+                            기본 체력 +${hallLv * 50} · 공격력 +${hallLv * 3}% · 왕실 조공 +${hallLv * 70}G · 12개 부지 효율 +${hallEffPct}%
+                        </p>
+                    </div>
                     <button id="btn-upgrade-main-hall" type="button" ${hallMax ? 'disabled' : ''} class="clean-btn shrink-0 rounded-2xl px-4 py-2.5 font-jua text-sm disabled:opacity-55">
-                        ${hallMax ? '본관 최고 단계' : `중앙 오븐 본관 증축 (${hallCost}G)`}
+                        ${hallMax ? '왕국성 최고 단계' : `왕국성 증축 (${hallCost}G)`}
                     </button>
                 </div>
             `;
@@ -10691,263 +11384,59 @@ class MinimalBreadGame {
                     return;
                 }
                 sfx.playDing();
-                this.showToast(`중앙 오븐 본관 Lv.${res.newLevel} 증축 완료!`, '모든 부지 효율과 공국 기본 능력치가 상승했습니다');
+                this.showToast(`중앙 오븐 왕국성 Lv.${res.newLevel} 증축 완료!`, '왕국 전체 효율과 능력치가 상승했습니다');
                 this.renderPrincipalityScreen();
+                this.openKingdomDrawer('castle');
             });
+            return;
         }
 
-        // 12개 건설 부지 그리드
-        const builtCount = pData.plots.filter(Boolean).length;
-        const countBadge = document.getElementById('principality-plot-count-badge');
-        if (countBadge) countBadge.textContent = `${builtCount} / 12 건설됨`;
-
-        const selIdx = clamp(this.selectedPrincipalityPlot || 0, 0, 11);
-        this.selectedPrincipalityPlot = selIdx;
-
-        const plotsGrid = document.getElementById('principality-plots-grid');
-        if (plotsGrid) {
-            plotsGrid.innerHTML = pData.plots.map((slot, idx) => {
-                const isSel = idx === selIdx;
-                const spec = slot ? PRINCIPALITY_BUILDINGS[slot.type] : null;
-                return `
-                    <button type="button" data-plot-idx="${idx}" class="rounded-2xl p-3 text-left transition cursor-pointer border-2.5 ${
-                        isSel
-                            ? 'border-[#E05A6D] bg-[#FFF6F8] shadow-sm'
-                            : (spec ? 'border-[#C9AE8E] bg-[#FAF3E8] hover:border-[#8C6232]' : 'border-dashed border-[#C9B398] bg-[#FFFDF9] hover:border-[#8C6232]')
-                    }">
-                        <div class="flex items-center justify-between gap-1 mb-1">
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isSel ? 'bg-[#E05A6D] text-white' : 'bg-[#EFE6D8] text-[#5C3A21]'}">부지 #${idx + 1}</span>
-                            ${spec ? `<span class="text-[10px] font-black text-[#8C6218]">Lv.${slot.level}/${spec.maxLv}</span>` : '<span class="text-[10px] font-bold text-[#9C8269]">빈 부지</span>'}
-                        </div>
-                        ${spec ? `
-                            <div class="flex items-center gap-1.5 mt-1">
-                                <span class="text-xl">${spec.icon}</span>
-                                <div class="min-w-0">
-                                    <div class="font-jua text-xs sm:text-sm text-[#4A2C16] truncate">${spec.name}</div>
-                                    <div class="text-[10px] font-bold text-[#7D5A44] truncate">${spec.shortStat}</div>
-                                </div>
-                            </div>
-                        ` : `
-                            <div class="py-1.5 text-center">
-                                <div class="font-jua text-xs text-[#8C6A4E]">+ 건물 건설 가능</div>
-                            </div>
-                        `}
-                    </button>
-                `;
-            }).join('');
-
-            plotsGrid.querySelectorAll('[data-plot-idx]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    this.selectedPrincipalityPlot = Number(btn.dataset.plotIdx);
-                    this.renderPrincipalityScreen();
-                });
-            });
-        }
-
-        // 선택한 부지 건설 / 증축 / 철거 에디터
-        const editorEl = document.getElementById('principality-plot-editor');
-        if (editorEl) {
-            const curSlot = pData.plots[selIdx];
-            if (!curSlot) {
-                const catalog = Object.values(PRINCIPALITY_BUILDINGS);
-                editorEl.innerHTML = `
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="font-jua text-sm sm:text-base text-[#4A2C16]">📍 부지 #${selIdx + 1} 건설 메뉴 (5종 시설 선택)</span>
-                        <span class="text-[11px] font-bold text-[#7D5A44]">원하는 건물을 선택해 즉시 건설하세요</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                        ${catalog.map(b => `
-                            <div class="rounded-2xl bg-[#FFFDF9] border-2 border-[#DEC7A8] p-3 flex flex-col justify-between gap-2">
-                                <div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="text-lg">${b.icon}</span>
-                                        <span class="font-jua text-sm text-[#4A2C16]">${b.name}</span>
-                                    </div>
-                                    <div class="text-[11px] font-black text-[#B83B4D] mt-0.5">${b.shortStat}</div>
-                                    <p class="text-[10px] font-bold text-[#7D5A44] mt-0.5 leading-snug">${b.desc}</p>
-                                </div>
-                                <button type="button" data-build-type="${b.id}" class="clean-btn w-full rounded-xl py-1.5 font-jua text-xs">
-                                    건설 (${b.buildCost}G)
-                                </button>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                editorEl.querySelectorAll('[data-build-type]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const res = progression.buildPrincipalityPlot(selIdx, btn.dataset.buildType);
-                        if (!res.ok) {
-                            if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
-                            return;
-                        }
-                        sfx.playDing();
-                        this.showToast(`부지 #${selIdx + 1}에 [${res.spec.name}] 건설 완료!`, res.spec.shortStat);
-                        this.renderPrincipalityScreen();
-                    });
-                });
-            } else {
-                const spec = PRINCIPALITY_BUILDINGS[curSlot.type];
-                const isMax = curSlot.level >= spec.maxLv;
-                const upCost = spec.buildCost + curSlot.level * spec.upStep;
-                const refund = Math.round(spec.buildCost * 0.5);
-                editorEl.innerHTML = `
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="text-3xl">${spec.icon}</span>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-jua text-base text-[#4A2C16]">부지 #${selIdx + 1} · ${spec.name}</span>
-                                    <span class="px-2 py-0.5 rounded-full bg-[#FFE28A] text-xs font-black text-[#4A2C16]">Lv.${curSlot.level} / ${spec.maxLv}</span>
-                                </div>
-                                <div class="text-xs font-bold text-[#7D5A44] mt-0.5">${spec.desc} (${spec.shortStat})</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button id="btn-plot-upgrade" type="button" ${isMax ? 'disabled' : ''} class="clean-btn rounded-xl px-4 py-2 font-jua text-xs disabled:opacity-55">
-                                ${isMax ? '최고 레벨' : `시설 증축 (${upCost}G)`}
-                            </button>
-                            <button id="btn-plot-demolish" type="button" class="px-3 py-2 rounded-xl bg-[#FDE4E8] hover:bg-[#FAD1D8] border-2 border-[#B83B4D] font-jua text-xs text-[#8C1D35] cursor-pointer">
-                                철거 (+${refund}G)
-                            </button>
-                        </div>
-                    </div>
-                `;
-                document.getElementById('btn-plot-upgrade')?.addEventListener('click', () => {
-                    const res = progression.upgradePrincipalityPlot(selIdx);
-                    if (!res.ok) {
-                        if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
-                        return;
-                    }
-                    sfx.playDing();
-                    this.showToast(`부지 #${selIdx + 1} ${res.spec.name} Lv.${res.newLevel} 증축!`, '');
-                    this.renderPrincipalityScreen();
-                });
-                document.getElementById('btn-plot-demolish')?.addEventListener('click', () => {
-                    const res = progression.demolishPrincipalityPlot(selIdx);
-                    if (res.ok) {
-                        this.showToast(`부지 #${selIdx + 1} ${res.name} 철거 완료`, `건설 자재비 +${res.refund} G 회수`);
-                        this.renderPrincipalityScreen();
-                    }
-                });
-            }
-        }
-
-        // 공국 자유 배치 광장 조경 렌더링
-        const plazaCard = document.getElementById('principality-plaza-deco-card');
-        if (plazaCard) {
-            const decos = pData.decorations || [];
+        if (mode === 'deco') {
             const decoCatalog = Object.values(PRINCIPALITY_DECORATIONS);
-            const activeTool = this.selectedDecoTool;
+            const decos = pData.decorations || [];
             const selectedDeco = decos.find(item => item.id === this.selectedPlacedDecoId) || null;
-            if (!selectedDeco) this.selectedPlacedDecoId = null;
-
-            plazaCard.innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span class="font-jua text-base sm:text-lg text-[#5C3A21]">🌿 공국 광장 자유 조경 배치</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#DFF2D8] border border-[#68A357] text-[11px] font-black text-[#2F6622]">${decos.length} / 40 배치됨</span>
+            titleEl.innerHTML = `${this.getPrincipalityUiSvg('deco', 18)}<span>왕국 자유 조경 배치 (${decos.length} / 40)</span>`;
+            bodyEl.innerHTML = `
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        ${decoCatalog.map(item => {
+                            const isPicked = this.selectedDecoTool === item.id;
+                            return `
+                                <button type="button" data-deco-tool="${item.id}" class="px-2.5 py-1.5 rounded-2xl border-2 text-xs font-black flex items-center gap-1 cursor-pointer ${
+                                    isPicked
+                                        ? 'bg-[#FFE28A] border-[#7A5236] text-[#4A2C16] shadow-2xs'
+                                        : 'bg-[#FAF3E8] border-[#DEC7A8] text-[#5C3A21] hover:border-[#8C6232]'
+                                }">
+                                    <span>${item.name}</span>
+                                    <span class="text-[10px] text-[#8C6218]">(${item.cost}G)</span>
+                                </button>
+                            `;
+                        }).join('')}
+                        <button type="button" data-deco-tool="demolish" class="px-3 py-1.5 rounded-2xl border-2 text-xs font-black cursor-pointer inline-flex items-center gap-1 ${
+                            this.selectedDecoTool === 'demolish'
+                                ? 'bg-[#FDE4E8] border-[#B83B4D] text-[#8C1D35] shadow-2xs'
+                                : 'bg-[#FFFDF9] border-[#E0A8B0] text-[#8C1D35]'
+                        }">
+                            ${this.getPrincipalityUiSvg('demolish', 14)}
+                            <span>철거 모드</span>
+                        </button>
                     </div>
-                    <span class="text-[11px] font-bold text-[#8C6A4E]">조경 선택 후 아래 광장 원하는 곳을 클릭해 배치 · 드래그로 이동 · 주민 클릭 시 대화!</span>
-                </div>
-
-                <!-- 조경 팔레트 & 철거 모드 선택 바 -->
-                <div class="flex flex-wrap items-center gap-1.5">
-                    ${decoCatalog.map(item => {
-                        const isPicked = activeTool === item.id;
-                        return `
-                            <button type="button" data-deco-tool="${item.id}" class="px-2.5 py-1.5 rounded-2xl border-2 text-xs font-black flex items-center gap-1.5 transition cursor-pointer ${
-                                isPicked
-                                    ? 'bg-[#FFE28A] border-[#7A5236] text-[#4A2C16] shadow-2xs'
-                                    : 'bg-[#FAF3E8] border-[#DEC7A8] text-[#5C3A21] hover:border-[#9C7858]'
-                            }">
-                                <span>${item.name}</span>
-                                <span class="text-[10px] text-[#8C6218]">(${item.cost}G)</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#7D5A44]">
+                        <span>${this.selectedDecoTool === 'demolish' ? '영지 위 철거할 조경을 클릭하세요 (50% 환급)' : `[${PRINCIPALITY_DECORATIONS[this.selectedDecoTool]?.name || '조경'}] 선택됨 · 왕국 영지 원하는 곳을 클릭해 배치!`}</span>
+                        ${selectedDeco && PRINCIPALITY_DECORATIONS[selectedDeco.type] ? `
+                            <button id="btn-demolish-selected-deco" type="button" class="px-3 py-1 rounded-xl bg-[#FDE4E8] border border-[#B83B4D] font-jua text-xs text-[#8C1D35] cursor-pointer">
+                                선택 조경 철거 (+${Math.round(PRINCIPALITY_DECORATIONS[selectedDeco.type].cost * 0.5)}G)
                             </button>
-                        `;
-                    }).join('')}
-                    <button type="button" data-deco-tool="demolish" class="px-3 py-1.5 rounded-2xl border-2 text-xs font-black flex items-center gap-1 transition cursor-pointer ${
-                        activeTool === 'demolish'
-                            ? 'bg-[#FDE4E8] border-[#B83B4D] text-[#8C1D35] shadow-2xs'
-                            : 'bg-[#FFFDF9] border-[#E0A8B0] text-[#8C1D35] hover:bg-[#FFF5F6]'
-                    }">
-                        <span>🗑️ 철거 모드</span>
-                    </button>
-                </div>
-
-                <!-- 자유 배치 광장 캔버스 영역 -->
-                <div id="principality-plaza-yard" class="relative w-full h-72 sm:h-80 rounded-2xl border-2.5 border-[#9E7B56] overflow-hidden cursor-crosshair select-none"
-                    style="background: radial-gradient(circle at 50% 44%, #FAF0DC 0%, #EFE2C6 48%, #CBE4A6 49%, #B7D88E 100%);">
-                    <!-- 중앙 광장 석판 원형 장식 & 공국 분수대 -->
-                    <div class="pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-60 h-32 rounded-full border-2 border-dashed border-[#C9AE8E]/70"></div>
-                    ${(() => {
-                        const milkFountainLv = pData.plots.reduce((acc, pl) => acc + (pl && pl.type === 'milk_plaza' ? pl.level : 0), 0);
-                        const streamColor = milkFountainLv > 0 ? '#FFFFFF' : '#8AD4FF';
-                        const poolColor = milkFountainLv > 0 ? '#F4F8FF' : '#BCE6FF';
-                        const labelText = milkFountainLv > 0 ? `🥛 우유 분수대 Lv.${milkFountainLv}` : '⛲ 중앙 광장 분수';
-                        return `
-                            <div class="pointer-events-none absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="z-index: 12;">
-                                <svg width="92" height="68" viewBox="0 0 92 68" fill="none">
-                                    <ellipse cx="46" cy="54" rx="40" ry="12" fill="#D8C7B0" stroke="#5C3A21" stroke-width="2.4"/>
-                                    <ellipse cx="46" cy="52" rx="33" ry="9" fill="${poolColor}" stroke="#6F94E0" stroke-width="1.6"/>
-                                    <rect x="40" y="28" width="12" height="22" rx="4" fill="#E8DCC8" stroke="#5C3A21" stroke-width="2.2"/>
-                                    <ellipse cx="46" cy="29" rx="18" ry="6" fill="#EFE4D2" stroke="#5C3A21" stroke-width="2.2"/>
-                                    <path d="M46 11C41 16 33 21 31 28M46 11C51 16 59 21 61 28M34 31C26 36 22 43 21 50M58 31C66 36 70 43 71 50" stroke="${streamColor}" stroke-width="3" stroke-linecap="round"/>
-                                    <circle cx="46" cy="10" r="4" fill="#FFE066" stroke="#5C3A21" stroke-width="1.8"/>
-                                </svg>
-                                <span class="-mt-1 px-2 py-0.2 rounded-full bg-[#FFFDF9]/90 border border-[#C9AE8E] text-[9px] font-black text-[#5C3A21]">${labelText}</span>
-                            </div>
-                        `;
-                    })()}
-                    <div class="pointer-events-none absolute top-2 left-2.5 px-2.5 py-0.5 rounded-full bg-[#FFFDF9]/90 border border-[#C9AE8E] text-[10px] font-black text-[#5C3A21]" style="z-index: 95;">
-                        ${activeTool === 'demolish'
-                            ? '🗑️ 철거할 조경을 클릭하세요 (50% 코인 환급)'
-                            : `✨ [${PRINCIPALITY_DECORATIONS[activeTool]?.name || '조경'}] 배치 모드 · 광장 클릭 배치 / 주민 클릭 말걸기`}
+                        ` : ''}
                     </div>
-
-                    ${decos.map(d => {
-                        const spec = PRINCIPALITY_DECORATIONS[d.type];
-                        if (!spec) return '';
-                        const isSel = d.id === this.selectedPlacedDecoId;
-                        const zIdx = spec.isGround ? 5 : Math.round(10 + d.y);
-                        return `
-                            <div data-placed-deco="${d.id}"
-                                style="left: ${d.x}%; top: ${d.y}%; z-index: ${zIdx}; transform: translate(-50%, -50%);"
-                                class="absolute group cursor-grab active:cursor-grabbing transition-transform ${isSel ? 'scale-110' : 'hover:scale-105'}">
-                                <div class="${isSel ? 'ring-2 ring-[#E05A6D] bg-[#FFFDF9]/55 rounded-xl p-0.5' : ''}">
-                                    ${spec.svg}
-                                </div>
-                            </div>
-                        `;
-                    }).join('')}
-
-                    <!-- 공국을 거니는 캐릭터 & 펫 주민 레이어 -->
-                    <div id="principality-citizens-layer" class="absolute inset-0 pointer-events-none overflow-visible"></div>
                 </div>
-
-                <!-- 선택된 배치 조경 개별 관리 바 -->
-                ${selectedDeco && PRINCIPALITY_DECORATIONS[selectedDeco.type] ? (() => {
-                    const sSpec = PRINCIPALITY_DECORATIONS[selectedDeco.type];
-                    const refG = Math.round(sSpec.cost * 0.5);
-                    return `
-                        <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#D9C3AC] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
-                            <div class="text-xs font-black text-[#4A2C16]">
-                                선택된 조경: <span class="text-[#B83B4D]">${sSpec.name}</span> · 드래그하여 위치를 자유롭게 옮길 수 있습니다
-                            </div>
-                            <button id="btn-demolish-selected-deco" type="button" class="px-3 py-1.5 rounded-xl bg-[#FDE4E8] hover:bg-[#FAD1D8] border-2 border-[#B83B4D] font-jua text-xs text-[#8C1D35] cursor-pointer">
-                                이 조경 철거 (+${refG}G)
-                            </button>
-                        </div>
-                    `;
-                })() : ''}
             `;
-
-            plazaCard.querySelectorAll('[data-deco-tool]').forEach(btn => {
+            bodyEl.querySelectorAll('[data-deco-tool]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     this.selectedDecoTool = btn.dataset.decoTool;
-                    this.renderPrincipalityScreen();
+                    this.openKingdomDrawer('deco');
                 });
             });
-
             document.getElementById('btn-demolish-selected-deco')?.addEventListener('click', () => {
                 if (!this.selectedPlacedDecoId) return;
                 const res = progression.demolishPrincipalityDecoration(this.selectedPlacedDecoId);
@@ -10955,520 +11444,235 @@ class MinimalBreadGame {
                     this.selectedPlacedDecoId = null;
                     this.showToast(`[${res.name}] 철거 완료!`, `+${res.refund} G 회수`);
                     this.renderPrincipalityScreen();
+                    this.openKingdomDrawer('deco');
                 }
             });
-
-            const yardEl = document.getElementById('principality-plaza-yard');
-            if (yardEl) {
-                let draggingId = null;
-                let movedDuringDrag = false;
-
-                yardEl.querySelectorAll('[data-placed-deco]').forEach(el => {
-                    el.addEventListener('pointerdown', (e) => {
-                        e.stopPropagation();
-                        const decoId = el.dataset.placedDeco;
-                        if (this.selectedDecoTool === 'demolish') {
-                            const res = progression.demolishPrincipalityDecoration(decoId);
-                            if (res.ok) {
-                                if (this.selectedPlacedDecoId === decoId) this.selectedPlacedDecoId = null;
-                                this.showToast(`[${res.name}] 철거 완료!`, `+${res.refund} G 회수`);
-                                this.renderPrincipalityScreen();
-                            }
-                            return;
-                        }
-                        draggingId = decoId;
-                        movedDuringDrag = false;
-                        this.selectedPlacedDecoId = decoId;
-                    });
-                });
-
-                const onYardPointerMove = (e) => {
-                    if (!draggingId) return;
-                    const rect = yardEl.getBoundingClientRect();
-                    if (!rect.width || !rect.height) return;
-                    movedDuringDrag = true;
-                    const xPct = clamp(((e.clientX - rect.left) / rect.width) * 100, 6, 94);
-                    const yPct = clamp(((e.clientY - rect.top) / rect.height) * 100, 14, 88);
-                    const targetEl = yardEl.querySelector(`[data-placed-deco="${draggingId}"]`);
-                    if (targetEl) {
-                        targetEl.style.left = `${xPct}%`;
-                        targetEl.style.top = `${yPct}%`;
-                    }
-                    progression.movePrincipalityDecoration(draggingId, xPct, yPct);
-                };
-
-                const onYardPointerUp = () => {
-                    if (draggingId) {
-                        draggingId = null;
-                        if (movedDuringDrag) {
-                            this.renderPrincipalityScreen();
-                        } else {
-                            this.renderPrincipalityScreen();
-                        }
-                    }
-                };
-
-                yardEl.addEventListener('pointermove', onYardPointerMove);
-                yardEl.addEventListener('pointerup', onYardPointerUp);
-                yardEl.addEventListener('pointerleave', onYardPointerUp);
-
-                yardEl.addEventListener('click', (e) => {
-                    if (e.target.closest('[data-placed-deco]')) return;
-                    if (e.target.closest('[data-citizen-id]')) return;
-                    if (this.selectedDecoTool === 'demolish') {
-                        this.showToast('철거할 조경 위를 직접 클릭해 주세요!', '');
-                        return;
-                    }
-                    const rect = yardEl.getBoundingClientRect();
-                    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-                    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-                    const res = progression.placePrincipalityDecoration(this.selectedDecoTool, xPct, yPct);
-                    if (!res.ok) {
-                        if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
-                        else if (res.reason === 'limit') this.showToast('광장 조경은 최대 40개까지 배치할 수 있습니다!', '');
-                        return;
-                    }
-                    this.selectedPlacedDecoId = res.item.id;
-                    sfx.playDing();
-                    this.showToast(`[${res.spec.name}] 배치 완료!`, '드래그로 위치를 옮기거나 철거할 수 있습니다');
-                    this.renderPrincipalityScreen();
-                });
-            }
-
-            this.syncPrincipalityCitizens();
-            this.renderPrincipalityCitizensDOM(true);
+            return;
         }
 
-        const citizensEl = document.getElementById('principality-citizens-row');
-        if (citizensEl) {
-            const ownedChars = Object.values(CHARACTER_ROSTER).filter(c => progression.isCharUnlocked(c.id));
-            const ownedPets = Object.values(PET_ROSTER).filter(p => progression.isPetUnlocked(p.id));
-            citizensEl.innerHTML = [
-                ...ownedChars.map(c => `
-                    <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] px-3 py-2 flex items-center gap-2">
-                        ${getCharacterSvg(c.id, progression.getCharLevel(c.id), 34)}
-                        <span class="font-jua text-xs text-[#4A2C16]">${c.name}</span>
-                    </div>
-                `),
-                ...ownedPets.map(p => `
-                    <div class="rounded-2xl bg-[#FFF6D6] border border-[#DFC178] px-3 py-2 flex items-center gap-2">
-                        ${p.svg}
-                        <span class="font-jua text-xs text-[#6E470B]">${p.name}</span>
-                    </div>
-                `)
-            ].join('');
-        }
-    }
-
-    getProfileAvatarHtml(size = 44, overrideBorderId = null) {
-        const av = progression.normalizeProfileAvatar(progression.data.profileAvatar);
-        const borderId = progression.normalizeProfileBorder(overrideBorderId || progression.data.profileBorder);
-        const borderSpec = PROFILE_BORDERS[borderId] || PROFILE_BORDERS.wood;
-        const innerSize = Math.max(20, Math.round(size * 0.76));
-        const innerSvg = av.kind === 'pet' && PET_ROSTER[av.id]
-            ? PET_ROSTER[av.id].svg.replace(/width="32" height="32"/, `width="${innerSize}" height="${innerSize}"`)
-            : getCharacterSvg(av.id, progression.getCharLevel(av.id), innerSize);
-        const deluxeClass = borderSpec.deluxe ? 'profile-frame-deluxe' : '';
-        const overlayHtml = borderSpec.overlaySvg
-            ? `<div style="position:absolute;inset:-11%;width:122%;height:122%;pointer-events:none;z-index:10;" class="${deluxeClass}">${borderSpec.overlaySvg}</div>`
-            : '';
-
-        return `<div style="position:relative;width:${size}px;height:${size}px;${borderSpec.style}" class="rounded-2xl flex items-center justify-center shrink-0">${innerSvg}${overlayHtml}</div>`;
-    }
-
-    renderMyPageScreen() {
-        const d = progression.data;
-        const lv = d.accountLevel || 1;
-        const title = progression.getAccountTitle(lv);
-        const expNeed = progression.getExpNeeded(lv);
-        const av = progression.normalizeProfileAvatar(d.profileAvatar);
-        const borderId = progression.normalizeProfileBorder(d.profileBorder);
-        const borderSpec = PROFILE_BORDERS[borderId] || PROFILE_BORDERS.wood;
-        const avatarName = av.kind === 'pet'
-            ? (PET_ROSTER[av.id]?.name || '잼돌이')
-            : (CHARACTER_ROSTER[av.id]?.name || '식빵이');
-
-        document.getElementById('mypage-top-lv').textContent = `Lv.${lv}`;
-        document.getElementById('mypage-top-title').textContent = title;
-        document.getElementById('mypage-preview-avatar').innerHTML = this.getProfileAvatarHtml(76);
-        document.getElementById('mypage-cur-nick').textContent = d.chefName || '토스트 마스터';
-        document.getElementById('mypage-cur-rank').textContent = title;
-        document.getElementById('mypage-avatar-caption').textContent =
-            `프로필 사진: ${avatarName} (${av.kind === 'pet' ? '동료 펫' : '캐릭터'}) · 테두리: ${borderSpec.name}`;
-        document.getElementById('mypage-exp-caption').textContent =
-            `계정 Lv.${lv} · PVP EXP ${d.accountExp || 0} / ${expNeed}`;
-
-        const nickInput = document.getElementById('mypage-nickname-input');
-        if (nickInput) nickInput.value = d.chefName || '토스트 마스터';
-
-        const charBox = document.getElementById('mypage-char-avatars');
-        if (charBox) {
-            charBox.innerHTML = Object.values(CHARACTER_ROSTER).map(ch => {
-                const unlocked = progression.isCharUnlocked(ch.id);
-                const isSel = av.kind === 'char' && av.id === ch.id;
-                const chLv = progression.getCharLevel(ch.id);
-                return `
-                    <button type="button" data-mp-char="${ch.id}" class="rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-2 transition cursor-pointer ${
-                        isSel
-                            ? 'border-[#E05A6D] bg-[#FFF5F6] shadow-xs'
-                            : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-60')
-                    }">
-                        ${getCharacterSvg(ch.id, chLv, 42)}
-                        <span class="font-jua text-xs text-[#4A2C16] truncate max-w-full">${ch.name}</span>
-                        <span class="text-[10px] font-black ${isSel ? 'text-[#E05A6D]' : 'text-[#8C6A4E]'}">${isSel ? '사용 중' : (unlocked ? `Lv.${chLv}` : '미보유')}</span>
-                    </button>
-                `;
-            }).join('');
-
-            charBox.querySelectorAll('[data-mp-char]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const cid = btn.dataset.mpChar;
-                    if (!progression.setProfileAvatar('char', cid)) {
-                        this.showToast('아직 영입하지 않은 캐릭터입니다!', '스토리나 상점에서 먼저 영입해 주세요');
-                        return;
-                    }
-                    this.showToast(`프로필 사진을 [${CHARACTER_ROSTER[cid].name}](으)로 변경했습니다!`, '');
-                    this.renderMyPageScreen();
-                });
-            });
-        }
-
-        const petBox = document.getElementById('mypage-pet-avatars');
-        if (petBox) {
-            petBox.innerHTML = Object.values(PET_ROSTER).map(pet => {
-                const unlocked = progression.isPetUnlocked(pet.id);
-                const isSel = av.kind === 'pet' && av.id === pet.id;
-                return `
-                    <button type="button" data-mp-pet="${pet.id}" class="rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-2 transition cursor-pointer ${
-                        isSel
-                            ? 'border-[#5B73D6] bg-[#F4F7FF] shadow-xs'
-                            : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-60')
-                    }">
-                        ${pet.svg}
-                        <span class="font-jua text-xs text-[#4A2C16] truncate max-w-full">${pet.name}</span>
-                        <span class="text-[10px] font-black ${isSel ? 'text-[#3F53AD]' : 'text-[#8C6A4E]'}">${isSel ? '사용 중' : (unlocked ? '선택 가능' : '미보유')}</span>
-                    </button>
-                `;
-            }).join('');
-
-            petBox.querySelectorAll('[data-mp-pet]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const pid = btn.dataset.mpPet;
-                    if (!progression.setProfileAvatar('pet', pid)) {
-                        this.showToast('아직 만나지 못한 동료 펫입니다!', '상점 펫 뽑기나 스토리에서 획득할 수 있어요');
-                        return;
-                    }
-                    this.showToast(`프로필 사진을 [${PET_ROSTER[pid].name}](으)로 변경했습니다!`, '');
-                    this.renderMyPageScreen();
-                });
-            });
-        }
-
-        const borderBox = document.getElementById('mypage-border-grid');
-        if (borderBox) {
-            borderBox.innerHTML = Object.values(PROFILE_BORDERS).map(b => {
-                const isSel = borderId === b.id;
-                const unlocked = progression.isBorderUnlocked(b.id);
-                return `
-                    <button type="button" data-mp-border="${b.id}" class="rounded-2xl p-3 flex items-center gap-3 text-left border-2 transition cursor-pointer ${
-                        isSel
-                            ? 'border-[#E05A6D] bg-[#FFF5F6] shadow-xs'
-                            : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232]' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-65')
-                    }">
-                        ${this.getProfileAvatarHtml(46, b.id)}
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-1.5">
-                                <span class="font-jua text-sm text-[#4A2C16] truncate">${b.name}</span>
-                                ${isSel
-                                    ? '<span class="px-1.5 py-0.2 rounded-full bg-[#FFE28A] text-[9px] font-black text-[#4A2C16] shrink-0">적용 중</span>'
-                                    : (!unlocked ? '<span class="px-1.5 py-0.2 rounded-full bg-[#E2D5C3] text-[9px] font-black text-[#6E503B] shrink-0">🔒 잠금</span>' : '')
-                                }
+        // 'build' 모드: 선택된 부지 건설 / 증축 / 철거
+        const selIdx = clamp(this.selectedPrincipalityPlot || 0, 0, 11);
+        const curSlot = pData.plots[selIdx];
+        if (!curSlot) {
+            const catalog = Object.values(PRINCIPALITY_BUILDINGS);
+            titleEl.innerHTML = `${this.getPrincipalityUiSvg('build', 18)}<span>영지 부지 #${selIdx + 1} 건물 건설</span>`;
+            bodyEl.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    ${catalog.map(b => `
+                        <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] p-2.5 flex flex-col justify-between gap-1.5">
+                            <div>
+                                <div class="font-jua text-xs sm:text-sm text-[#4A2C16] inline-flex items-center gap-1">${b.icon}<span>${b.name}</span></div>
+                                <div class="text-[10px] font-black text-[#B83B4D] mt-0.5">${b.shortStat}</div>
                             </div>
-                            <p class="text-[10px] font-bold text-[#7D5A44] mt-0.5 leading-snug">${unlocked ? b.desc : (b.unlockHint || b.desc)}</p>
+                            <button type="button" data-build-type="${b.id}" class="clean-btn w-full rounded-xl py-1.5 font-jua text-xs">
+                                건설 (${b.buildCost}G)
+                            </button>
                         </div>
-                    </button>
-                `;
-            }).join('');
-
-            borderBox.querySelectorAll('[data-mp-border]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const bid = btn.dataset.mpBorder;
-                    const spec = PROFILE_BORDERS[bid];
-                    if (!spec) return;
-                    if (!progression.isBorderUnlocked(bid)) {
-                        this.showToast(`아직 잠긴 프로필 테두리입니다!`, spec.unlockHint || '메인 퀘스트를 달성해 획득하세요');
-                        return;
-                    }
-                    if (progression.setProfileBorder(bid)) {
-                        this.showToast(`[${spec.name}]로 변경되었습니다!`, '');
-                        this.renderMyPageScreen();
-                    }
-                });
-            });
-        }
-
-        // 스토리 1~3부 완주 기록 렌더링
-        const storySumEl = document.getElementById('mypage-story-summary');
-        if (storySumEl) {
-            const clearedSet = new Set(d.storyCleared || []);
-            const totalCleared = clearedSet.size;
-            const totalChapters = STORY_CHAPTERS.length;
-            const allStoryDone = totalCleared >= totalChapters;
-
-            storySumEl.innerHTML = `
-                <div class="flex items-center justify-between gap-2">
-                    <span class="font-jua text-base sm:text-lg text-[#B83B4D]">📖 스토리 1~3부 완주 기록</span>
-                    <span class="px-2.5 py-0.5 rounded-full ${allStoryDone ? 'bg-[#DFF2D8] text-[#2F6622]' : 'bg-[#FDE4E8] text-[#B83B4D]'} text-[11px] font-black">
-                        ${allStoryDone ? '전부 완주 완료!' : `${totalCleared} / ${totalChapters}장 클리어`}
-                    </span>
-                </div>
-                <div class="space-y-2">
-                    ${STORY_PARTS.map(part => {
-                        const partDone = part.chapters.filter(cid => clearedSet.has(cid)).length;
-                        const partTotal = part.chapters.length;
-                        const isPartCleared = partDone >= partTotal;
-                        const pct = Math.round((partDone / Math.max(1, partTotal)) * 100);
-                        return `
-                            <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] p-2.5 space-y-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="min-w-0">
-                                        <span class="px-2 py-0.5 rounded-full bg-[#FFE28A] text-[10px] font-black text-[#4A2C16] mr-1">${part.code}</span>
-                                        <span class="font-jua text-xs sm:text-sm text-[#4A2C16]">${part.title}</span>
-                                    </div>
-                                    <span class="text-[11px] font-black shrink-0 ${isPartCleared ? 'text-[#2F6622]' : 'text-[#8C6A4E]'}">
-                                        ${isPartCleared ? `✔ ${partDone}/${partTotal} 완주` : `${partDone}/${partTotal}장`}
-                                    </span>
-                                </div>
-                                <div class="w-full h-2 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#D4BFA5]">
-                                    <div class="h-full ${isPartCleared ? 'bg-[#68A357]' : 'bg-[#E05A6D]'} transition-all" style="width: ${pct}%;"></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('')}
+                    `).join('')}
                 </div>
             `;
-        }
-
-        // 브런치 공국 번영도 렌더링
-        const prinSumEl = document.getElementById('mypage-principality-summary');
-        if (prinSumEl) {
-            const prinUnlocked = progression.isPrincipalityUnlocked();
-            if (prinUnlocked) {
-                const pData = progression.normalizePrincipality(d.principality);
-                const totalProsperityLv = progression.getPrincipalityTotalLevel();
-                const builtPlots = pData.plots.filter(Boolean).length;
-                const decoCount = (pData.decorations || []).length;
-                const bonuses = progression.getPrincipalityBonuses();
-                const atkPct = Math.round((bonuses.dmgMult - 1) * 100);
-                const cdPct = Math.round((1 - bonuses.cdMult) * 100);
-                const ultPct = Math.round((bonuses.ultGainMult - 1) * 100);
-
-                prinSumEl.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-jua text-base sm:text-lg text-[#6E470B]">🏰 브런치 공국 번영도</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#8C6232] text-[11px] font-black text-[#4A2C16]">
-                            번영도 Lv.${totalProsperityLv}
-                        </span>
+            bodyEl.querySelectorAll('[data-build-type]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const res = progression.buildPrincipalityPlot(selIdx, btn.dataset.buildType);
+                    if (!res.ok) {
+                        if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
+                        return;
+                    }
+                    sfx.playDing();
+                    this.showToast(`부지 #${selIdx + 1}에 [${res.spec.name}] 건설 완료!`, res.spec.shortStat);
+                    this.renderPrincipalityScreen();
+                    this.openKingdomDrawer('build');
+                });
+            });
+        } else {
+            const spec = PRINCIPALITY_BUILDINGS[curSlot.type];
+            const isMax = curSlot.level >= spec.maxLv;
+            const upCost = spec.buildCost + curSlot.level * spec.upStep;
+            const refund = Math.round(spec.buildCost * 0.5);
+            titleEl.innerHTML = `${this.getPrincipalityUiSvg('build', 18)}<span>영지 부지 #${selIdx + 1} · ${spec.name} (Lv.${curSlot.level}/${spec.maxLv})</span>`;
+            bodyEl.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-center sm:text-left">
+                        <div class="font-jua text-sm sm:text-base text-[#4A2C16] inline-flex items-center gap-1.5">${spec.icon}<span>${spec.name} · ${spec.shortStat}</span></div>
+                        <p class="text-xs font-bold text-[#7D5A44] mt-0.5">${spec.desc}</p>
                     </div>
-                    <div class="rounded-2xl bg-[#FFF8E6] border border-[#DFC178] p-3 space-y-1.5">
-                        <div class="flex flex-wrap items-center gap-2 text-xs font-black text-[#4A2C16]">
-                            <span>🏛️ 중앙 오븐 본관 Lv.${pData.mainHallLevel}</span>
-                            <span>·</span>
-                            <span>🏗️ 건설 부지 ${builtPlots} / 12</span>
-                            <span>·</span>
-                            <span>🌿 조경 ${decoCount}개</span>
-                        </div>
-                        <p class="text-[11px] font-bold text-[#7D5A44] leading-relaxed">
-                            공국 영구 버프: 최대 체력 +${bonuses.bonusHp} · 공격력 +${atkPct}% · 쿨타임 -${cdPct}% · 궁극기 충전 +${ultPct}%
-                        </p>
-                    </div>
-                    <div class="flex justify-end">
-                        <button id="btn-mypage-go-principality" type="button" class="principality-btn rounded-xl px-3.5 py-1.5 font-jua text-xs">
-                            브런치 공국 이동 ▶
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button id="btn-plot-upgrade" type="button" ${isMax ? 'disabled' : ''} class="clean-btn rounded-xl px-4 py-2 font-jua text-xs disabled:opacity-55">
+                            ${isMax ? '최고 레벨' : `시설 증축 (${upCost}G)`}
+                        </button>
+                        <button id="btn-plot-demolish" type="button" class="px-3 py-2 rounded-xl bg-[#FDE4E8] hover:bg-[#FAD1D8] border-2 border-[#B83B4D] font-jua text-xs text-[#8C1D35] cursor-pointer">
+                            철거 (+${refund}G)
                         </button>
                     </div>
-                `;
-                document.getElementById('btn-mypage-go-principality')?.addEventListener('click', () => {
-                    this.setScreen('principality');
-                });
-            } else {
-                const remain = STORY_CHAPTERS.length - (d.storyCleared || []).length;
-                prinSumEl.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-jua text-base sm:text-lg text-[#6E470B]">🏰 브런치 공국 번영도</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFE7DC] text-[11px] font-black text-[#7D5A44]">미개방</span>
-                    </div>
-                    <div class="rounded-2xl bg-[#FAF3E8] border border-[#DEC7A8] p-3 space-y-1.5">
-                        <div class="font-jua text-sm text-[#5C3A21]">스토리 1~12장 모두 완주 시 개방됩니다!</div>
-                        <p class="text-xs font-bold text-[#7D5A44]">
-                            현재 ${(d.storyCleared || []).length} / ${STORY_CHAPTERS.length}장 완주 (남은 챕터: ${Math.max(0, remain)}장)
-                        </p>
-                    </div>
-                    <div class="flex justify-end">
-                        <button id="btn-mypage-go-story" type="button" class="story-btn rounded-xl px-3.5 py-1.5 font-jua text-xs">
-                            스토리 모험 계속하기 ▶
-                        </button>
-                    </div>
-                `;
-                document.getElementById('btn-mypage-go-story')?.addEventListener('click', () => {
-                    this.setScreen('story');
-                });
-            }
+                </div>
+            `;
+            document.getElementById('btn-plot-upgrade')?.addEventListener('click', () => {
+                const res = progression.upgradePrincipalityPlot(selIdx);
+                if (!res.ok) {
+                    if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
+                    return;
+                }
+                sfx.playDing();
+                this.showToast(`부지 #${selIdx + 1} ${res.spec.name} Lv.${res.newLevel} 증축!`, '');
+                this.renderPrincipalityScreen();
+                this.openKingdomDrawer('build');
+            });
+            document.getElementById('btn-plot-demolish')?.addEventListener('click', () => {
+                const res = progression.demolishPrincipalityPlot(selIdx);
+                if (res.ok) {
+                    this.showToast(`부지 #${selIdx + 1} ${res.name} 철거 완료`, `건설 자재비 +${res.refund} G 회수`);
+                    this.renderPrincipalityScreen();
+                    this.openKingdomDrawer('build');
+                }
+            });
+        }
+    }
+
+    renderPrincipalityScreen() {
+        const d = progression.data;
+        const pData = progression.normalizePrincipality(d.principality);
+        d.principality = pData;
+
+        document.getElementById('principality-coins-text').textContent = d.infiniteCoins ? '∞ G' : `${d.coins} G`;
+        const totalLv = progression.getPrincipalityTotalLevel();
+        document.getElementById('principality-rank-badge').textContent = `번영도 Lv.${totalLv}`;
+        document.getElementById('principality-ruler-title').textContent = `${d.chefName || '토스트 마스터'} 왕국`;
+
+        const bonuses = progression.getPrincipalityBonuses();
+        const atkPct = Math.round((bonuses.dmgMult - 1) * 100);
+        const cdPct = Math.round((1 - bonuses.cdMult) * 100);
+        const ultPct = Math.round((bonuses.ultGainMult - 1) * 100);
+        document.getElementById('principality-buff-summary').textContent =
+            `영구 버프: 체력 +${bonuses.bonusHp} · 공격 +${atkPct}% · 쿨감 -${cdPct}% · 궁충 +${ultPct}%`;
+
+        const tribute = progression.getTributeStatus();
+        document.getElementById('principality-tribute-amount').textContent = `+${tribute.amount} G`;
+        const tribBtn = document.getElementById('btn-principality-tribute');
+        if (tribBtn) {
+            tribBtn.disabled = !tribute.ready;
         }
 
-        // 보유 캐릭터 레벨 · 능력치 확인 & 대표 캐릭터 선택 렌더링
-        if (!progression.isCharUnlocked(this.p1Choice)) {
-            this.p1Choice = 'bread';
+        const builtCount = pData.plots.filter(Boolean).length;
+        const countBadge = document.getElementById('principality-plot-count-badge');
+        if (countBadge) countBadge.textContent = `${builtCount}/12`;
+
+        // 중앙 왕국성 & 왕실 분수 업데이트
+        const hallLv = pData.mainHallLevel;
+        const castleLvBadge = document.getElementById('kingdom-castle-lv-badge');
+        const castleSvgEl = document.getElementById('kingdom-castle-svg');
+        if (castleLvBadge) castleLvBadge.textContent = `왕국성 Lv.${hallLv}`;
+        if (castleSvgEl) castleSvgEl.innerHTML = this.getKingdomCastleSvg(hallLv);
+
+        const milkFountainLv = pData.plots.reduce((acc, pl) => acc + (pl && pl.type === 'milk_plaza' ? pl.level : 0), 0);
+        const fountainSvgEl = document.getElementById('kingdom-fountain-svg');
+        const fountainLblEl = document.getElementById('kingdom-fountain-label');
+        if (fountainSvgEl) {
+            const streamColor = milkFountainLv > 0 ? '#FFFFFF' : '#F7B731';
+            const poolColor = milkFountainLv > 0 ? '#F4F8FF' : '#FFE082';
+            const poolStroke = milkFountainLv > 0 ? '#6F94E0' : '#C96E18';
+            fountainSvgEl.innerHTML = `
+                <svg width="114" height="84" viewBox="0 0 92 68" fill="none">
+                    <ellipse cx="46" cy="54" rx="40" ry="12" fill="#E8A854" stroke="#5C3A21" stroke-width="2.4"/>
+                    <ellipse cx="46" cy="52" rx="33" ry="9" fill="${poolColor}" stroke="${poolStroke}" stroke-width="1.8"/>
+                    <rect x="40" y="28" width="12" height="22" rx="4" fill="#FFFDF9" stroke="#5C3A21" stroke-width="2.2"/>
+                    <ellipse cx="46" cy="29" rx="18" ry="6" fill="#F2BA68" stroke="#5C3A21" stroke-width="2.2"/>
+                    <path d="M46 11C41 16 33 21 31 28M46 11C51 16 59 21 61 28M34 31C26 36 22 43 21 50M58 31C66 36 70 43 71 50" stroke="${streamColor}" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="46" cy="9" r="4.5" fill="#EC4863" stroke="#5C3A21" stroke-width="1.8"/>
+                </svg>
+            `;
         }
-        const repCharId = this.p1Choice || 'bread';
-        const allChars = Object.values(CHARACTER_ROSTER);
-        const ownedCharCount = allChars.filter(c => progression.isCharUnlocked(c.id)).length;
-        const charOwnedBadge = document.getElementById('mypage-char-owned-badge');
-        const repCharLabel = document.getElementById('mypage-rep-char-label');
-        if (charOwnedBadge) charOwnedBadge.textContent = `보유 ${ownedCharCount} / ${allChars.length}`;
-        if (repCharLabel) repCharLabel.textContent = `현재 대표 캐릭터: ${CHARACTER_ROSTER[repCharId]?.name || '식빵이'} (Lv.${progression.getCharLevel(repCharId)})`;
+        if (fountainLblEl) {
+            fountainLblEl.innerHTML = milkFountainLv > 0
+                ? `${this.getPrincipalityUiSvg('milk', 14)}<span>우유 분수 광장 Lv.${milkFountainLv}</span>`
+                : `${this.getPrincipalityUiSvg('fountain', 14)}<span>왕실 시럽 분수</span>`;
+        }
 
-        const rosterCharsEl = document.getElementById('mypage-roster-chars');
-        if (rosterCharsEl) {
-            rosterCharsEl.innerHTML = allChars.map(ch => {
-                const unlocked = progression.isCharUnlocked(ch.id);
-                const isRep = repCharId === ch.id;
-                const chLv = progression.getCharLevel(ch.id);
-                const bonus = progression.getCharStatBonus(chLv);
-                const maxHp = 1000 + bonus.bonusHp;
-                const atkMultPct = Math.round(bonus.dmgMult * 100);
-                const modName = progression.getModifiedName(ch.id, chLv, false);
+        // 쿼터뷰 영지 위 12개 부지 좌표 (1440 x 900 기준)
+        const isoPlotCoords = [
+            { x: 525, y: 365 }, { x: 630, y: 325 }, { x: 810, y: 325 }, { x: 915, y: 365 },
+            { x: 430, y: 435 }, { x: 555, y: 455 }, { x: 885, y: 455 }, { x: 1010, y: 435 },
+            { x: 515, y: 565 }, { x: 635, y: 635 }, { x: 810, y: 695 }, { x: 950, y: 565 }
+        ];
+        const selIdx = clamp(this.selectedPrincipalityPlot || 0, 0, 11);
+        this.selectedPrincipalityPlot = selIdx;
 
+        const plotsLayer = document.getElementById('kingdom-plots-layer');
+        if (plotsLayer) {
+            plotsLayer.innerHTML = isoPlotCoords.map((pos, idx) => {
+                const slot = pData.plots[idx];
+                const spec = slot ? PRINCIPALITY_BUILDINGS[slot.type] : null;
+                const isSel = idx === selIdx && this.kingdomDrawerMode === 'build';
                 return `
-                    <div data-mp-select-char="${ch.id}" class="rounded-2xl p-3 border-2 flex items-center justify-between gap-2.5 transition ${
-                        isRep
-                            ? 'border-[#E05A6D] bg-[#FFF5F6] shadow-xs'
-                            : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232] cursor-pointer' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-65')
-                    }">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="shrink-0">${getCharacterSvg(ch.id, chLv, 48)}</div>
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="font-jua text-sm sm:text-base text-[#4A2C16] truncate">${modName}</span>
-                                    <span class="px-2 py-0.2 rounded-full bg-[#FFE28A] text-[10px] font-black text-[#4A2C16]">Lv.${chLv}</span>
-                                    <span class="text-[10px] font-bold text-[#8C6A4E]">${ch.role}</span>
-                                </div>
-                                <div class="text-[11px] font-black text-[#5C3A21] mt-0.5">
-                                    체력 ${maxHp} · 공격력 ${atkMultPct}% · 이동속도 ${ch.speed}
-                                </div>
-                                <div class="text-[10px] font-bold text-[#7D5A44] truncate mt-0.5">
-                                    기본 [${ch.skills.basic}] · 궁극기 [${ch.skills.ult}]
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="shrink-0">
-                            ${isRep
-                                ? '<span class="px-2.5 py-1 rounded-xl bg-[#E05A6D] text-white font-jua text-xs">★ 대표 출전</span>'
-                                : (unlocked
-                                    ? `<button type="button" data-mp-rep-char-btn="${ch.id}" class="clean-btn rounded-xl px-3 py-1.5 font-jua text-xs">대표 선택</button>`
-                                    : `<span class="px-2 py-1 rounded-xl bg-[#E2D5C3] text-[10px] font-black text-[#6E503B]">${STORY_EXCLUSIVE_CHARS.has(ch.id) ? '스토리 영입' : '상점 뽑기'}</span>`
-                                )
-                            }
-                        </div>
+                    <div data-iso-plot="${idx}"
+                        style="left: ${pos.x}px; top: ${pos.y}px; z-index: ${Math.round(18 + pos.y * 0.03)}; transform: translate(-50%, -50%);"
+                        class="kingdom-plot-pin ${isSel ? 'selected' : ''} absolute cursor-pointer flex flex-col items-center">
+                        ${spec ? `
+                            ${this.getKingdomBuildingIsoSvg(slot.type, slot.level)}
+                            <span class="-mt-1.5 px-2 py-0.2 rounded-full bg-[#FFFDF9]/95 border border-[#7A5236] text-[10px] font-black text-[#4A2C16] shadow-2xs whitespace-nowrap">
+                                #${idx + 1} ${spec.name}
+                            </span>
+                        ` : `
+                            <svg width="102" height="62" viewBox="0 0 102 62" fill="none">
+                                <polygon points="51,6 96,31 51,56 6,31" fill="rgba(255, 253, 249, 0.86)" stroke="${isSel ? '#E05A6D' : '#8C6232'}" stroke-width="2.4" stroke-dasharray="6 4"/>
+                                <ellipse cx="51" cy="31" rx="26" ry="13" fill="#FFFDF9" stroke="#D8C7B0" stroke-width="1.6"/>
+                                <path d="M18 25V37M16 25V29M20 25V29" stroke="#8C6232" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M84 25V37M84 25C86 27 86 30 84 31" stroke="#8C6232" stroke-width="1.5" stroke-linecap="round"/>
+                                <text x="51" y="34.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#5C3A21">+ 부지 #${idx + 1}</text>
+                            </svg>
+                        `}
                     </div>
                 `;
             }).join('');
 
-            rosterCharsEl.querySelectorAll('[data-mp-rep-char-btn]').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+            plotsLayer.querySelectorAll('[data-iso-plot]').forEach(el => {
+                el.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const cid = btn.dataset.mpRepCharBtn;
-                    if (!progression.isCharUnlocked(cid)) return;
-                    this.p1Choice = cid;
-                    sfx.playDing();
-                    this.showToast(`대표 캐릭터를 [${CHARACTER_ROSTER[cid].name}](으)로 선택했습니다!`, '로비 및 전투에 즉시 반영됩니다');
-                    this.renderMyPageScreen();
-                });
-            });
-
-            rosterCharsEl.querySelectorAll('[data-mp-select-char]').forEach(card => {
-                card.addEventListener('click', () => {
-                    const cid = card.dataset.mpSelectChar;
-                    if (!progression.isCharUnlocked(cid)) {
-                        this.showToast('아직 영입하지 않은 캐릭터입니다!', STORY_EXCLUSIVE_CHARS.has(cid) ? '스토리 모험에서 영입할 수 있어요' : '상점 캐릭터 뽑기로 만나보세요');
-                        return;
-                    }
-                    if (this.p1Choice === cid) return;
-                    this.p1Choice = cid;
-                    sfx.playDing();
-                    this.showToast(`대표 캐릭터를 [${CHARACTER_ROSTER[cid].name}](으)로 선택했습니다!`, '');
-                    this.renderMyPageScreen();
+                    this.selectedPrincipalityPlot = Number(el.dataset.isoPlot);
+                    this.renderPrincipalityScreen();
+                    this.openKingdomDrawer('build');
                 });
             });
         }
 
-        // 보유 동료 펫 능력치 확인 & 동행 펫 선택 렌더링
-        const allPets = Object.values(PET_ROSTER);
-        const ownedPetCount = allPets.filter(p => progression.isPetUnlocked(p.id)).length;
-        const activePetId = d.p1Pet && progression.isPetUnlocked(d.p1Pet) ? d.p1Pet : null;
-        const petOwnedBadge = document.getElementById('mypage-pet-owned-badge');
-        const repPetLabel = document.getElementById('mypage-rep-pet-label');
-        if (petOwnedBadge) petOwnedBadge.textContent = `보유 ${ownedPetCount} / ${allPets.length}`;
-        if (repPetLabel) repPetLabel.textContent = `현재 동행 펫: ${activePetId ? PET_ROSTER[activePetId].name : '없음'}`;
-
-        const rosterPetsEl = document.getElementById('mypage-roster-pets');
-        if (rosterPetsEl) {
-            rosterPetsEl.innerHTML = allPets.map(pet => {
-                const unlocked = progression.isPetUnlocked(pet.id);
-                const isCompanion = activePetId === pet.id;
+        // 자유 조경 렌더링
+        const decosLayer = document.getElementById('kingdom-decos-layer');
+        if (decosLayer) {
+            const decos = pData.decorations || [];
+            decosLayer.innerHTML = decos.map(item => {
+                const spec = PRINCIPALITY_DECORATIONS[item.type];
+                if (!spec) return '';
+                const isSel = item.id === this.selectedPlacedDecoId;
                 return `
-                    <div data-mp-select-pet="${pet.id}" class="rounded-2xl p-3 border-2 flex flex-col justify-between gap-2 transition ${
-                        isCompanion
-                            ? 'border-[#5B73D6] bg-[#F4F7FF] shadow-xs'
-                            : (unlocked ? 'border-[#DEC7A8] bg-[#FAF3E8] hover:border-[#8C6232] cursor-pointer' : 'border-[#D5C6B4] bg-[#EFE7DC] opacity-65')
-                    }">
-                        <div class="flex items-center gap-2.5">
-                            <div class="shrink-0 bg-[#FFFDF9] border border-[#E2CEB4] rounded-xl p-1.5">${pet.svg}</div>
-                            <div class="min-w-0">
-                                <div class="font-jua text-sm text-[#4A2C16] truncate">${pet.name}</div>
-                                <div class="text-[10px] font-bold text-[#7D5A44] leading-snug mt-0.5">${pet.passiveText}</div>
-                            </div>
-                        </div>
-                        <div class="flex justify-end pt-1">
-                            ${isCompanion
-                                ? '<span class="px-2.5 py-1 rounded-xl bg-[#5B73D6] text-white font-jua text-xs">★ 동행 중</span>'
-                                : (unlocked
-                                    ? `<button type="button" data-mp-companion-pet-btn="${pet.id}" class="clean-btn rounded-xl px-3 py-1 font-jua text-xs">동행 선택</button>`
-                                    : '<span class="px-2 py-1 rounded-xl bg-[#E2D5C3] text-[10px] font-black text-[#6E503B]">미보유</span>'
-                                )
-                            }
-                        </div>
+                    <div data-placed-deco="${item.id}"
+                        style="left: ${item.x}%; top: ${item.y}%; z-index: ${spec.isGround ? 14 : Math.round(18 + item.y * 0.25)}; transform: translate(-50%, -50%);"
+                        class="absolute cursor-grab active:cursor-grabbing ${isSel ? 'ring-2 ring-[#E05A6D] bg-[#FFFDF9]/55 rounded-xl p-0.5 scale-110' : 'hover:scale-105'} transition-transform">
+                        ${spec.svg}
                     </div>
                 `;
             }).join('');
 
-            rosterPetsEl.querySelectorAll('[data-mp-companion-pet-btn]').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+            decosLayer.querySelectorAll('[data-placed-deco]').forEach(el => {
+                el.addEventListener('pointerdown', (e) => {
                     e.stopPropagation();
-                    const pid = btn.dataset.mpCompanionPetBtn;
-                    if (!progression.selectPet(pid)) return;
-                    sfx.playDing();
-                    this.showToast(`동행 펫을 [${PET_ROSTER[pid].name}](으)로 선택했습니다!`, PET_ROSTER[pid].passiveText);
-                    this.renderMyPageScreen();
-                });
-            });
-
-            rosterPetsEl.querySelectorAll('[data-mp-select-pet]').forEach(card => {
-                card.addEventListener('click', () => {
-                    const pid = card.dataset.mpSelectPet;
-                    if (!progression.isPetUnlocked(pid)) {
-                        this.showToast('아직 만나지 못한 동료 펫입니다!', '상점 펫 뽑기나 스토리에서 획득할 수 있어요');
+                    const decoId = el.dataset.placedDeco;
+                    if (this.kingdomDrawerMode === 'deco' && this.selectedDecoTool === 'demolish') {
+                        const res = progression.demolishPrincipalityDecoration(decoId);
+                        if (res.ok) {
+                            if (this.selectedPlacedDecoId === decoId) this.selectedPlacedDecoId = null;
+                            this.showToast(`[${res.name}] 철거 완료!`, `+${res.refund} G 회수`);
+                            this.renderPrincipalityScreen();
+                            this.openKingdomDrawer('deco');
+                        }
                         return;
                     }
-                    if (progression.data.p1Pet === pid) return;
-                    progression.selectPet(pid);
-                    sfx.playDing();
-                    this.showToast(`동행 펫을 [${PET_ROSTER[pid].name}](으)로 선택했습니다!`, '');
-                    this.renderMyPageScreen();
+                    this.selectedPlacedDecoId = decoId;
+                    this._draggingKingdomDecoId = decoId;
                 });
             });
         }
+
+        this.syncPrincipalityCitizens();
+        this.renderPrincipalityCitizensDOM(true);
     }
 
     syncPrincipalityCitizens() {
@@ -11527,11 +11731,11 @@ class MinimalBreadGame {
             }).join('');
 
             const lines = [
-                '오늘 공국 날씨가 정말 포근해!',
-                '갓 구운 브런치 향기가 가득해~',
-                '중앙 오븐 본관이 정말 멋져졌어!',
-                '광장 분수 물소리가 시원하다~',
-                '대공님 덕분에 공국이 평화로워!'
+                '오늘 브런치 왕국 날씨가 정말 포근해!',
+                '갓 구운 브런치 향기가 영지 가득해~',
+                '중앙 오븐 왕국성이 정말 웅장해졌어!',
+                '왕실 분수 물소리가 시원하다~',
+                '대공님 덕분에 왕국이 평화로워!'
             ];
             layer.querySelectorAll('[data-citizen-id]').forEach(el => {
                 el.addEventListener('click', (e) => {
@@ -12646,9 +12850,141 @@ class MinimalBreadGame {
                 return;
             }
             sfx.playDing();
-            this.showToast(`브런치 공국 조공 +${res.amount} G 수령!`, '공국이 번영할수록 조공이 늘어납니다');
+            this.showToast(`왕실 브런치 조공 +${res.amount} G 수령!`, '왕국이 번영할수록 조공이 늘어납니다');
             this.renderPrincipalityScreen();
         });
+
+        document.getElementById('kingdom-castle-node')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.openKingdomDrawer('castle');
+        });
+        document.getElementById('btn-kingdom-tab-castle')?.addEventListener('click', () => {
+            this.openKingdomDrawer('castle');
+        });
+        document.getElementById('btn-kingdom-tab-build')?.addEventListener('click', () => {
+            this.openKingdomDrawer('build');
+        });
+        document.getElementById('btn-kingdom-tab-deco')?.addEventListener('click', () => {
+            this.openKingdomDrawer('deco');
+        });
+        document.getElementById('btn-close-kingdom-drawer')?.addEventListener('click', () => {
+            this.kingdomDrawerMode = null;
+            document.getElementById('kingdom-floating-drawer')?.classList.add('hidden');
+            this.renderPrincipalityScreen();
+        });
+        document.getElementById('btn-kingdom-greet-all')?.addEventListener('click', () => {
+            const greets = [
+                '대공님 반갑습니다!',
+                '오늘도 힘차게 구워봐요!',
+                '브런치 왕국 만세~!',
+                '달콤한 하루 보내세요!'
+            ];
+            this.principalityCitizens.forEach((c, idx) => {
+                c.bubbleText = greets[idx % greets.length];
+                c.bubbleTimer = 3.2;
+                c.pauseTimer = 1.6;
+            });
+            sfx.playDing();
+            this.renderPrincipalityCitizensDOM(false);
+        });
+        document.getElementById('btn-kingdom-zoom-in')?.addEventListener('click', () => {
+            this.kingdomCam.scale = clamp(Number((this.kingdomCam.scale + 0.14).toFixed(2)), 0.52, 1.55);
+            this.applyKingdomCameraTransform();
+        });
+        document.getElementById('btn-kingdom-zoom-out')?.addEventListener('click', () => {
+            this.kingdomCam.scale = clamp(Number((this.kingdomCam.scale - 0.14).toFixed(2)), 0.52, 1.55);
+            this.applyKingdomCameraTransform();
+        });
+        document.getElementById('btn-kingdom-reset-cam')?.addEventListener('click', () => {
+            this.resetKingdomCamera();
+        });
+
+        const kingdomViewport = document.getElementById('kingdom-viewport');
+        const kingdomWorld = document.getElementById('kingdom-world');
+        if (kingdomViewport && kingdomWorld) {
+            let panning = false;
+            let panMoved = false;
+            let startX = 0;
+            let startY = 0;
+            let origX = 0;
+            let origY = 0;
+
+            kingdomViewport.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('[data-iso-plot]') || e.target.closest('#kingdom-castle-node') || e.target.closest('[data-placed-deco]') || e.target.closest('[data-citizen-id]')) {
+                    return;
+                }
+                panning = true;
+                panMoved = false;
+                startX = e.clientX;
+                startY = e.clientY;
+                origX = this.kingdomCam.x;
+                origY = this.kingdomCam.y;
+            });
+
+            kingdomViewport.addEventListener('pointermove', (e) => {
+                if (this._draggingKingdomDecoId && kingdomWorld) {
+                    const rect = kingdomWorld.getBoundingClientRect();
+                    if (rect.width && rect.height) {
+                        const xPct = clamp(((e.clientX - rect.left) / rect.width) * 100, 14, 86);
+                        const yPct = clamp(((e.clientY - rect.top) / rect.height) * 100, 22, 84);
+                        progression.movePrincipalityDecoration(this._draggingKingdomDecoId, xPct, yPct);
+                        const node = kingdomWorld.querySelector(`[data-placed-deco="${this._draggingKingdomDecoId}"]`);
+                        if (node) {
+                            node.style.left = `${xPct}%`;
+                            node.style.top = `${yPct}%`;
+                        }
+                    }
+                    return;
+                }
+                if (!panning) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.hypot(dx, dy) > 4) panMoved = true;
+                this.kingdomCam.x = clamp(origX + dx, -420, 420);
+                this.kingdomCam.y = clamp(origY + dy, -260, 260);
+                this.applyKingdomCameraTransform();
+            });
+
+            const endKingdomPointer = () => {
+                if (this._draggingKingdomDecoId) {
+                    this._draggingKingdomDecoId = null;
+                    this.renderPrincipalityScreen();
+                }
+                panning = false;
+            };
+            kingdomViewport.addEventListener('pointerup', endKingdomPointer);
+            kingdomViewport.addEventListener('pointerleave', endKingdomPointer);
+
+            kingdomViewport.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const delta = e.deltaY < 0 ? 0.08 : -0.08;
+                this.kingdomCam.scale = clamp(Number((this.kingdomCam.scale + delta).toFixed(2)), 0.52, 1.55);
+                this.applyKingdomCameraTransform();
+            }, { passive: false });
+
+            kingdomWorld.addEventListener('click', (e) => {
+                if (panMoved) return;
+                if (e.target.closest('[data-iso-plot]') || e.target.closest('#kingdom-castle-node') || e.target.closest('[data-placed-deco]') || e.target.closest('[data-citizen-id]')) {
+                    return;
+                }
+                if (this.kingdomDrawerMode === 'deco' && this.selectedDecoTool !== 'demolish') {
+                    const rect = kingdomWorld.getBoundingClientRect();
+                    const xPct = clamp(((e.clientX - rect.left) / rect.width) * 100, 14, 86);
+                    const yPct = clamp(((e.clientY - rect.top) / rect.height) * 100, 22, 84);
+                    const res = progression.placePrincipalityDecoration(this.selectedDecoTool, xPct, yPct);
+                    if (!res.ok) {
+                        if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
+                        else if (res.reason === 'limit') this.showToast('왕국 조경은 최대 40개까지 배치할 수 있습니다!', '');
+                        return;
+                    }
+                    this.selectedPlacedDecoId = res.item.id;
+                    sfx.playDing();
+                    this.showToast(`[${res.spec.name}] 왕국 영지에 배치 완료!`, '드래그로 위치를 옮길 수 있습니다');
+                    this.renderPrincipalityScreen();
+                    this.openKingdomDrawer('deco');
+                }
+            });
+        }
         document.getElementById('btn-start-match')?.addEventListener('click', () => {
             if (this.mode === 'multi') {
                 document.getElementById('multi-room-modal')?.classList.remove('hidden');
