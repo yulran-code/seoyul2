@@ -1122,8 +1122,8 @@
                     <span>← 로비로</span>
                 </button>
                 <div class="text-center">
-                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none">주방 도마 스토리 모험</h2>
-                    <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">1~3부(CH.1~12) 파쿠르와 보스 대결을 완주하고 동료들을 영입하세요!</p>
+                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none">주방 도마 월드맵</h2>
+                    <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">지도 위 챕터 노드를 눌러 파쿠르와 보스 대결을 떠나세요!</p>
                 </div>
                 <div class="flex items-center gap-1.5 bg-[#FFFDF9] border-2 border-[#E6C5CA] rounded-2xl px-3 py-1.5 shadow-2xs">
                     <span class="text-xs font-black text-[#8C3B4A]">진행도</span>
@@ -1131,11 +1131,12 @@
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto my-3 pr-1">
-                <div class="max-w-5xl mx-auto space-y-4">
-                    <div class="rounded-3xl bg-gradient-to-r from-[#FFFDF9] via-[#FFF6F8] to-[#FFF8EB] border-2.5 border-[#E6C5CA] p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
-                        <div class="flex items-center gap-4 min-w-0">
-                            <div class="w-20 h-20 rounded-2xl bg-[#FFFDF9] border-2 border-[#E6C5CA] flex flex-col items-center justify-center shrink-0 p-1">
+            <div class="flex-1 overflow-y-auto my-2.5 pr-1">
+                <div class="max-w-5xl mx-auto space-y-3">
+                    <!-- 월드맵 상단 선택 챕터 상세 카드 -->
+                    <div class="rounded-3xl bg-gradient-to-r from-[#FFFDF9] via-[#FFF6F8] to-[#FFF8EB] border-2.5 border-[#E6C5CA] p-3.5 sm:p-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-[#FFFDF9] border-2 border-[#E6C5CA] flex flex-col items-center justify-center shrink-0 p-1">
                                 <div id="story-detail-enemy-art"></div>
                             </div>
                             <div class="min-w-0 space-y-1">
@@ -1144,7 +1145,7 @@
                                     <span id="story-detail-location" class="text-xs font-black text-[#8C6A4E]">장소: 햇살 비치는 원목 도마</span>
                                 </div>
                                 <h3 id="story-detail-title" class="font-jua text-lg sm:text-2xl text-[#4A2C16] truncate">도마 위의 눈뜸</h3>
-                                <p id="story-detail-synopsis" class="text-xs font-bold text-[#6E503B] leading-relaxed"></p>
+                                <p id="story-detail-synopsis" class="text-xs font-bold text-[#6E503B] leading-relaxed line-clamp-2"></p>
                                 <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] font-black">
                                     <span id="story-detail-enemy-name" class="px-2 py-0.5 rounded-lg bg-[#FDE4E8] text-[#B83B4D]">Lv.1 보스</span>
                                     <span id="story-detail-reward" class="px-2 py-0.5 rounded-lg bg-[#FFF6D6] text-[#7A5218]">보상</span>
@@ -1156,7 +1157,26 @@
                         </button>
                     </div>
 
-                    <div id="story-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                    <!-- 뷰 전환 & 지역 필터 바 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" data-story-part-tab="all" class="story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#7A5236] bg-[#FFE28A] font-jua text-xs text-[#4A2C16] cursor-pointer">1부 · 전체 월드맵</button>
+                            <button type="button" data-story-part-tab="part1" class="story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#DEC7A8] bg-[#FFFDF9] font-jua text-xs text-[#5C3A21] cursor-pointer">아침 (CH.1~6)</button>
+                            <button type="button" data-story-part-tab="part2" class="story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#DEC7A8] bg-[#FFFDF9] font-jua text-xs text-[#5C3A21] cursor-pointer">점심 (CH.7~9)</button>
+                            <button type="button" data-story-part-tab="part3" class="story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#DEC7A8] bg-[#FFFDF9] font-jua text-xs text-[#5C3A21] cursor-pointer">저녁 (CH.10~12)</button>
+                            <button type="button" data-story-part-tab="night" class="story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#C5CEE8] bg-[#EEF2FF] font-jua text-xs text-[#3730A3] cursor-pointer">🌙 2부 · 야식의 역습 (CH.1~20)</button>
+                        </div>
+                        <span class="text-[11px] font-black text-[#8C6A4E]">1부와 2부 챕터는 각각 CH.1부터 시작합니다</span>
+                    </div>
+
+                    <!-- 인터랙티브 월드맵 보드 -->
+                    <div id="story-worldmap-board" class="relative w-full h-[380px] sm:h-[440px] rounded-3xl border-3 border-[#8C6232] shadow-md overflow-hidden bg-gradient-to-b from-[#FFF5DF] via-[#EBF5D0] to-[#F3E2C7]"></div>
+
+                    <!-- 목록 보기도 함께 유지 -->
+                    <details class="rounded-2xl bg-[#FFFDF9]/90 border-2 border-[#DEC7A8] p-2.5">
+                        <summary class="cursor-pointer font-jua text-sm text-[#5C3A21] select-none px-1">챕터 목록으로 보기 (펼치기/접기)</summary>
+                        <div id="story-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-2.5"></div>
+                    </details>
                 </div>
             </div>
         </div>
@@ -2018,6 +2038,140 @@
             </div>
         </div>
 
+        <!-- 랭크전 전용 로비 화면 (#ranked-lobby-screen) -->
+        <div id="ranked-lobby-screen" class="hidden absolute inset-0 bg-gradient-to-b from-[#FFF5E2] via-[#F7E3C6] to-[#E6C79C] flex flex-col justify-between p-3 sm:p-5 z-30 overflow-hidden select-none">
+            <!-- 브런치 카페 · 도마 · 크루아상 배경 장식 -->
+            <svg viewBox="0 0 1440 900" class="absolute inset-0 w-full h-full pointer-events-none opacity-45" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <radialGradient id="rlSunGlow" cx="50%" cy="18%" r="55%">
+                        <stop offset="0%" stop-color="#FFE699" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="#FFF5E2" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <rect width="1440" height="900" fill="url(#rlSunGlow)"/>
+                <circle cx="190" cy="140" r="120" fill="#FFD1DC" opacity="0.35"/>
+                <circle cx="1260" cy="210" r="150" fill="#FDE68A" opacity="0.45"/>
+                <path d="M0 730 Q360 660 720 715 T1440 695 L1440 900 L0 900 Z" fill="#DDA972" opacity="0.42"/>
+                <path d="M0 770 Q420 725 840 765 T1440 745 L1440 900 L0 900 Z" fill="#C99663" opacity="0.35"/>
+                <g stroke="#B88652" stroke-width="2" opacity="0.22">
+                    <line x1="0" y1="120" x2="1440" y2="120"/>
+                    <line x1="0" y1="240" x2="1440" y2="240"/>
+                    <line x1="0" y1="360" x2="1440" y2="360"/>
+                    <line x1="0" y1="480" x2="1440" y2="480"/>
+                    <line x1="0" y1="600" x2="1440" y2="600"/>
+                </g>
+            </svg>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button id="btn-ranked-lobby-back" type="button" class="px-3.5 py-2 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2.5 border-[#6E4726] shadow-[0_3px_0_#6E4726] font-jua text-xs sm:text-sm text-[#3B2314] flex items-center gap-1.5 cursor-pointer">
+                    <span>← 로비로</span>
+                </button>
+
+                <div class="text-center bg-[#FFFDF9]/95 border-2.5 border-[#6E4726] rounded-3xl px-5 py-1.5 shadow-[0_4px_0_#6E4726]">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#7A5236] text-[10px] font-black text-[#4A2C16]">
+                        <span>GRAND OVEN COLOSSEUM</span>
+                    </div>
+                    <h2 class="font-jua text-xl sm:text-3xl text-[#3B2314] leading-tight mt-0.5">브런치 랭크전 로비</h2>
+                </div>
+
+                <button id="btn-ranked-lobby-match" type="button" class="clean-btn rounded-2xl px-4 py-2 font-jua text-xs sm:text-base flex items-center gap-1.5">
+                    <span>매칭 시작 ▶</span>
+                </button>
+            </div>
+
+            <div class="relative z-10 flex-1 overflow-y-auto my-3 pr-1">
+                <div class="max-w-5xl mx-auto space-y-3.5">
+                    <!-- 일반 로비 스타일 중앙 쇼케이스 + 좌우 스토리/등급 카드 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-center">
+                        <div class="rounded-3xl bg-[#FFFDF9] border-3 border-[#6E4726] p-4 shadow-[0_6px_0_rgba(110,71,38,0.22)] space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#FDE4E8] border border-[#C83750] text-[10px] font-black text-[#9E1B34]">RANKED LORE</span>
+                                <span class="text-[10px] font-black text-[#6E4726]">4대 레이드 보스</span>
+                            </div>
+                            <h3 class="font-jua text-base sm:text-lg text-[#2F1B0E]">“최후의 만찬을 탐하는 거대 요리들을 막아라!”</h3>
+                            <p class="text-xs font-bold text-[#4E3422] leading-relaxed">
+                                AI 동료 2명과 3인 파티를 꾸려 턴제 보스 레이드에 도전하고, RP를 쌓아 <strong class="text-[#9E1B34]">식빵</strong>에서 <strong class="text-[#92400E]">황금 오븐</strong>까지 올라보세요.
+                            </p>
+                            <div id="ranked-lobby-party-preview" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+                        </div>
+
+                        <!-- 중앙 선택 캐릭터 & 펫 쇼케이스 (일반 로비 구도) -->
+                        <div class="flex flex-col items-center justify-center py-1 gap-2">
+                            <div class="inline-flex items-center gap-2 bg-[#FFFDF9]/95 border-2 border-[#6E4726] rounded-full px-3.5 py-1 shadow-xs">
+                                <span id="ranked-lobby-hero-lv" class="px-2 py-0.5 rounded-full bg-[#FFE28A] text-[11px] font-black text-[#4A2C16]">Lv.1</span>
+                                <span id="ranked-lobby-hero-name" class="font-jua text-sm sm:text-base text-[#9E1B34]">갓 구운 식빵이</span>
+                            </div>
+                            <div class="relative flex flex-col items-center">
+                                <div class="relative flex items-center justify-center">
+                                    <div id="ranked-lobby-hero-art" class="hero-float z-10"></div>
+                                    <div id="ranked-lobby-hero-pet" class="hidden pet-float absolute -right-12 top-1/2 -translate-y-1/2 bg-[#FFFDF9] border-2 border-[#C9AE8E] rounded-2xl p-1.5 shadow-xs z-10"></div>
+                                </div>
+                                <div class="w-52 sm:w-60 -mt-2 pointer-events-none">
+                                    <svg viewBox="0 0 320 48" class="w-full h-auto">
+                                        <rect x="24" y="10" width="256" height="22" rx="5" fill="#C99663" stroke="#5C3A21" stroke-width="3"/>
+                                        <rect x="24" y="29" width="256" height="8" rx="4" fill="#9E6E3E" stroke="#5C3A21" stroke-width="3"/>
+                                        <rect x="278" y="17" width="24" height="10" rx="4" fill="#C99663" stroke="#5C3A21" stroke-width="3"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div id="ranked-lobby-char-picker" class="w-full max-w-md bg-[#FFFDF9]/95 border-2 border-[#6E4726] rounded-2xl p-2 shadow-xs flex flex-wrap items-center justify-center gap-1.5"></div>
+                        </div>
+
+                        <div class="rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FFF8E6] to-[#FFE7B3] border-3 border-[#6E4726] p-4 shadow-[0_6px_0_rgba(110,71,38,0.22)] flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-[10px] font-black text-[#6E4726]">내 현재 랭크 등급</div>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span id="ranked-lobby-tier-name" class="font-jua text-2xl text-[#2F1B0E]">식빵</span>
+                                        <span id="ranked-lobby-rp-text" class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#6E4726] font-jua text-xs text-[#3B2314]">0 RP</span>
+                                    </div>
+                                    <div id="ranked-lobby-shield-text" class="text-[11px] font-black text-[#265E1B] mt-1">강등 보호 1회 보유</div>
+                                </div>
+                                <div id="ranked-lobby-tier-medal" class="shrink-0"></div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-[10px] font-black text-[#5C3A21]">
+                                    <span id="ranked-lobby-progress-label">다음 등급까지</span>
+                                    <span id="ranked-lobby-progress-pct">0%</span>
+                                </div>
+                                <div class="w-full h-3 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#7A5236]">
+                                    <div id="ranked-lobby-progress-bar" class="h-full bg-gradient-to-r from-[#E05A6D] to-[#F7B731] transition-all duration-300" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-1">
+                                <button id="btn-ranked-open-leaderboard" type="button" class="px-3 py-2 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2 border-[#6E4726] shadow-[0_3px_0_#6E4726] font-jua text-xs sm:text-sm text-[#3B2314] cursor-pointer inline-flex items-center justify-center gap-1.5">
+                                    <span id="ranked-lobby-trophy-btn-svg" class="inline-flex"></span>
+                                    <span>랭킹</span>
+                                </button>
+                                <button id="btn-ranked-open-tiers" type="button" class="px-3 py-2 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2 border-[#6E4726] shadow-[0_3px_0_#6E4726] font-jua text-xs sm:text-sm text-[#3B2314] cursor-pointer inline-flex items-center justify-center gap-1.5">
+                                    <span>🎖️</span>
+                                    <span>등급</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 랭킹 & 등급 모달 오버레이 (#ranked-lobby-info-modal) -->
+            <div id="ranked-lobby-info-modal" class="hidden fixed inset-0 bg-[#2C1A10]/65 backdrop-blur-xs flex items-center justify-center p-4 z-40 select-none">
+                <div class="bg-[#FFFDF9] border-3 border-[#6E4726] rounded-3xl p-4 sm:p-5 max-w-2xl w-full max-h-[82vh] shadow-2xl flex flex-col gap-3 ranked-reveal-pop">
+                    <div class="flex items-center justify-between gap-2 border-b-2 border-[#E5D3BC] pb-2 shrink-0">
+                        <div class="flex items-center gap-2">
+                            <span id="ranked-info-modal-trophy" class="inline-flex"></span>
+                            <h3 id="ranked-info-modal-title" class="font-jua text-lg sm:text-xl text-[#2F1B0E]">RP 기준 랭크 순위표</h3>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button id="btn-ranked-lobby-refresh" type="button" class="px-2.5 py-1 rounded-xl bg-[#FAF3E8] hover:bg-[#FFE28A] border-2 border-[#7A5236] text-[11px] font-black text-[#3B2314] cursor-pointer">새로고침 ↻</button>
+                            <button id="btn-ranked-info-close" type="button" class="px-3 py-1 rounded-xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#7A5236] text-xs font-black text-[#3B2314] cursor-pointer">닫기</button>
+                        </div>
+                    </div>
+                    <div id="ranked-lobby-leaderboard" class="hidden flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+                    <div id="ranked-lobby-tier-list" class="hidden flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
+                </div>
+            </div>
+        </div>
+
         <!-- 전투 중 HUD (#battle-hud) -->
         <div id="battle-hud" class="hidden absolute inset-x-0 top-0 p-2.5 sm:p-4 z-20 pointer-events-none select-none space-y-2">
             <audio id="butter-laser-sfx-audio" src="MP_Hot Sizzling (mp3cut.net).mp3" preload="auto"></audio>
@@ -2573,7 +2727,7 @@
                     </div>
                     <div class="flex items-center justify-center gap-2">
                         <button id="btn-ranked-result-rematch" type="button" class="clean-btn flex-1 rounded-2xl py-2.5 font-jua text-sm">다시 매칭 ↻</button>
-                        <button id="btn-ranked-result-lobby" type="button" class="px-4 py-2.5 rounded-2xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#8C6232] font-jua text-sm text-[#4A2C16] cursor-pointer">로비로</button>
+                    <button id="btn-ranked-result-lobby" type="button" class="px-4 py-2.5 rounded-2xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#8C6232] font-jua text-sm text-[#4A2C16] cursor-pointer">랭크 로비</button>
                     </div>
                 </div>
             </div>
@@ -3496,6 +3650,18 @@ const ACCOUNT_TITLES = [
     { minLv: 50, title: '전설의 식탁 지배자' }
 ];
 
+// 랭크전 등급 테이블 (기획안 기준 0~700+ RP)
+const RANKED_TIERS = [
+    { id: 'bread', name: '식빵', sub: '입문', minRp: 0, maxRp: 99, badgeBg: 'bg-[#FAF3E8]', badgeText: 'text-[#6E4726]', border: '#B89674' },
+    { id: 'toasted_bread', name: '구운 식빵', sub: '초급', minRp: 100, maxRp: 199, badgeBg: 'bg-[#FEF3C7]', badgeText: 'text-[#92400E]', border: '#D97706' },
+    { id: 'jam_bread', name: '잼 바른 식빵', sub: '중급', minRp: 200, maxRp: 299, badgeBg: 'bg-[#FDE4E8]', badgeText: 'text-[#B83B4D]', border: '#E05A6D' },
+    { id: 'butter_toast', name: '버터 토스트', sub: '중상급', minRp: 300, maxRp: 399, badgeBg: 'bg-[#FFF6D6]', badgeText: 'text-[#8C6218]', border: '#EAB308' },
+    { id: 'honey_toast', name: '허니 토스트', sub: '상급', minRp: 400, maxRp: 499, badgeBg: 'bg-[#FFEDD5]', badgeText: 'text-[#C2410C]', border: '#F97316' },
+    { id: 'sandwich', name: '샌드위치', sub: '정예', minRp: 500, maxRp: 599, badgeBg: 'bg-[#E6ECFC]', badgeText: 'text-[#3F53AD]', border: '#5B73D6' },
+    { id: 'brunch_master', name: '브런치 마스터', sub: '마스터', minRp: 600, maxRp: 699, badgeBg: 'bg-[#EDE9FE]', badgeText: 'text-[#5B21B6]', border: '#7C3AED' },
+    { id: 'golden_oven', name: '황금 오븐', sub: '그랜드마스터', minRp: 700, maxRp: 99999, badgeBg: 'bg-[#FEF08A]', badgeText: 'text-[#78350F]', border: '#D97706' }
+];
+
 const CHAR_MODIFIERS = {
     bread: [
         '갓 구운', '노릇노릇한', '달콤한 딸기잼', '버터 풍미 가득한', '바삭한 겉바속촉',
@@ -4127,6 +4293,259 @@ function getEvolutionMilestoneText(charId, newLv) {
         }
     };
     return (map[charId] && map[charId][newLv]) || '';
+}
+
+// ============================================================================
+// 2부 · 야식의 역습 전용 캐릭터 & 펫 정의 (현재 캐릭터/펫 선택 창 미등록 상태)
+// - 캐릭터: 치킨(chicken), 피자(pizza)
+// - 펫: 치킨무(radish), 콜라 사이다 형제(cola_cider)
+// ============================================================================
+const NIGHT_SNACK_MODIFIERS = {
+    chicken: [
+        '바삭한', '노릇노릇', '양념 가득', '갈릭 허니', '매콤 바삭',
+        '황금 올리브', '특제 크리스피', '심야 배달', '전설의 치킨왕', '초월한 절대치킨'
+    ],
+    pizza: [
+        '갓 구운', '따끈따끈', '치즈 듬뿍', '페퍼로니', '콤비네이션',
+        '화덕 숙성', '황금 크러스트', '심야 마스터', '전설의 피자왕', '초월한 절대피자'
+    ],
+    tteokbokki: [
+        '말랑한', '매콤달콤', '치즈 얹은', '국물 자작한', '불맛 가득한',
+        '학교앞 원조', '특제 고추장', '심야 분식왕', '전설의 떡볶이', '초월한 절대분식'
+    ]
+};
+
+const NIGHT_SNACK_CHARS = {
+    chicken: {
+        id: 'chicken',
+        name: '치킨',
+        role: '파워·바삭',
+        speed: 355,
+        w: 54,
+        h: 54,
+        skills: {
+            basic: '크리스피 윙',
+            sp1: '양념 소스 폭격',
+            sp2: '허니 갈릭 돌진',
+            ult: '황금 후라이드 토네이도'
+        },
+        desc: [
+            '기본 [Z / M]: 바삭한 튀김옷 조각을 날려 전방의 적을 타격',
+            '특수1 [X / ,]: 매콤달콤한 양념 소스탄을 발사해 슬로우 부여',
+            '특수2 [C / .]: 고소한 갈릭 허니 열기를 두르고 전방 고속 돌진',
+            '궁극기 [V / /]: 황금빛 후라이드 회오리로 상대를 휩쓸어 강타'
+        ],
+        svg: `<svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <rect x="26" y="42" width="12" height="11" rx="4" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2.6"/>
+            <circle cx="28" cy="52" r="4" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2.2"/>
+            <circle cx="36" cy="52" r="4" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2.2"/>
+            <path d="M16 32C16 18 22 12 32 12C42 12 48 18 48 32C48 41 42 46 32 46C22 46 16 41 16 32Z" fill="#E6983E" stroke="#5A3B28" stroke-width="2.8"/>
+            <path d="M21 20C24 16 29 15 34 16" stroke="#FFE082" stroke-width="2.8" stroke-linecap="round"/>
+            <rect x="19" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <rect x="40" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <circle cx="26" cy="31" r="2.3" fill="#4A2E1B"/>
+            <circle cx="38" cy="31" r="2.3" fill="#4A2E1B"/>
+            <circle cx="25.3" cy="30.2" r="0.85" fill="#FFFFFF"/>
+            <circle cx="37.3" cy="30.2" r="0.85" fill="#FFFFFF"/>
+            <path d="M29.5 36Q32 38.5 34.5 36" stroke="#4A2E1B" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>`
+    },
+    pizza: {
+        id: 'pizza',
+        name: '피자',
+        role: '밸런스·화덕',
+        speed: 345,
+        w: 54,
+        h: 54,
+        skills: {
+            basic: '페퍼로니 샷',
+            sp1: '쭉쭉 치즈 스트링',
+            sp2: '화덕 불꽃 유성',
+            ult: '슈퍼 콤비네이션 오븐'
+        },
+        desc: [
+            '기본 [Z / M]: 바삭한 페퍼로니 슬라이스를 고속으로 발사',
+            '특수1 [X / ,]: 늘어난 치즈로 적을 묶어 이동속도를 크게 저하',
+            '특수2 [C / .]: 뜨거운 화덕의 불꽃 유성을 적 위치에 3연발 투하',
+            '궁극기 [V / /]: 거대한 화덕 피자판으로 덮쳐 녹아내리는 치즈 폭발'
+        ],
+        svg: `<svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <path d="M12 18C12 13 21 10 32 10C43 10 52 13 52 18L32 54L12 18Z" fill="#FFCE45" stroke="#5A3B28" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M11 18C15 12 23 10 32 10C41 10 49 12 53 18" stroke="#D9863B" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="24" cy="23" r="4" fill="#D94336" stroke="#7A1C14" stroke-width="1.4"/>
+            <circle cx="40" cy="23" r="4" fill="#D94336" stroke="#7A1C14" stroke-width="1.4"/>
+            <circle cx="32" cy="40" r="3.6" fill="#D94336" stroke="#7A1C14" stroke-width="1.4"/>
+            <rect x="20" y="31" width="4.8" height="2.8" rx="1.4" fill="#FF9AA2" opacity="0.72"/>
+            <rect x="39.2" y="31" width="4.8" height="2.8" rx="1.4" fill="#FF9AA2" opacity="0.72"/>
+            <circle cx="27" cy="29" r="2.2" fill="#4A2E1B"/>
+            <circle cx="37" cy="29" r="2.2" fill="#4A2E1B"/>
+            <circle cx="26.3" cy="28.3" r="0.8" fill="#FFFFFF"/>
+            <circle cx="36.3" cy="28.3" r="0.8" fill="#FFFFFF"/>
+            <path d="M29.8 33Q32 35.3 34.2 33" stroke="#4A2E1B" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+    },
+    tteokbokki: {
+        id: 'tteokbokki',
+        name: '떡볶이',
+        role: '연타·화상',
+        speed: 350,
+        w: 54,
+        h: 54,
+        skills: {
+            basic: '쫀득 가래떡 샷',
+            sp1: '매콤 국물 스플래시',
+            sp2: '어묵꼬치 회오리',
+            ult: '용암 치즈 떡볶이 냄비'
+        },
+        desc: [
+            '기본 [Z / M]: 탱글한 가래떡 탄환을 연속으로 날려 견제',
+            '특수1 [X / ,]: 붉은 고추장 국물을 뿌려 화상 피해와 슬로우 부여',
+            '특수2 [C / .]: 회전하는 어묵꼬치로 전방의 적을 다단 히트',
+            '궁극기 [V / /]: 보글거리는 치즈 떡볶이 냄비로 덮쳐 광역 폭발'
+        ],
+        svg: `<svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <rect x="13" y="15" width="38" height="36" rx="10" fill="#E63946" stroke="#5A2218" stroke-width="2.8"/>
+            <path d="M15 21C19 16 25 24 32 18C39 12 45 22 49 18V25C44 28 38 23 32 27C26 31 20 25 15 28V21Z" fill="#FFE066" stroke="#8C4A12" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="19" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <rect x="40" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <circle cx="26" cy="32" r="2.2" fill="#3B1812"/>
+            <circle cx="38" cy="32" r="2.2" fill="#3B1812"/>
+            <circle cx="25.3" cy="31.2" r="0.8" fill="#FFFFFF"/>
+            <circle cx="37.3" cy="31.2" r="0.8" fill="#FFFFFF"/>
+            <path d="M29.5 37Q32 39.5 34.5 37" stroke="#3B1812" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>`
+    }
+};
+
+const NIGHT_SNACK_PETS = {
+    radish: {
+        id: 'radish',
+        name: '치킨무',
+        cost: 150,
+        passiveText: '피해 경감 +8% · 상큼한 무즙 체력 회복 지원',
+        svg: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="7" y="7" width="18" height="18" rx="4" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2.2"/>
+            <rect x="9" y="9" width="14" height="14" rx="2.5" fill="#F4FBF4"/>
+            <path d="M10 11H16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="13" cy="17" r="1.5" fill="#4A2E1B"/>
+            <circle cx="19" cy="17" r="1.5" fill="#4A2E1B"/>
+            <path d="M14.5 20Q16 21.5 17.5 20" stroke="#4A2E1B" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`
+    },
+    cola_cider: {
+        id: 'cola_cider',
+        name: '콜라 사이다 형제',
+        cost: 150,
+        passiveText: '공격력 +7% · 탄산 버블 2연발 지원',
+        svg: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="10" width="11" height="17" rx="3" fill="#4A251B" stroke="#2B120B" stroke-width="2"/>
+            <rect x="5" y="15" width="9" height="4" fill="#E63946"/>
+            <rect x="7" y="6" width="5" height="4" rx="1" fill="#E63946" stroke="#2B120B" stroke-width="1.6"/>
+            <rect x="17" y="10" width="11" height="17" rx="3" fill="#9EE6C8" stroke="#2B5948" stroke-width="2"/>
+            <rect x="18" y="15" width="9" height="4" fill="#FFFFFF"/>
+            <rect x="20" y="6" width="5" height="4" rx="1" fill="#2EC4B6" stroke="#2B5948" stroke-width="1.6"/>
+            <circle cx="7.8" cy="21" r="1.1" fill="#FFFDF9"/>
+            <circle cx="11.2" cy="21" r="1.1" fill="#FFFDF9"/>
+            <circle cx="20.8" cy="21" r="1.1" fill="#2B5948"/>
+            <circle cx="24.2" cy="21" r="1.1" fill="#2B5948"/>
+        </svg>`
+    },
+    sundae: {
+        id: 'sundae',
+        name: '순대',
+        cost: 150,
+        passiveText: '최대 체력 +6% · 쫄깃한 분식 보호막 지원',
+        svg: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="5" y="11" width="22" height="11" rx="5.5" fill="#4A2C2A" stroke="#2B1514" stroke-width="2.2"/>
+            <circle cx="11" cy="16.5" r="1.5" fill="#E6CCB2"/>
+            <circle cx="16" cy="15" r="1.6" fill="#E6CCB2"/>
+            <circle cx="21" cy="17" r="1.4" fill="#E6CCB2"/>
+            <circle cx="12" cy="15.5" r="1.2" fill="#3B1812"/>
+            <circle cx="20" cy="15.5" r="1.2" fill="#3B1812"/>
+        </svg>`
+    }
+};
+
+function getNightSnackCharSvg(charId, level = 1, size = 36) {
+    const lv = clamp(level || 1, 1, MAX_CHAR_LEVEL);
+    const auraSvg = lv >= 8 ? `
+        <rect x="10" y="12" width="44" height="44" rx="12" fill="#FFE28A" opacity="0.35"/>
+        <path d="M8 15L9.5 18.5L13 20L9.5 21.5L8 25L6.5 21.5L3 20L6.5 18.5Z" fill="#F7B731"/>
+        <path d="M56 17L57.2 19.8L60 21L57.2 22.2L56 25L54.8 22.2L52 21L54.8 19.8Z" fill="#F7B731"/>
+    ` : '';
+    const renderCrown = (yTop) => {
+        if (lv < 5) return '';
+        const gemColor = lv >= 8 ? '#5CE1E6' : '#EC4863';
+        return `
+            <path d="M23 ${yTop + 6}L21 ${yTop + 1}L28 ${yTop + 4}L32 ${yTop - 1}L36 ${yTop + 4}L43 ${yTop + 1}L41 ${yTop + 6}Z" fill="#F7B731" stroke="#5A3B28" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="30.5" y="${yTop + 2.5}" width="3" height="2.8" rx="0.8" fill="${gemColor}"/>
+        `;
+    };
+
+    if (charId === 'chicken') {
+        const coat = lv >= 5 ? '#C9751F' : (lv >= 3 ? '#D94336' : '#E6983E');
+        const glazeSvg = lv >= 3 ? `<path d="M19 20C24 14 40 14 45 20C42 25 38 22 35 25C32 28 28 22 25 25C22 27 20 23 19 20Z" fill="#EC4863" opacity="0.85"/>` : '';
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+            ${auraSvg}
+            ${renderCrown(6)}
+            <rect x="26" y="42" width="12" height="11" rx="4" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2.6"/>
+            <circle cx="28" cy="52" r="4" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2.2"/>
+            <circle cx="36" cy="52" r="4" fill="#FFFDF9" stroke="#5A3B28" stroke-width="2.2"/>
+            <path d="M16 32C16 18 22 12 32 12C42 12 48 18 48 32C48 41 42 46 32 46C22 46 16 41 16 32Z" fill="${coat}" stroke="#5A3B28" stroke-width="2.8"/>
+            ${glazeSvg}
+            <rect x="19" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <rect x="40" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <circle cx="26" cy="31" r="2.3" fill="#4A2E1B"/>
+            <circle cx="38" cy="31" r="2.3" fill="#4A2E1B"/>
+            <circle cx="25.3" cy="30.2" r="0.85" fill="#FFFFFF"/>
+            <circle cx="37.3" cy="30.2" r="0.85" fill="#FFFFFF"/>
+            <path d="M29.5 36Q32 38.5 34.5 36" stroke="#4A2E1B" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    if (charId === 'tteokbokki') {
+        const sauce = lv >= 5 ? '#B81D2B' : (lv >= 3 ? '#D62839' : '#E63946');
+        const cheeseSvg = lv >= 3
+            ? `<path d="M14 21C19 15 26 24 32 18C38 12 45 22 50 18V27C44 30 38 24 32 29C26 33 20 26 14 30V21Z" fill="#FFE066" stroke="#8C4A12" stroke-width="1.8" stroke-linejoin="round"/>`
+            : '';
+        const fishcakeSvg = lv >= 2
+            ? `<rect x="43" y="10" width="9" height="14" rx="3" transform="rotate(18 43 10)" fill="#F3D5B5" stroke="#5A3B28" stroke-width="2"/>`
+            : '';
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+            ${auraSvg}
+            ${renderCrown(5)}
+            ${fishcakeSvg}
+            <rect x="13" y="15" width="38" height="36" rx="10" fill="${sauce}" stroke="#5A2218" stroke-width="2.8"/>
+            ${cheeseSvg}
+            <rect x="19" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <rect x="40" y="34" width="5" height="3" rx="1.5" fill="#FF9AA2" opacity="0.72"/>
+            <circle cx="26" cy="32" r="2.2" fill="#3B1812"/>
+            <circle cx="38" cy="32" r="2.2" fill="#3B1812"/>
+            <circle cx="25.3" cy="31.2" r="0.8" fill="#FFFFFF"/>
+            <circle cx="37.3" cy="31.2" r="0.8" fill="#FFFFFF"/>
+            <path d="M29.5 37Q32 39.5 34.5 37" stroke="#3B1812" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // pizza
+    const crust = lv >= 5 ? '#C46F23' : '#D9863B';
+    const cheese = lv >= 3 ? '#FFD95A' : '#FFCE45';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+        ${auraSvg}
+        ${renderCrown(4)}
+        <path d="M12 18C12 13 21 10 32 10C43 10 52 13 52 18L32 54L12 18Z" fill="${cheese}" stroke="#5A3B28" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M11 18C15 12 23 10 32 10C41 10 49 12 53 18" stroke="${crust}" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="24" cy="23" r="4" fill="#D94336" stroke="#7A1C14" stroke-width="1.4"/>
+        <circle cx="40" cy="23" r="4" fill="#D94336" stroke="#7A1C14" stroke-width="1.4"/>
+        <circle cx="32" cy="40" r="3.6" fill="#D94336" stroke="#7A1C14" stroke-width="1.4"/>
+        <rect x="20" y="31" width="4.8" height="2.8" rx="1.4" fill="#FF9AA2" opacity="0.72"/>
+        <rect x="39.2" y="31" width="4.8" height="2.8" rx="1.4" fill="#FF9AA2" opacity="0.72"/>
+        <circle cx="27" cy="29" r="2.2" fill="#4A2E1B"/>
+        <circle cx="37" cy="29" r="2.2" fill="#4A2E1B"/>
+        <circle cx="26.3" cy="28.3" r="0.8" fill="#FFFFFF"/>
+        <circle cx="36.3" cy="28.3" r="0.8" fill="#FFFFFF"/>
+        <path d="M29.8 33Q32 35.3 34.2 33" stroke="#4A2E1B" stroke-width="2" stroke-linecap="round"/>
+    </svg>`;
 }
 
 const PET_ROSTER = {
@@ -5249,7 +5668,95 @@ class ProgressionManager {
                 lastTributeAt: 0
             },
             quests: this.getDefaultQuestState(),
-            rankedItems: {}
+            rankedItems: {},
+            rankedRp: 0,
+            rankedDemotionShield: 1 // 등급 진입 직후 1회 강등 보호 구간
+        };
+    }
+
+    getRankedTier(rp = null) {
+        const score = Math.max(0, Math.floor(Number(rp ?? this.data.rankedRp ?? 0)));
+        for (let i = RANKED_TIERS.length - 1; i >= 0; i--) {
+            if (score >= RANKED_TIERS[i].minRp) {
+                return { ...RANKED_TIERS[i], index: i, rp: score };
+            }
+        }
+        return { ...RANKED_TIERS[0], index: 0, rp: score };
+    }
+
+    // 랭크전 결과 반영: 승리 +25~40 RP(남은 턴·노다운 보너스), 패배 -10 RP(강등 보호 구간 적용)
+    applyRankedMatchResult(victory, opts = {}) {
+        const prevRp = Math.max(0, Math.floor(Number(this.data.rankedRp ?? 0)));
+        const prevTier = this.getRankedTier(prevRp);
+        let shield = Math.max(0, Math.floor(Number(this.data.rankedDemotionShield ?? 0)));
+
+        let deltaRp = 0;
+        let bonusNotes = [];
+        let demotionProtected = false;
+
+        if (victory) {
+            const round = Math.max(1, Number(opts.round || 1));
+            const aliveCount = Number(opts.aliveCount ?? 3);
+            const totalCount = Math.max(1, Number(opts.totalCount ?? 3));
+            const noDown = aliveCount >= totalCount;
+            const fastClear = round <= 6;
+            const midClear = round <= 9;
+
+            let gain = 25;
+            if (noDown) {
+                gain += 7;
+                bonusNotes.push('노다운 +7');
+            }
+            if (fastClear) {
+                gain += 8;
+                bonusNotes.push('속전 +8');
+            } else if (midClear) {
+                gain += 4;
+                bonusNotes.push('준수 턴 +4');
+            }
+            deltaRp = Math.max(25, Math.min(40, gain));
+            const nextRp = prevRp + deltaRp;
+            this.data.rankedRp = nextRp;
+            const nextTier = this.getRankedTier(nextRp);
+            if (nextTier.index > prevTier.index) {
+                shield = 1; // 새 등급 승급 시 강등 보호 1회 부여
+            }
+        } else {
+            const rawLoss = -10;
+            const floorRp = prevTier.minRp;
+            const candidateRp = Math.max(0, prevRp + rawLoss);
+            if (prevTier.index > 0 && candidateRp < floorRp) {
+                if (shield > 0) {
+                    shield -= 1;
+                    deltaRp = 0;
+                    demotionProtected = true;
+                    this.data.rankedRp = floorRp;
+                } else {
+                    deltaRp = candidateRp - prevRp;
+                    this.data.rankedRp = candidateRp;
+                }
+            } else {
+                deltaRp = candidateRp - prevRp;
+                this.data.rankedRp = candidateRp;
+            }
+        }
+
+        this.data.rankedDemotionShield = shield;
+        this.save();
+
+        const nextRp = this.data.rankedRp;
+        const nextTier = this.getRankedTier(nextRp);
+        return {
+            prevRp,
+            nextRp,
+            deltaRp,
+            prevTier,
+            nextTier,
+            promoted: nextTier.index > prevTier.index,
+            demoted: nextTier.index < prevTier.index,
+            demotionProtected,
+            remainingShield: shield,
+            bonusNotes
         };
     }
 
@@ -5701,7 +6208,9 @@ class ProgressionManager {
                 storyCleared: Array.isArray(parsed.storyCleared) ? parsed.storyCleared : [],
                 principality: this.normalizePrincipality(parsed.principality),
                 quests: this.normalizeQuests(parsed.quests),
-                rankedItems: this.normalizeRankedItems(parsed.rankedItems)
+                rankedItems: this.normalizeRankedItems(parsed.rankedItems),
+                rankedRp: Math.max(0, Math.floor(Number(parsed.rankedRp ?? 0))),
+                rankedDemotionShield: Math.max(0, Math.min(1, Math.floor(Number(parsed.rankedDemotionShield ?? 1))))
             };
             if (this.data.p1Pet && !this.data.ownedPets.includes(this.data.p1Pet)) {
                 this.data.p1Pet = this.data.ownedPets[0] || null;
@@ -5737,7 +6246,9 @@ class ProgressionManager {
             storyCleared: Array.isArray(this.data.storyCleared) ? [...this.data.storyCleared] : [],
             principality: this.normalizePrincipality(this.data.principality),
             quests: this.normalizeQuests(this.data.quests),
-            rankedItems: this.normalizeRankedItems(this.data.rankedItems)
+            rankedItems: this.normalizeRankedItems(this.data.rankedItems),
+            rankedRp: Math.max(0, Math.floor(Number(this.data.rankedRp ?? 0))),
+            rankedDemotionShield: Math.max(0, Math.min(1, Math.floor(Number(this.data.rankedDemotionShield ?? 1))))
         };
     }
 
@@ -6059,7 +6570,9 @@ class ProgressionManager {
             storyCleared: Array.isArray(remoteData?.storyCleared) ? remoteData.storyCleared : [],
             principality: this.normalizePrincipality(remoteData?.principality),
             quests: this.normalizeQuests(remoteData?.quests),
-            rankedItems: this.normalizeRankedItems(remoteData?.rankedItems)
+            rankedItems: this.normalizeRankedItems(remoteData?.rankedItems),
+            rankedRp: Math.max(0, Math.floor(Number(remoteData?.rankedRp ?? 0))),
+            rankedDemotionShield: Math.max(0, Math.min(1, Math.floor(Number(remoteData?.rankedDemotionShield ?? 1))))
         };
         this.data = merged;
         if (merged.chefName) {
@@ -7754,8 +8267,8 @@ const RANKED_BOSSES = [
         epithet: '적열 화덕의 거신',
         arenaName: '적열 화덕 아레나',
         rankRange: '식빵 ~ 구운 식빵',
-        maxHp: 2800,
-        trait: '방어 태세 & 묵직한 단일 분쇄기 일격',
+        maxHp: 4600,
+        trait: '강화 방어 태세 & 묵직한 단일 분쇄기 일격',
         accent: '#FF6B35',
         glowColor: 'rgba(255, 107, 53, 0.56)',
         auraBg: 'radial-gradient(circle, rgba(255,140,60,0.48) 0%, rgba(185,28,28,0.22) 48%, transparent 72%)'
@@ -7766,8 +8279,8 @@ const RANKED_BOSSES = [
         epithet: '초코 제국의 군주',
         arenaName: '초코 분수',
         rankRange: '잼 바른 식빵 ~ 버터 토스트',
-        maxHp: 3200,
-        trait: '쫀득한 보호막 & 초코 코팅 행동 지연',
+        maxHp: 5300,
+        trait: '두터운 초코 보호막 & 주기적 재생·행동 지연',
         accent: '#EC4863',
         glowColor: 'rgba(236, 72, 99, 0.52)',
         auraBg: 'radial-gradient(circle, rgba(255,224,102,0.5) 0%, rgba(236,72,99,0.24) 48%, transparent 72%)'
@@ -7778,8 +8291,8 @@ const RANKED_BOSSES = [
         epithet: '호박 용암의 폭군',
         arenaName: '호박 카라멜 용암단',
         rankRange: '허니 토스트 ~ 샌드위치',
-        maxHp: 3600,
-        trait: '화상 도트 피해 & 광역 브레스 카운트다운',
+        maxHp: 6100,
+        trait: '중첩 화상 도트 피해 & 광역 브레스 카운트다운',
         accent: '#F59E0B',
         glowColor: 'rgba(245, 158, 11, 0.58)',
         auraBg: 'radial-gradient(circle, rgba(253,224,71,0.52) 0%, rgba(217,119,6,0.28) 48%, transparent 72%)'
@@ -7790,8 +8303,8 @@ const RANKED_BOSSES = [
         epithet: '황금 퐁듀의 대거신',
         arenaName: '황금 퐁듀 성소',
         rankRange: '브런치 마스터 ~ 황금 오븐',
-        maxHp: 4200,
-        trait: '치즈 속박 & 페이즈 전환 폭발',
+        maxHp: 7200,
+        trait: '치즈 속박 & 반피 이하 폭주·페이즈 폭발',
         accent: '#EAB308',
         glowColor: 'rgba(234, 179, 8, 0.56)',
         auraBg: 'radial-gradient(circle, rgba(254,240,138,0.58) 0%, rgba(202,138,4,0.25) 48%, transparent 72%)'
@@ -10906,6 +11419,8 @@ class MinimalBreadGame {
         this.leftDrawerTab = null;
         this.rightDrawerOpen = false;
         this.selectedQuestTab = 'daily';
+        this.selectedStoryMapTab = 'all';
+        this.rankedLobbyInfoTab = null; // null | 'leaderboard' | 'tiers'
         this.adminTab = 'players';
         this.adminFilter = 'all';
         this.adminSearchQuery = '';
@@ -11078,6 +11593,7 @@ class MinimalBreadGame {
         document.getElementById('login-screen')?.classList.toggle('hidden', nextState !== 'login');
         document.getElementById('loading-screen')?.classList.toggle('hidden', nextState !== 'loading');
         document.getElementById('start-screen')?.classList.toggle('hidden', nextState !== 'lobby');
+        document.getElementById('ranked-lobby-screen')?.classList.toggle('hidden', nextState !== 'ranked_lobby');
         document.getElementById('shop-screen')?.classList.toggle('hidden', nextState !== 'shop');
         document.getElementById('story-screen')?.classList.toggle('hidden', nextState !== 'story');
         document.getElementById('principality-screen')?.classList.toggle('hidden', nextState !== 'principality');
@@ -11102,6 +11618,9 @@ class MinimalBreadGame {
         if (nextState === 'lobby') {
             this.refreshLobbyUI();
             this.checkPlayerMessages(true);
+            if (!this.isStoryDialogueOpen()) sfx.startLobbyBgm();
+        } else if (nextState === 'ranked_lobby') {
+            this.renderRankedLobbyScreen();
             if (!this.isStoryDialogueOpen()) sfx.startLobbyBgm();
         } else if (nextState === 'shop') {
             this.renderShopScreen();
@@ -12166,6 +12685,11 @@ class MinimalBreadGame {
         const prinUnlocked = progression.isPrincipalityUnlocked();
         document.getElementById('btn-open-principality')?.classList.toggle('hidden', !prinUnlocked);
         document.getElementById('btn-open-ranked')?.classList.toggle('hidden', !prinUnlocked);
+        const rankedBadge = document.getElementById('btn-open-ranked')?.querySelector('span:last-child');
+        if (rankedBadge) {
+            const rTier = progression.getRankedTier();
+            rankedBadge.textContent = `${rTier.name} · ${rTier.rp}RP`;
+        }
         const prinBadge = document.getElementById('principality-btn-badge');
         if (prinBadge) {
             prinBadge.textContent = `Lv.${progression.getPrincipalityTotalLevel()}`;
@@ -13616,59 +14140,6 @@ class MinimalBreadGame {
         }, 520);
     }
 
-    renderStoryScreen() {
-        const clearedCnt = progression.data.storyCleared.length;
-        document.getElementById('story-progress-pill').textContent = `${clearedCnt} / ${STORY_CHAPTERS.length}`;
-
-        const selId = progression.data.selectedStoryChapter || 1;
-        const selCh = STORY_CHAPTERS.find(c => c.id === selId) || STORY_CHAPTERS[0];
-
-        document.getElementById('story-detail-tag').textContent = `CHAPTER ${selCh.id}`;
-        document.getElementById('story-detail-location').textContent = `장소: ${selCh.location}`;
-        document.getElementById('story-detail-title').textContent = selCh.title;
-        document.getElementById('story-detail-synopsis').textContent = selCh.synopsis;
-        document.getElementById('story-detail-reward').textContent = selCh.rewardSummary;
-        document.getElementById('story-detail-enemy-art').innerHTML =
-            getCharacterSvg(selCh.enemyType, selCh.enemyLevel, 58, selCh.enemyVariant || null);
-        document.getElementById('story-detail-enemy-name').textContent = `Lv.${selCh.enemyLevel} ${selCh.enemyName}`;
-
-        const grid = document.getElementById('story-chapters-grid');
-        if (!grid) return;
-        grid.innerHTML = STORY_CHAPTERS.map(ch => {
-            const unlocked = progression.isStoryChapterUnlocked(ch.id);
-            const cleared = progression.isStoryChapterCleared(ch.id);
-            const active = ch.id === selCh.id;
-            return `
-                <div data-ch-id="${ch.id}" class="chapter-card ${active ? 'active-chapter' : ''} ${cleared ? 'cleared' : ''} ${!unlocked ? 'locked' : ''} rounded-2xl p-3 flex items-center gap-3">
-                    <div class="shrink-0">${getCharacterSvg(ch.enemyType, ch.enemyLevel, 44, ch.enemyVariant || null)}</div>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${cleared ? 'bg-[#DFF2D8] text-[#2F6622]' : 'bg-[#FFE28A] text-[#4A2C16]'}">CH.${ch.id}</span>
-                            <span class="text-[10px] font-black text-[#8C6A4E]">${cleared ? '클리어' : (unlocked ? '도전 가능' : '잠금')}</span>
-                        </div>
-                        <div class="font-jua text-sm text-[#4A2C16] truncate mt-0.5">${ch.title}</div>
-                        <div class="text-[10px] font-bold text-[#7D5A44] truncate">${ch.location}</div>
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        grid.querySelectorAll('[data-ch-id]').forEach(card => {
-            card.addEventListener('click', () => {
-                const cid = Number(card.dataset.chId);
-                if (!progression.isStoryChapterUnlocked(cid)) {
-                    card.classList.add('shake-anim');
-                    setTimeout(() => card.classList.remove('shake-anim'), 300);
-                    this.showToast('이전 챕터를 먼저 클리어해 주세요!', '');
-                    return;
-                }
-                progression.data.selectedStoryChapter = cid;
-                progression.save();
-                this.renderStoryScreen();
-            });
-        });
-    }
-
     isStoryDialogueOpen() {
         const overlay = document.getElementById('story-dialogue-overlay');
         return Boolean(overlay && !overlay.classList.contains('hidden'));
@@ -14335,7 +14806,31 @@ class MinimalBreadGame {
             this.setScreen('principality');
         });
         document.getElementById('btn-open-ranked')?.addEventListener('click', () => {
+            this.setScreen('ranked_lobby');
+        });
+        document.getElementById('btn-ranked-lobby-back')?.addEventListener('click', () => {
+            this.setScreen('lobby');
+        });
+        document.getElementById('btn-ranked-lobby-match')?.addEventListener('click', () => {
             this.startRankedMatchmaking();
+        });
+        document.getElementById('btn-ranked-open-leaderboard')?.addEventListener('click', () => {
+            this.openRankedLobbyInfoModal('leaderboard');
+        });
+        document.getElementById('btn-ranked-open-tiers')?.addEventListener('click', () => {
+            this.openRankedLobbyInfoModal('tiers');
+        });
+        document.getElementById('btn-ranked-info-close')?.addEventListener('click', () => {
+            this.closeRankedLobbyInfoModal();
+        });
+        document.getElementById('ranked-lobby-info-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'ranked-lobby-info-modal') {
+                this.closeRankedLobbyInfoModal();
+            }
+        });
+        document.getElementById('btn-ranked-lobby-refresh')?.addEventListener('click', () => {
+            this.renderRankedLobbyScreen();
+            this.showToast('랭크 순위표를 갱신했습니다', '');
         });
         document.getElementById('btn-ranked-match-cancel')?.addEventListener('click', () => {
             this.cancelRankedMatchmaking(false);
@@ -14549,6 +15044,12 @@ class MinimalBreadGame {
         });
 
         document.getElementById('btn-story-back')?.addEventListener('click', () => this.setScreen('lobby'));
+        document.querySelectorAll('[data-story-part-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.selectedStoryMapTab = btn.dataset.storyPartTab || 'all';
+                this.renderStoryScreen();
+            });
+        });
         document.getElementById('btn-story-launch')?.addEventListener('click', () => {
             const chId = progression.data.selectedStoryChapter || 1;
             if (!progression.isStoryChapterUnlocked(chId)) {
@@ -16080,7 +16581,8 @@ class MinimalBreadGame {
             }
             document.getElementById('ranked-found-boss-name').textContent = chosenBoss.name;
             document.getElementById('ranked-found-arena-badge').textContent = `전용 무대: ${chosenBoss.arenaName}`;
-            document.getElementById('ranked-found-rank-badge').textContent = chosenBoss.rankRange;
+            const rTier = progression.getRankedTier();
+            document.getElementById('ranked-found-rank-badge').textContent = `${rTier.name} (${rTier.rp} RP) · ${chosenBoss.rankRange}`;
 
             const partyRow = document.getElementById('ranked-found-party-row');
             if (partyRow) {
@@ -16118,6 +16620,271 @@ class MinimalBreadGame {
                 this.enterRankedArena(chosenBoss, allies);
             }, 1800);
         }, 2100);
+    }
+
+    // 브런치 감성 랭크 트로피 SVG
+    getBrunchTrophySvg(size = 28) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M10 7H26V15C26 20.5 22.5 24 18 24C13.5 24 10 20.5 10 15V7Z" fill="#F7C948" stroke="#5C3A21" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M10 10H5.5C5.5 15.2 7.8 18 11 18.5" stroke="#D99B16" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M26 10H30.5C30.5 15.2 28.2 18 25 18.5" stroke="#D99B16" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="16" y="24" width="4" height="5" fill="#C99663" stroke="#5C3A21" stroke-width="1.8"/>
+            <rect x="11" y="29" width="14" height="4" rx="1.8" fill="#7A4928" stroke="#4A2C16" stroke-width="2"/>
+            <circle cx="18" cy="14.5" r="3.4" fill="#EC4863" stroke="#FFFDF9" stroke-width="1.4"/>
+        </svg>`;
+    }
+
+    // 브런치 감성 등급 메달 SVG (식빵 ~ 황금 오븐)
+    getBrunchTierMedalSvg(tierId, size = 34) {
+        const palettes = {
+            bread: { rim: '#C99663', fill: '#FFF3DC', inner: '#E4B378', accent: '#7A5236' },
+            toasted_bread: { rim: '#D97706', fill: '#FEF3C7', inner: '#D89654', accent: '#78350F' },
+            jam_bread: { rim: '#E05A6D', fill: '#FFE4E8', inner: '#EC4863', accent: '#8C1D35' },
+            butter_toast: { rim: '#EAB308', fill: '#FEF9C3', inner: '#FFE066', accent: '#854D0E' },
+            honey_toast: { rim: '#F97316', fill: '#FFEDD5', inner: '#F59E0B', accent: '#9A3412' },
+            sandwich: { rim: '#4E8A3E', fill: '#DCFCE7', inner: '#7AB868', accent: '#166534' },
+            brunch_master: { rim: '#5B73D6', fill: '#E0E7FF', inner: '#82A6EB', accent: '#1E3A8A' },
+            golden_oven: { rim: '#B45309', fill: '#FEF08A', inner: '#F59E0B', accent: '#78350F' }
+        };
+        const p = palettes[tierId] || palettes.bread;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M13 3L17.5 11H12.5L9 3H13Z" fill="#EC4863" stroke="#5C3A21" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M27 3L22.5 11H27.5L31 3H27Z" fill="#EC4863" stroke="#5C3A21" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="20" cy="23" r="13.5" fill="${p.fill}" stroke="${p.rim}" stroke-width="3"/>
+            <circle cx="20" cy="23" r="9.5" fill="${p.inner}" stroke="${p.accent}" stroke-width="1.5"/>
+            <rect x="15.5" y="18.5" width="9" height="9" rx="2.6" fill="#FFFDF9" stroke="${p.accent}" stroke-width="1.5"/>
+            <circle cx="20" cy="23" r="2.2" fill="${p.rim}"/>
+        </svg>`;
+    }
+
+    async renderRankedLobbyScreen() {
+        const curTier = progression.getRankedTier();
+        const nextTier = RANKED_TIERS[curTier.index + 1] || null;
+        const shield = progression.data.rankedDemotionShield || 0;
+
+        document.getElementById('ranked-lobby-tier-name').textContent = curTier.name;
+        document.getElementById('ranked-lobby-rp-text').textContent = `${curTier.rp} RP`;
+        document.getElementById('ranked-lobby-shield-text').textContent =
+            shield > 0 ? `강등 보호 ${shield}회 보유` : '강등 보호 소진 (승급 시 충전)';
+        const medalSlot = document.getElementById('ranked-lobby-tier-medal');
+        if (medalSlot) medalSlot.innerHTML = this.getBrunchTierMedalSvg(curTier.id, 52);
+        const trophyBtnSlot = document.getElementById('ranked-lobby-trophy-btn-svg');
+        if (trophyBtnSlot) trophyBtnSlot.innerHTML = this.getBrunchTrophySvg(18);
+        const trophyModalSlot = document.getElementById('ranked-info-modal-trophy');
+        if (trophyModalSlot) trophyModalSlot.innerHTML = this.getBrunchTrophySvg(24);
+        const lblEl = document.getElementById('ranked-lobby-progress-label');
+        const pctEl = document.getElementById('ranked-lobby-progress-pct');
+        const barEl = document.getElementById('ranked-lobby-progress-bar');
+        if (nextTier) {
+            const span = Math.max(1, nextTier.minRp - curTier.minRp);
+            const pct = clamp(Math.round(((curTier.rp - curTier.minRp) / span) * 100), 0, 100);
+            if (lblEl) lblEl.textContent = `${nextTier.name}까지 ${Math.max(0, nextTier.minRp - curTier.rp)} RP`;
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (barEl) barEl.style.width = `${pct}%`;
+        } else {
+            if (lblEl) lblEl.textContent = '최고 등급 달성!';
+            if (pctEl) pctEl.textContent = 'MAX';
+            if (barEl) barEl.style.width = '100%';
+        }
+
+        // 파티 미리보기
+        const heroId = this.p1Choice || 'bread';
+        const heroLv = progression.getCharLevel(heroId);
+        const heroLvEl = document.getElementById('ranked-lobby-hero-lv');
+        const heroNameEl = document.getElementById('ranked-lobby-hero-name');
+        const heroArtEl = document.getElementById('ranked-lobby-hero-art');
+        const heroPetEl = document.getElementById('ranked-lobby-hero-pet');
+        if (heroLvEl) heroLvEl.textContent = `Lv.${heroLv}`;
+        if (heroNameEl) heroNameEl.textContent = progression.getModifiedName(heroId, heroLv, false);
+        if (heroArtEl) heroArtEl.innerHTML = getCharacterSvg(heroId, heroLv, 118);
+        if (heroPetEl) {
+            const petId = progression.data.p1Pet && progression.isPetUnlocked(progression.data.p1Pet)
+                ? progression.data.p1Pet
+                : null;
+            const petSpec = petId ? PET_ROSTER[petId] : null;
+            if (petSpec) {
+                heroPetEl.classList.remove('hidden');
+                heroPetEl.innerHTML = petSpec.svg;
+            } else {
+                heroPetEl.classList.add('hidden');
+            }
+        }
+
+        // 랭크전 로비 캐릭터 선택 바
+        const pickerEl = document.getElementById('ranked-lobby-char-picker');
+        if (pickerEl) {
+            const allChars = Object.values(CHARACTER_ROSTER);
+            pickerEl.innerHTML = allChars.map(ch => {
+                const unlocked = progression.isCharUnlocked(ch.id);
+                const selected = ch.id === heroId;
+                const lv = progression.getCharLevel(ch.id);
+                return `
+                    <button type="button" data-ranked-pick-char="${ch.id}"
+                        class="px-2 py-1 rounded-xl border-2 flex items-center gap-1 transition cursor-pointer ${
+                            selected
+                                ? 'bg-[#FFE28A] border-[#9E1B34] text-[#2F1B0E] shadow-2xs'
+                                : (unlocked
+                                    ? 'bg-[#FAF3E8] border-[#C9AE8E] text-[#4A2C16] hover:border-[#6E4726]'
+                                    : 'bg-[#EFE7DC] border-[#D5C6B4] text-[#8C6A4E] opacity-60')
+                        }">
+                        ${getCharacterSvg(ch.id, lv, 22)}
+                        <span class="text-[10px] font-black">${ch.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            pickerEl.querySelectorAll('[data-ranked-pick-char]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cid = btn.dataset.rankedPickChar;
+                    if (!progression.isCharUnlocked(cid)) {
+                        btn.classList.add('shake-anim');
+                        setTimeout(() => btn.classList.remove('shake-anim'), 300);
+                        this.showToast('아직 영입하지 않은 캐릭터입니다!', '스토리 또는 상점에서 먼저 해금해 주세요');
+                        return;
+                    }
+                    this.p1Choice = cid;
+                    this.refreshLobbyUI();
+                    this.renderRankedLobbyScreen();
+                    this.showToast(`랭크전 리더: ${CHARACTER_ROSTER[cid].name}`, 'AI 동료 편성이 갱신되었습니다');
+                });
+            });
+        }
+
+        const allyIds = Object.keys(CHARACTER_ROSTER).filter(id => id !== heroId).slice(0, 2);
+        const partyPrev = document.getElementById('ranked-lobby-party-preview');
+        if (partyPrev) {
+            const members = [
+                { id: heroId, tag: '나' },
+                { id: allyIds[0], tag: 'AI 1' },
+                { id: allyIds[1], tag: 'AI 2' }
+            ];
+            partyPrev.innerHTML = members.map(m => `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-2xl bg-[#FAF3E8] border border-[#C9AE8E]">
+                    ${getCharacterSvg(m.id, progression.getCharLevel(m.id), 26)}
+                    <span class="text-[11px] font-black text-[#3B2314]">${CHARACTER_ROSTER[m.id]?.name || m.id}</span>
+                    <span class="text-[9px] font-black text-[#9E1B34]">${m.tag}</span>
+                </div>
+            `).join('');
+        }
+
+        // 8단계 브런치 등급 메달 리스트
+        const tierListEl = document.getElementById('ranked-lobby-tier-list');
+        if (tierListEl) {
+            tierListEl.innerHTML = RANKED_TIERS.map((t, idx) => {
+                const isCur = idx === curTier.index;
+                const rangeStr = t.maxRp >= 90000 ? `${t.minRp}+` : `${t.minRp}~${t.maxRp}`;
+                return `
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ${isCur ? 'bg-[#FFF3C4] border-[#6E4726] font-black shadow-2xs' : 'bg-[#FAF3E8] border-[#DEC7A8]'}">
+                        <span class="inline-flex items-center gap-2 text-[#2F1B0E]">
+                            ${this.getBrunchTierMedalSvg(t.id, 24)}
+                            <span>${t.name} <span class="text-[10px] text-[#6E4726]">(${t.sub})</span></span>
+                        </span>
+                        <span class="text-[10px] font-black text-[#5C3A21]">${rangeStr} RP</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // RP 기준 랭킹 (로컬 + 클라우드 실제 셰프 계정만 집계, NPC 제외)
+        const lbEl = document.getElementById('ranked-lobby-leaderboard');
+        if (lbEl) {
+            lbEl.innerHTML = `<div class="py-4 text-center text-xs font-bold text-[#5C3A21]">랭킹을 집계하는 중...</div>`;
+        }
+
+        const rankMap = new Map();
+        const prefix = 'bread_pvp_progression_v1_nick_';
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (!key || !key.startsWith(prefix)) continue;
+                const parsed = JSON.parse(localStorage.getItem(key) || '{}');
+                const fallbackNick = decodeURIComponent(key.slice(prefix.length));
+                const name = (parsed?.chefName || fallbackNick || '셰프').trim();
+                rankMap.set(`local_${name}`, {
+                    chefName: name,
+                    rp: Math.max(0, Number(parsed?.rankedRp ?? 0)),
+                    charId: parsed?.profileAvatar?.id || 'bread'
+                });
+            }
+        } catch (e) {}
+
+        if (window.cloudAccountSync?.ready && window.cloudAccountSync?.rtdb) {
+            try {
+                const { ref, get } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js");
+                const snap = await get(ref(window.cloudAccountSync.rtdb, 'brunch_battle_accounts'));
+                if (snap.exists()) {
+                    Object.entries(snap.val() || {}).forEach(([k, val]) => {
+                        const pl = val?.savePayload || {};
+                        const name = (val?.chefName || pl?.chefName || '셰프').trim();
+                        rankMap.set(`acc_${k}`, {
+                            chefName: name,
+                            rp: Math.max(0, Number(pl?.rankedRp ?? 0)),
+                            charId: pl?.profileAvatar?.id || 'bread'
+                        });
+                    });
+                }
+            } catch (e) {}
+        }
+
+        const myName = (progression.data.chefName || '토스트 마스터').trim();
+        for (const [k, v] of Array.from(rankMap.entries())) {
+            if (v.chefName === myName) rankMap.delete(k);
+        }
+        rankMap.set(`me_${myName}`, {
+            chefName: myName,
+            rp: curTier.rp,
+            charId: heroId,
+            isMe: true
+        });
+
+        const sorted = Array.from(rankMap.values()).sort((a, b) => b.rp - a.rp);
+        if (lbEl) {
+            lbEl.innerHTML = sorted.map((row, idx) => {
+                const t = progression.getRankedTier(row.rp);
+                const rankBadge = idx === 0
+                    ? this.getBrunchTrophySvg(22)
+                    : `<span class="font-jua text-sm text-[#5C3A21]">#${idx + 1}</span>`;
+                return `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border-2 ${row.isMe ? 'bg-[#FFF5F6] border-[#C83750] shadow-xs' : 'bg-[#FAF3E8] border-[#DEC7A8]'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-7 flex items-center justify-center shrink-0">${rankBadge}</span>
+                            ${getCharacterSvg(row.charId, 1, 30)}
+                            <span class="font-jua text-sm text-[#2F1B0E] truncate">${row.chefName}</span>
+                            ${row.isMe ? '<span class="px-1.5 py-0.5 rounded-full bg-[#C83750] text-white text-[9px] font-black">나</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${t.badgeBg} ${t.badgeText} border border-[#C9AE8E] text-[10px] font-black">
+                                ${this.getBrunchTierMedalSvg(t.id, 16)}
+                                <span>${t.name}</span>
+                            </span>
+                            <span class="font-jua text-sm text-[#2F1B0E] w-16 text-right">${row.rp} RP</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
+
+    openRankedLobbyInfoModal(tab) {
+        this.rankedLobbyInfoTab = tab === 'tiers' ? 'tiers' : 'leaderboard';
+        const modal = document.getElementById('ranked-lobby-info-modal');
+        const titleEl = document.getElementById('ranked-info-modal-title');
+        const lbEl = document.getElementById('ranked-lobby-leaderboard');
+        const tierEl = document.getElementById('ranked-lobby-tier-list');
+        const refreshBtn = document.getElementById('btn-ranked-lobby-refresh');
+
+        const isTiers = this.rankedLobbyInfoTab === 'tiers';
+        if (titleEl) titleEl.textContent = isTiers ? '🎖️ 브런치 등급 메달 안내' : 'RP 기준 랭크 순위표';
+        lbEl?.classList.toggle('hidden', isTiers);
+        tierEl?.classList.toggle('hidden', !isTiers);
+        refreshBtn?.classList.toggle('hidden', isTiers);
+        modal?.classList.remove('hidden');
+        this.renderRankedLobbyScreen();
+    }
+
+    closeRankedLobbyInfoModal() {
+        this.rankedLobbyInfoTab = null;
+        document.getElementById('ranked-lobby-info-modal')?.classList.add('hidden');
     }
 
     getCharacterRankedSkills(charId) {
@@ -16374,9 +17141,15 @@ class MinimalBreadGame {
         }
 
         const { boss, party } = battle;
+        const rTier = progression.getRankedTier();
         document.getElementById('ranked-arena-round-pill').textContent = `ROUND ${battle.round}`;
         document.getElementById('ranked-arena-first-pill').textContent =
             battle.firstSide === 'player' ? '선공: 우리 팀' : `선공: ${boss.name}`;
+        const rankPill = document.getElementById('ranked-arena-rank-pill');
+        if (rankPill) {
+            const shieldTxt = (progression.data.rankedDemotionShield || 0) > 0 ? ' · 보호1' : '';
+            rankPill.textContent = `${rTier.name} · ${rTier.rp} RP${shieldTxt}`;
+        }
 
         // 보스 체력/보호막/상태
         const bossPct = clamp((boss.hp / Math.max(1, boss.maxHp)) * 100, 0, 100);
@@ -16391,9 +17164,9 @@ class MinimalBreadGame {
         if (boss.guardTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#E2E8F0] text-[9px] font-black text-[#334155]">방어 태세</span>`);
         if (boss.burnTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#FFEDD5] text-[9px] font-black text-[#C2410C]">화상 ${boss.burnTurns}턴</span>`);
         if (boss.defDownTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#FDE4E8] text-[9px] font-black text-[#B83B4D]">방깎 ${boss.defDownTurns}턴</span>`);
-        if (boss.pepperDefDownTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#E2E8F0] text-[9px] font-black text-[#334155]">후추 방깎 -20% (${boss.pepperDefDownTurns}턴)</span>`);
+        if (boss.pepperDefDownTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#E2E8F0] text-[9px] font-black text-[#334155]">후추 방깎 ${boss.pepperDefDownTurns}턴</span>`);
         if (boss.weakenTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#E6ECFC] text-[9px] font-black text-[#3F53AD]">약화 ${boss.weakenTurns}턴</span>`);
-        if (boss.syrupWeakenTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#FFEDD5] text-[9px] font-black text-[#C2410C]">시럽 약화 -15% (${boss.syrupWeakenTurns}턴)</span>`);
+        if (boss.syrupWeakenTurns > 0) bossBadges.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#FFEDD5] text-[9px] font-black text-[#C2410C]">시럽 약화 ${boss.syrupWeakenTurns}턴</span>`);
         document.getElementById('ranked-arena-boss-statuses').innerHTML = bossBadges.join('');
 
         // 파티 카드 업데이트
@@ -16417,8 +17190,8 @@ class MinimalBreadGame {
             if (m.hp <= 0) badges.push('<span class="px-1.5 py-0.2 rounded-full bg-[#475569] text-white text-[8px] font-black">쓰러짐</span>');
             else {
                 if (m.guarding) badges.push('<span class="px-1.5 py-0.2 rounded-full bg-[#E6ECFC] text-[#3F53AD] text-[8px] font-black">방어 중</span>');
-                if (m.crumbTurns > 0) badges.push(`<span class="px-1.5 py-0.2 rounded-full bg-[#FFF6D6] border border-[#DFC178] text-[#8C6218] text-[8px] font-black">부스러기 +10% (${m.crumbTurns})</span>`);
-                if (m.butterShield) badges.push('<span class="px-1.5 py-0.2 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-[8px] font-black">버터막 -40%</span>');
+                if (m.crumbTurns > 0) badges.push(`<span class="px-1.5 py-0.2 rounded-full bg-[#FFF6D6] text-[#8C6218] text-[8px] font-black">부스러기 ${m.crumbTurns}</span>`);
+                if (m.butterShield) badges.push('<span class="px-1.5 py-0.2 rounded-full bg-[#FEF3C7] text-[#92400E] text-[8px] font-black">버터막 -40%</span>');
                 if (battle.teamGuardTurns > 0) badges.push('<span class="px-1.5 py-0.2 rounded-full bg-[#FFF6D6] text-[#8C6218] text-[8px] font-black">팀 실드</span>');
                 if (m.burnTurns > 0) badges.push(`<span class="px-1.5 py-0.2 rounded-full bg-[#FFEDD5] text-[#C2410C] text-[8px] font-black">화상 ${m.burnTurns}</span>`);
             }
@@ -16448,27 +17221,24 @@ class MinimalBreadGame {
             }
         }
 
+        // 아이템 버튼 상태 업데이트
+        const hero = party[0];
+        const canAct = battle.phase === 'player_input' && hero.hp > 0;
+        const itemsBtn = document.getElementById('btn-ranked-items');
+        const itemsBadge = document.getElementById('ranked-items-btn-badge');
+        const usedItems = battle.itemsUsed || 0;
+        const maxItems = battle.maxItemsPerBattle || 3;
+        if (itemsBtn) {
+            itemsBtn.disabled = !canAct;
+        }
+        if (itemsBadge) {
+            itemsBadge.textContent = `${usedItems}/${maxItems}`;
+        }
+
         // 커맨드 버튼
         const btnWrap = document.getElementById('ranked-command-buttons');
         if (!btnWrap) return;
-        const hero = party[0];
         const skills = this.getCharacterRankedSkills(hero.charId);
-        const canAct = battle.phase === 'player_input' && hero.hp > 0;
-        const itemBtn = document.getElementById('btn-ranked-items');
-        const itemBadge = document.getElementById('ranked-items-btn-badge');
-        const usedCnt = battle.itemsUsed || 0;
-        const maxCnt = battle.maxItemsPerBattle || 3;
-        const totalOwned = progression.getTotalRankedItemCount();
-        if (itemBtn) {
-            itemBtn.disabled = !canAct;
-        }
-        if (itemBadge) {
-            itemBadge.textContent = `${usedCnt}/${maxCnt} · 보유 ${totalOwned}`;
-        }
-        if (this.rankedState.itemPanelOpen) {
-            if (!canAct) this.closeRankedItemPanel();
-            else this.renderRankedItemPanel();
-        }
         const entries = [
             { key: 'basic', sk: skills.basic, cls: 'bg-[#FFFDF9] hover:bg-[#FFE28A] border-[#7A5236] text-[#4A2C16]', locked: false, sub: `+${skills.basic.spGain} SP · ${skills.basic.tag}` },
             { key: 'sp1', sk: skills.sp1, cls: 'bg-[#FFF6D6] hover:bg-[#FFE28A] border-[#8C6232] text-[#4A2C16]', locked: hero.cd.sp1 > 0, sub: hero.cd.sp1 > 0 ? `쿨타임 ${hero.cd.sp1}턴` : `+${skills.sp1.spGain} SP · ${skills.sp1.tag}` },
@@ -16491,6 +17261,262 @@ class MinimalBreadGame {
         btnWrap.querySelectorAll('[data-ranked-skill]').forEach(btn => {
             btn.addEventListener('click', () => {
                 this.handleRankedPlayerSkill(btn.dataset.rankedSkill);
+            });
+        });
+    }
+
+    renderStoryScreen() {
+        const clearedCnt = progression.data.storyCleared.length;
+        document.getElementById('story-progress-pill').textContent = `${clearedCnt} / ${STORY_CHAPTERS.length}`;
+
+        const activeTab = this.selectedStoryMapTab || 'all';
+        document.querySelectorAll('[data-story-part-tab]').forEach(btn => {
+            const isSel = btn.dataset.storyPartTab === activeTab;
+            if (btn.dataset.storyPartTab === 'night') {
+                btn.className = isSel
+                    ? 'story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#3730A3] bg-[#C7D2FE] font-jua text-xs text-[#1E1B4B] cursor-pointer shadow-2xs'
+                    : 'story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#C5CEE8] bg-[#EEF2FF] font-jua text-xs text-[#3730A3] cursor-pointer';
+            } else {
+                btn.className = isSel
+                    ? 'story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#7A5236] bg-[#FFE28A] font-jua text-xs text-[#4A2C16] cursor-pointer shadow-2xs'
+                    : 'story-part-tab px-3 py-1.5 rounded-2xl border-2 border-[#DEC7A8] bg-[#FFFDF9] font-jua text-xs text-[#5C3A21] cursor-pointer';
+            }
+        });
+
+        const selId = progression.data.selectedStoryChapter || 1;
+        const selCh = STORY_CHAPTERS.find(c => c.id === selId) || STORY_CHAPTERS[0];
+
+        document.getElementById('story-detail-tag').textContent = `CHAPTER ${selCh.id}`;
+        document.getElementById('story-detail-location').textContent = `장소: ${selCh.location}`;
+        document.getElementById('story-detail-title').textContent = selCh.title;
+        document.getElementById('story-detail-synopsis').textContent = selCh.synopsis;
+        document.getElementById('story-detail-reward').textContent = selCh.rewardSummary;
+        document.getElementById('story-detail-enemy-art').innerHTML =
+            getCharacterSvg(selCh.enemyType, selCh.enemyLevel, 58, selCh.enemyVariant || null);
+        document.getElementById('story-detail-enemy-name').textContent = `Lv.${selCh.enemyLevel} ${selCh.enemyName}`;
+
+        const mapBoard = document.getElementById('story-worldmap-board');
+        if (mapBoard) {
+            if (activeTab === 'night') {
+                mapBoard.style.background = 'linear-gradient(180deg, #1E1B4B 0%, #312E81 52%, #4C1D95 100%)';
+                // 2부 야식의 역습 노드 (CH.1 ~ CH.20 골격만 구성, 스토리/전투 미연결)
+                const nightChars = ['chicken', 'pizza', 'tteokbokki'];
+                const nightPets = ['radish', 'cola_cider', 'sundae'];
+                const nightNodes = Array.from({ length: 20 }, (_, i) => {
+                    const chNum = i + 1;
+                    const col = i % 5;
+                    const row = Math.floor(i / 5);
+                    const x = 10 + col * 20 + (row % 2 === 1 ? 2 : 0);
+                    const y = 24 + row * 19 + (col % 2 === 0 ? 4 : -4);
+                    return {
+                        code: `2부 CH.${chNum}`,
+                        title: `야식 챕터 ${chNum}`,
+                        x: clamp(x, 8, 92),
+                        y: clamp(y, 18, 86),
+                        char: nightChars[i % nightChars.length],
+                        pet: nightPets[i % nightPets.length]
+                    };
+                });
+                const nightPath = nightNodes.map((n, i) => `${i === 0 ? 'M' : 'L'} ${n.x * 10} ${n.y * 4.4}`).join(' ');
+                mapBoard.innerHTML = `
+                    <svg viewBox="0 0 1000 440" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+                        <circle cx="880" cy="70" r="38" fill="#FEF08A" opacity="0.88"/>
+                        <circle cx="866" cy="62" r="34" fill="#1E1B4B"/>
+                        <g fill="#FEF08A" opacity="0.85">
+                            <circle cx="120" cy="72" r="2.5"/><circle cx="290" cy="110" r="2"/><circle cx="520" cy="58" r="3"/>
+                            <circle cx="680" cy="96" r="2"/><circle cx="420" cy="180" r="2"/><circle cx="940" cy="190" r="2.5"/>
+                        </g>
+                        <path d="${nightPath}" fill="none" stroke="#FDE047" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.65"/>
+                    </svg>
+                    <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#312E81]/90 border border-[#FDE047] text-[11px] font-black text-[#FEF08A] z-10">
+                        🌙 2부 · 브런치 배틀: 야식의 역습 (CH.1 ~ CH.20 · 준비 중)
+                    </div>
+                    ${nightNodes.map(n => `
+                        <div style="left:${n.x}%;top:${n.y}%;transform:translate(-50%,-50%);"
+                            class="absolute flex flex-col items-center gap-0.5 text-center">
+                            <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FFFDF9]/95 border-2 border-[#FDE047] shadow flex items-center justify-center">
+                                ${getNightSnackCharSvg(n.char, 1, 30)}
+                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#EEF2FF] border border-[#312E81] flex items-center justify-center scale-75">
+                                    ${NIGHT_SNACK_PETS[n.pet]?.svg || ''}
+                                </span>
+                            </div>
+                            <span class="px-1.5 py-0.2 rounded-full bg-[#FDE047] text-[#1E1B4B] text-[8px] font-black whitespace-nowrap">${n.code}</span>
+                            <span class="px-1.5 py-0.2 rounded-md bg-[#1E1B4B]/85 border border-[#818CF8]/60 text-[8px] font-jua text-[#FFFBEB] whitespace-nowrap">${n.title}</span>
+                        </div>
+                    `).join('')}
+                `;
+            } else {
+                mapBoard.style.background = 'linear-gradient(180deg, #FFF3D6 0%, #E7F3C8 54%, #F5D7B8 100%)';
+                const nodeCoords = {
+                    1: { x: 9, y: 74 }, 2: { x: 18, y: 52 }, 3: { x: 27, y: 72 },
+                    4: { x: 35, y: 44 }, 5: { x: 43, y: 68 }, 6: { x: 50, y: 34 },
+                    7: { x: 59, y: 62 }, 8: { x: 67, y: 36 }, 9: { x: 75, y: 66 },
+                    10: { x: 83, y: 42 }, 11: { x: 89, y: 70 }, 12: { x: 93, y: 30 }
+                };
+                const visibleChapters = activeTab === 'all'
+                    ? STORY_CHAPTERS
+                    : STORY_CHAPTERS.filter(ch => ch.partId === activeTab);
+                const pathPts = visibleChapters.map(ch => nodeCoords[ch.id] || { x: 50, y: 50 });
+                const pathD = pathPts.map((pt, idx) => {
+                    if (idx === 0) return `M ${pt.x * 10} ${pt.y * 4.4}`;
+                    const prev = pathPts[idx - 1];
+                    const cx = ((prev.x + pt.x) * 0.5) * 10;
+                    const cy = ((prev.y + pt.y) * 0.5 + (idx % 2 === 0 ? -4.5 : 4.5)) * 4.4;
+                    return `Q ${cx} ${cy} ${pt.x * 10} ${pt.y * 4.4}`;
+                }).join(' ');
+
+                mapBoard.innerHTML = `
+                    <svg viewBox="0 0 1000 440" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wmSkyGrad" x1="0" y1="0" x2="1" y2="0.4">
+                                <stop offset="0%" stop-color="#FFF7E2"/>
+                                <stop offset="56%" stop-color="#FFFDF5"/>
+                                <stop offset="100%" stop-color="#FBD5B5"/>
+                            </linearGradient>
+                            <linearGradient id="wmMorningLand" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#D7F0B2"/>
+                                <stop offset="100%" stop-color="#9ED682"/>
+                            </linearGradient>
+                            <linearGradient id="wmLunchLand" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FEF0B5"/>
+                                <stop offset="100%" stop-color="#F3C46B"/>
+                            </linearGradient>
+                            <linearGradient id="wmSunsetLand" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FBCFE8"/>
+                                <stop offset="100%" stop-color="#E88B7C"/>
+                            </linearGradient>
+                            <linearGradient id="wmSunBeam" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFE699" stop-opacity="0.32"/>
+                                <stop offset="100%" stop-color="#FFE699" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- 하늘 & 아침→노을 그라데이션 -->
+                        <rect width="1000" height="440" fill="url(#wmSkyGrad)"/>
+
+                        <!-- 창문 햇살 광선 (연하게 배경 톤만 유지) -->
+                        <polygon points="80,0 220,0 340,440 160,440" fill="url(#wmSunBeam)"/>
+                        <polygon points="360,0 490,0 620,440 460,440" fill="url(#wmSunBeam)"/>
+
+                        <!-- 구역별 대지 레이어 (아침 도마 / 점심 식탁 / 황혼 만찬) -->
+                        <path d="M-20 265 Q180 150 535 175 Q575 275 535 455 L-20 455 Z" fill="url(#wmMorningLand)" opacity="0.72"/>
+                        <path d="M525 175 Q685 125 795 198 Q820 315 765 455 L525 455 Z" fill="url(#wmLunchLand)" opacity="0.72"/>
+                        <path d="M760 192 Q900 132 1020 160 L1020 455 L755 455 Z" fill="url(#wmSunsetLand)" opacity="0.72"/>
+
+                        <!-- 구역 경계선 (점선으로 깔끔히 구분) -->
+                        <line x1="538" y1="68" x2="538" y2="432" stroke="#8C6232" stroke-width="2" stroke-dasharray="6 8" opacity="0.35"/>
+                        <line x1="782" y1="68" x2="782" y2="432" stroke="#8C6232" stroke-width="2" stroke-dasharray="6 8" opacity="0.35"/>
+
+                        <!-- 1. 아침 구역 랜드마크: 상단 여백에만 배치 -->
+                        <g opacity="0.62">
+                            <ellipse cx="145" cy="72" rx="44" ry="13" fill="#FFFDF9" stroke="#E5D3BC" stroke-width="1.8"/>
+                            <circle cx="145" cy="60" r="4.5" fill="#EC4863"/>
+                            <rect x="268" y="64" width="34" height="36" rx="8" fill="#EC4863" stroke="#7A1C24" stroke-width="2" opacity="0.75"/>
+                            <rect x="264" y="57" width="42" height="9" rx="4" fill="#FFE28A" stroke="#5C3A21" stroke-width="1.8"/>
+                            <path d="M372 86 Q398 62 426 86 Q408 104 390 99 Q380 96 372 86 Z" fill="#E8A854" stroke="#7A5236" stroke-width="2"/>
+                        </g>
+
+                        <!-- 2. 점심 구역 랜드마크: 상단 여백에만 배치 -->
+                        <g opacity="0.62">
+                            <rect x="596" y="66" width="46" height="36" rx="9" fill="#E8A854" stroke="#5C3A21" stroke-width="2"/>
+                            <path d="M607 70 V98 M619 70 V98 M631 70 V98 M600 84 H638" stroke="#A6703E" stroke-width="1.8"/>
+                            <line x1="696" y1="62" x2="696" y2="108" stroke="#7A5236" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M690 62 V79 H702 V62" fill="none" stroke="#7A5236" stroke-width="2.4" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- 3. 저녁 구역 랜드마크: 우측 상단 여백에만 배치 -->
+                        <g opacity="0.7">
+                            <circle cx="918" cy="78" r="42" fill="#FFE066" opacity="0.45"/>
+                            <circle cx="918" cy="78" r="26" fill="#FF9F43" opacity="0.5"/>
+                        </g>
+
+                        <!-- 챕터 연결 모험길 (단일 깔끔한 경로선) -->
+                        <path d="${pathD}" fill="none" stroke="#FFFDF9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+                        <path d="${pathD}" fill="none" stroke="#8C3B4A" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+                    </svg>
+                    <div class="pointer-events-none absolute top-2.5 left-3 flex flex-wrap gap-1.5 text-[10px] font-black z-10">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFFDF9]/95 border border-[#68A357] text-[#2F6622] shadow-2xs">아침 도마 (CH.1~6)</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFFDF9]/95 border border-[#D4A74A] text-[#8C6218] shadow-2xs">점심 식탁 (CH.7~9)</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFFDF9]/95 border border-[#C84B59] text-[#B83B4D] shadow-2xs">황혼 만찬 (CH.10~12)</span>
+                    </div>
+                    ${visibleChapters.map(ch => {
+                        const pt = nodeCoords[ch.id] || { x: 50, y: 50 };
+                        const unlocked = progression.isStoryChapterUnlocked(ch.id);
+                        const cleared = progression.isStoryChapterCleared(ch.id);
+                        const active = ch.id === selCh.id;
+                        const ringCls = active
+                            ? 'border-[#E05A6D] bg-[#FFF5F6] ring-4 ring-[#FFE066] scale-110 z-20'
+                            : (cleared
+                                ? 'border-[#4E8A3E] bg-[#F7FCF5] z-10'
+                                : (unlocked ? 'border-[#7A5236] bg-[#FFFDF9] z-10' : 'border-[#B89F82] bg-[#E5DBD0] opacity-75 grayscale z-0'));
+                        return `
+                            <button type="button" data-map-ch-id="${ch.id}"
+                                style="left:${pt.x}%;top:${pt.y}%;transform:translate(-50%,-50%);"
+                                class="absolute flex flex-col items-center cursor-pointer transition-transform hover:scale-110 focus:outline-none">
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-3 shadow-md flex items-center justify-center ${ringCls}">
+                                    ${getCharacterSvg(ch.enemyType, ch.enemyLevel, 36, ch.enemyVariant || null)}
+                                </div>
+                                <span class="-mt-1.5 px-1.5 py-0.2 rounded-full text-[9px] font-black border shadow-2xs ${cleared ? 'bg-[#68A357] border-[#2F6622] text-white' : (active ? 'bg-[#E05A6D] border-[#8C1D35] text-white' : 'bg-[#FFE28A] border-[#7A5236] text-[#4A2C16]')}">
+                                    ${cleared ? `✔ ${ch.id}` : `CH.${ch.id}`}
+                                </span>
+                                <span class="mt-0.5 px-2 py-0.5 rounded-md bg-[#FFFDF9]/96 border border-[#C9AE8E] text-[9px] font-bold text-[#4A3222] whitespace-nowrap max-w-[96px] truncate hidden sm:block shadow-2xs">
+                                    ${ch.title}
+                                </span>
+                            </button>
+                        `;
+                    }).join('')}
+                `;
+
+                mapBoard.querySelectorAll('[data-map-ch-id]').forEach(nodeBtn => {
+                    nodeBtn.addEventListener('click', () => {
+                        const cid = Number(nodeBtn.dataset.mapChId);
+                        if (!progression.isStoryChapterUnlocked(cid)) {
+                            nodeBtn.classList.add('shake-anim');
+                            setTimeout(() => nodeBtn.classList.remove('shake-anim'), 300);
+                            this.showToast('이전 챕터를 먼저 클리어해 주세요!', '');
+                            return;
+                        }
+                        progression.data.selectedStoryChapter = cid;
+                        progression.save();
+                        this.renderStoryScreen();
+                    });
+                });
+            }
+        }
+
+        const grid = document.getElementById('story-chapters-grid');
+        if (!grid) return;
+        grid.innerHTML = STORY_CHAPTERS.map(ch => {
+            const unlocked = progression.isStoryChapterUnlocked(ch.id);
+            const cleared = progression.isStoryChapterCleared(ch.id);
+            const active = ch.id === selCh.id;
+            return `
+                <div data-ch-id="${ch.id}" class="chapter-card ${active ? 'active-chapter' : ''} ${cleared ? 'cleared' : ''} ${!unlocked ? 'locked' : ''} rounded-2xl p-3 flex items-center gap-3">
+                    <div class="shrink-0">${getCharacterSvg(ch.enemyType, ch.enemyLevel, 44, ch.enemyVariant || null)}</div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${cleared ? 'bg-[#DFF2D8] text-[#2F6622]' : 'bg-[#FFE28A] text-[#4A2C16]'}">CH.${ch.id}</span>
+                            <span class="text-[10px] font-black text-[#8C6A4E]">${cleared ? '클리어' : (unlocked ? '도전 가능' : '잠금')}</span>
+                        </div>
+                        <div class="font-jua text-sm text-[#4A2C16] truncate mt-0.5">${ch.title}</div>
+                        <div class="text-[10px] font-bold text-[#7D5A44] truncate">${ch.location}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        grid.querySelectorAll('[data-ch-id]').forEach(card => {
+            card.addEventListener('click', () => {
+                const cid = Number(card.dataset.chId);
+                if (!progression.isStoryChapterUnlocked(cid)) {
+                    card.classList.add('shake-anim');
+                    setTimeout(() => card.classList.remove('shake-anim'), 300);
+                    this.showToast('이전 챕터를 먼저 클리어해 주세요!', '');
+                    return;
+                }
+                progression.data.selectedStoryChapter = cid;
+                progression.save();
+                this.renderStoryScreen();
             });
         });
     }
@@ -17472,12 +18498,15 @@ class MinimalBreadGame {
                         shieldAbsorbed += absorbed;
                         remain -= absorbed;
                     }
+                    // 보스 중갑 보정: 기본 피해가 과도하게 녹아내리지 않도록 살짝 완충
+                    const armorScale = boss.id === 'cheese_titan' ? 0.84 : (boss.id === 'caramel_dragon' ? 0.88 : (boss.id === 'marshmallow_king' ? 0.91 : 0.94));
+                    remain = Math.max(8, Math.round(remain * armorScale));
                     boss.hp = Math.max(0, boss.hp - remain);
                 }
 
                 if (sk.burn) {
                     boss.burnTurns = Math.max(boss.burnTurns, sk.burn);
-                    boss.burnDmg = Math.max(boss.burnDmg, Math.round(member.baseAtk * 0.42));
+                    boss.burnDmg = Math.max(boss.burnDmg, Math.round(member.baseAtk * 0.34));
                     descParts.push(`화상 ${sk.burn}턴`);
                 }
                 if (sk.defDown) {
@@ -17655,8 +18684,9 @@ class MinimalBreadGame {
         }
 
         const avgLv = Math.round(party.reduce((s, m) => s + m.level, 0) / party.length);
-        const weakenMult = (boss.weakenTurns > 0 ? 0.8 : 1.0) * (boss.syrupWeakenTurns > 0 ? 0.85 : 1.0);
-        const teamGuardMult = battle.teamGuardTurns > 0 ? 0.75 : 1.0;
+        const weakenMult = (boss.weakenTurns > 0 ? 0.82 : 1.0) * (boss.syrupWeakenTurns > 0 ? 0.86 : 1.0);
+        const teamGuardMult = battle.teamGuardTurns > 0 ? 0.78 : 1.0;
+        const enrageMult = boss.hp <= boss.maxHp * 0.35 ? 1.18 : 1.0;
         boss.attackCount += 1;
 
         let actionName = '강타';
@@ -17665,17 +18695,17 @@ class MinimalBreadGame {
         const applyDmgTo = (idx, rawBase, extraBurn = 0, spDrain = 0) => {
             const target = party[idx];
             if (!target || target.hp <= 0) return 0;
-            const guardMult = target.guarding ? 0.5 : 1.0;
-            const crumbDefMult = target.crumbTurns > 0 ? 0.9 : 1.0;
+            const guardMult = target.guarding ? 0.52 : 1.0;
+            const crumbDefMult = target.crumbTurns > 0 ? 0.91 : 1.0;
             const hadButter = Boolean(target.butterShield);
-            const butterMult = hadButter ? 0.6 : 1.0;
-            const dmg = Math.max(12, Math.round(rawBase * weakenMult * teamGuardMult * guardMult * crumbDefMult * butterMult * (0.94 + Math.random() * 0.12)));
+            const butterMult = hadButter ? 0.62 : 1.0;
+            const dmg = Math.max(18, Math.round(rawBase * weakenMult * teamGuardMult * enrageMult * guardMult * crumbDefMult * butterMult * (0.95 + Math.random() * 0.14)));
             target.hp = Math.max(0, target.hp - dmg);
             if (hadButter) target.butterShield = false;
             if (!hitIndices.includes(idx)) hitIndices.push(idx);
             if (extraBurn > 0) {
                 target.burnTurns = Math.max(target.burnTurns, extraBurn);
-                target.burnDmg = Math.max(target.burnDmg, 36 + boss.tier * 8);
+                target.burnDmg = Math.max(target.burnDmg, 52 + boss.tier * 12);
             }
             if (spDrain > 0) {
                 target.sp = Math.max(0, target.sp - spDrain);
@@ -17689,53 +18719,56 @@ class MinimalBreadGame {
         if (boss.id === 'marshmallow_king') {
             if (boss.attackCount % 2 === 1) {
                 actionName = '쫀득 마시멜로 보호막';
-                const shieldAmt = 280 + boss.tier * 50;
+                const shieldAmt = 520 + boss.tier * 85;
                 boss.shield += shieldAmt;
+                const regenAmt = Math.round(boss.maxHp * 0.04);
+                boss.hp = Math.min(boss.maxHp, boss.hp + regenAmt);
                 const tgt = livingIndices[Math.floor(Math.random() * livingIndices.length)];
-                const d = applyDmgTo(tgt, 130 + boss.tier * 20 + (avgLv - 1) * 12);
-                descParts.push(`보호막 +${shieldAmt}`, `${party[tgt].name} -${d}`);
+                const d = applyDmgTo(tgt, 210 + boss.tier * 28 + (avgLv - 1) * 16);
+                descParts.push(`재생 +${regenAmt}`, `보호막 +${shieldAmt}`, `${party[tgt].name} -${d}`);
             } else {
                 actionName = '초코 분수 폭격';
-                const aoeBase = 100 + boss.tier * 14 + (avgLv - 1) * 9;
-                livingIndices.forEach(i => applyDmgTo(i, aoeBase, 0, 10));
-                descParts.push('아군 전체 피해 + SP -10');
+                const aoeBase = 165 + boss.tier * 20 + (avgLv - 1) * 12;
+                livingIndices.forEach(i => applyDmgTo(i, aoeBase, 0, 16));
+                descParts.push('아군 전체 피해 + SP -16');
             }
         } else if (boss.id === 'caramel_dragon') {
             if (boss.attackCount % 2 === 0) {
                 actionName = '호박 카라멜 브레스';
-                const aoeBase = 112 + boss.tier * 15 + (avgLv - 1) * 9;
+                const aoeBase = 185 + boss.tier * 22 + (avgLv - 1) * 13;
                 livingIndices.forEach(i => applyDmgTo(i, aoeBase, 2));
                 descParts.push('아군 전체 화상 2턴');
             } else {
                 actionName = '달콤한 발톱 강타';
                 const tgt = livingIndices[Math.floor(Math.random() * livingIndices.length)];
-                const d = applyDmgTo(tgt, 195 + boss.tier * 24 + (avgLv - 1) * 13, 1);
+                const d = applyDmgTo(tgt, 310 + boss.tier * 34 + (avgLv - 1) * 18, 2);
                 descParts.push(`${party[tgt].name} -${d} · 화상`);
             }
         } else if (boss.id === 'cheese_titan') {
             if (!boss.phaseBurstDone && boss.hp <= boss.maxHp * 0.5) {
                 boss.phaseBurstDone = true;
                 actionName = '황금 퐁듀 대폭발!';
-                const aoeBase = 135 + boss.tier * 16 + (avgLv - 1) * 10;
-                livingIndices.forEach(i => applyDmgTo(i, aoeBase, 0, 18));
-                descParts.push('페이즈 폭발! 전체 피해 + SP -18');
+                const aoeBase = 235 + boss.tier * 24 + (avgLv - 1) * 14;
+                boss.shield += 650;
+                livingIndices.forEach(i => applyDmgTo(i, aoeBase, 0, 24));
+                descParts.push('페이즈 폭발! 보호막 +650 · 전체 피해 + SP -24');
             } else {
                 actionName = '치즈 퐁듀 속박';
-                const aoeBase = 105 + boss.tier * 14 + (avgLv - 1) * 9;
-                livingIndices.forEach(i => applyDmgTo(i, aoeBase, 0, 12));
-                descParts.push('아군 전체 피해 + SP -12');
+                const aoeBase = 175 + boss.tier * 20 + (avgLv - 1) * 12;
+                livingIndices.forEach(i => applyDmgTo(i, aoeBase, 0, 18));
+                descParts.push('아군 전체 피해 + SP -18');
             }
         } else {
             // 오븐 골렘
             if (boss.attackCount % 3 === 2) {
                 actionName = '강철 화덕 방어 태세';
                 boss.guardTurns = 1;
-                boss.shield += 180;
-                descParts.push('피해 -35% · 보호막 +180');
+                boss.shield += 420;
+                descParts.push('피해 -35% · 보호막 +420');
             } else {
                 actionName = '묵직한 오븐 분쇄기';
                 const tgt = livingIndices[Math.floor(Math.random() * livingIndices.length)];
-                const d = applyDmgTo(tgt, 200 + boss.tier * 24 + (avgLv - 1) * 14);
+                const d = applyDmgTo(tgt, 320 + boss.tier * 34 + (avgLv - 1) * 19);
                 descParts.push(`${party[tgt].name} -${d}`);
             }
         }
@@ -17825,8 +18858,14 @@ class MinimalBreadGame {
         this.renderRankedArenaBattleState();
 
         const sugarBonus = progression.data.p1Pet === 'sugar' ? 1.15 : 1.0;
-        const coins = Math.round((victory ? (140 + battle.boss.tier * 40) : 45) * sugarBonus);
-        const exp = Math.round((victory ? (90 + battle.boss.tier * 30) : 35) * sugarBonus);
+        const coins = Math.round((victory ? (240 + battle.boss.tier * 65) : 55) * sugarBonus);
+        const exp = Math.round((victory ? (150 + battle.boss.tier * 45) : 40) * sugarBonus);
+        const aliveCnt = battle.party.filter(m => m.hp > 0).length;
+        const rpResult = progression.applyRankedMatchResult(victory, {
+            round: battle.round,
+            aliveCount: aliveCnt,
+            totalCount: battle.party.length
+        });
 
         progression.addCoins(coins);
         const leveledUp = progression.addExp(exp);
@@ -17841,10 +18880,18 @@ class MinimalBreadGame {
             if (this.state !== 'ranked_arena') return;
             this.hideRankedActionZoom();
             const overlay = document.getElementById('ranked-result-overlay');
+            const badgeEl = document.getElementById('ranked-result-badge');
             const titleEl = document.getElementById('ranked-result-title');
             const subEl = document.getElementById('ranked-result-sub');
             const rewardEl = document.getElementById('ranked-result-reward');
             const statsEl = document.getElementById('ranked-result-stats');
+            const rpSign = rpResult.deltaRp > 0 ? `+${rpResult.deltaRp}` : `${rpResult.deltaRp}`;
+            if (badgeEl) {
+                if (rpResult.promoted) badgeEl.textContent = `🎉 승급! ${rpResult.nextTier.name}`;
+                else if (rpResult.demotionProtected) badgeEl.textContent = `🛡️ 강등 보호 발동 (${rpResult.nextTier.name})`;
+                else if (rpResult.demoted) badgeEl.textContent = `강등 · ${rpResult.nextTier.name}`;
+                else badgeEl.textContent = `${rpResult.nextTier.name} · ${rpResult.nextRp} RP`;
+            }
             if (titleEl) {
                 titleEl.textContent = victory ? '레이드 승리!' : '레이드 패배';
                 titleEl.className = victory
@@ -17852,15 +18899,24 @@ class MinimalBreadGame {
                     : 'font-jua text-3xl sm:text-4xl text-[#3F53AD]';
             }
             if (subEl) subEl.textContent = `${battle.boss.arenaName} · ${battle.boss.name}`;
-            if (rewardEl) rewardEl.textContent = `+${exp} EXP · +${coins} G${leveledUp ? ' (LEVEL UP!)' : ''}`;
-            const aliveCnt = battle.party.filter(m => m.hp > 0).length;
-            if (statsEl) statsEl.textContent = `진행 라운드: ${battle.round}턴 · 생존 팀원: ${aliveCnt}/3 · 선공: ${battle.firstSide === 'player' ? '우리 팀' : '보스'}`;
+            if (rewardEl) rewardEl.textContent = `+${exp} EXP · +${coins} G · ${rpSign} RP${leveledUp ? ' (LEVEL UP!)' : ''}`;
+            const bonusStr = rpResult.bonusNotes.length ? ` (${rpResult.bonusNotes.join(', ')})` : '';
+            const shieldStr = rpResult.demotionProtected
+                ? ' · 강등 보호 구간으로 RP 유지'
+                : (rpResult.remainingShield > 0 ? ' · 강등 보호 1회 보유' : '');
+            if (statsEl) statsEl.textContent = `랭크: ${rpResult.nextTier.name} (${rpResult.nextRp} RP)${bonusStr} · ${battle.round}턴 · 생존 ${aliveCnt}/3${shieldStr}`;
             overlay?.classList.remove('hidden');
+
+            if (rpResult.promoted) {
+                this.showToast(`🏆 [${rpResult.nextTier.name}] 등급 승급!`, `강등 보호 1회가 부여되었습니다 (${rpResult.nextRp} RP)`);
+            } else if (rpResult.demotionProtected) {
+                this.showToast(`🛡️ 강등 보호 구간 발동!`, `${rpResult.nextTier.name} 등급이 유지되었습니다 (${rpResult.nextRp} RP)`);
+            }
 
             const rematchBtn = document.getElementById('btn-ranked-result-rematch');
             const lobbyBtn = document.getElementById('btn-ranked-result-lobby');
             if (rematchBtn) rematchBtn.onclick = () => this.startRankedMatchmaking();
-            if (lobbyBtn) lobbyBtn.onclick = () => this.setScreen('lobby');
+            if (lobbyBtn) lobbyBtn.onclick = () => this.setScreen('ranked_lobby');
         }, 620);
     }
 
