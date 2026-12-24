@@ -247,6 +247,70 @@
             animation: spinRays 9s linear infinite;
         }
 
+        /* 토스터기 레버 내림 & 투입구 발광 애니메이션 */
+        @keyframes gachaLeverBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(7px); }
+        }
+        #gacha-toaster-lever {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: gachaLeverBob 1.15s ease-in-out infinite;
+        }
+        #gacha-toaster-lever.lever-down {
+            animation: none;
+            transform: translateY(26px);
+        }
+        #gacha-toaster-slot-glow {
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        #gacha-toaster-slot-glow.glow-on {
+            opacity: 1;
+        }
+        @keyframes gachaFlashPop {
+            0% { transform: translate(-50%, 0) scale(0.2); opacity: 0; }
+            35% { transform: translate(-50%, -44px) scale(1.25); opacity: 1; }
+            100% { transform: translate(-50%, -78px) scale(1.85); opacity: 0; }
+        }
+        .gacha-flash-pop {
+            animation: gachaFlashPop 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes gachaLightRise {
+            0% { transform: translate(-50%, 10px) scale(0.3); opacity: 0; }
+            35% { transform: translate(-50%, -36px) scale(1.1); opacity: 1; }
+            72% { transform: translate(-50%, -68px) scale(1.35); opacity: 1; }
+            100% { transform: translate(-50%, -84px) scale(1.9); opacity: 0; }
+        }
+        .gacha-light-rise {
+            animation: gachaLightRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes gachaSparkBurst {
+            0% { transform: translate(-50%, 0) scale(0.2); opacity: 0; }
+            25% { opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--sx, 0px)), var(--sy, -60px)) scale(1.15); opacity: 0; }
+        }
+        .gacha-spark-dot {
+            position: absolute;
+            bottom: 58px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #FFFFFF 0%, #FFE066 65%, #F59E0B 100%);
+            box-shadow: 0 0 10px #FFE066;
+            pointer-events: none;
+            animation: gachaSparkBurst 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes gachaToastRise {
+            0% { transform: translateY(44px) scale(0.45); opacity: 0; }
+            62% { transform: translateY(-14px) scale(1.08); opacity: 1; }
+            100% { transform: translateY(0px) scale(1); opacity: 1; }
+        }
+        .gacha-toast-rise {
+            animation: gachaToastRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
         .story-btn {
             background: #FFD1DC;
             border: 2.5px solid #8C3B4A;
@@ -951,97 +1015,289 @@
         </div>
 
         <!-- 베이커리 상점 화면 -->
-        <div id="shop-screen" class="hidden absolute inset-0 bg-[#FAF3E8] flex flex-col justify-between p-3 sm:p-5 z-30 overflow-hidden select-none">
-            <div class="flex items-center justify-between gap-2 shrink-0">
+        <div id="shop-screen" class="hidden absolute inset-0 bg-gradient-to-b from-[#F2F9FF] via-[#DCEEFF] to-[#C4E1FA] flex flex-col justify-between p-3 sm:p-5 z-30 overflow-hidden select-none">
+            <!-- 냉장고 내부 배경 일러스트 레이어 -->
+            <svg viewBox="0 0 1280 720" class="pointer-events-none absolute inset-0 w-full h-full z-0" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="fridgeWallGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F7FBFF"/>
+                        <stop offset="45%" stop-color="#E1F0FF"/>
+                        <stop offset="100%" stop-color="#C8E2FA"/>
+                    </linearGradient>
+                    <radialGradient id="fridgeLampGlow" cx="50%" cy="6%" r="55%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                        <stop offset="45%" stop-color="#E6F4FF" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#C8E2FA" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- 냉장고 안쪽 본체 벽면 & 상단 조명 -->
+                <rect width="1280" height="720" fill="url(#fridgeWallGrad)"/>
+                <rect width="1280" height="720" fill="url(#fridgeLampGlow)"/>
+
+                <!-- 외곽 냉장고 도어 프레임 & 고무 패킹 -->
+                <rect x="0" y="0" width="1280" height="720" fill="none" stroke="#9AC4E8" stroke-width="26"/>
+                <rect x="18" y="18" width="1244" height="684" rx="28" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.85"/>
+                <rect x="28" y="28" width="1224" height="664" rx="22" fill="none" stroke="#B6D6F2" stroke-width="3"/>
+
+                <!-- 상단 LED 실내등 -->
+                <rect x="490" y="16" width="300" height="18" rx="9" fill="#FFFFFF" stroke="#B6D6F2" stroke-width="2"/>
+                <rect x="520" y="20" width="240" height="8" rx="4" fill="#FFFDF5"/>
+
+                <!-- 등판 냉기 통풍구 (에어 벤트) -->
+                <g fill="#BBD9F2" opacity="0.65">
+                    <rect x="520" y="76" width="240" height="8" rx="4"/>
+                    <rect x="540" y="92" width="200" height="7" rx="3.5"/>
+                    <rect x="560" y="107" width="160" height="7" rx="3.5"/>
+                </g>
+
+                <!-- 유리 선반 1단 -->
+                <g>
+                    <rect x="48" y="220" width="1184" height="14" rx="6" fill="#FFFFFF" opacity="0.78" stroke="#9EC6E8" stroke-width="2"/>
+                    <rect x="48" y="232" width="1184" height="5" rx="2.5" fill="#9EC6E8" opacity="0.45"/>
+                </g>
+
+                <!-- 유리 선반 2단 -->
+                <g>
+                    <rect x="48" y="405" width="1184" height="14" rx="6" fill="#FFFFFF" opacity="0.78" stroke="#9EC6E8" stroke-width="2"/>
+                    <rect x="48" y="417" width="1184" height="5" rx="2.5" fill="#9EC6E8" opacity="0.45"/>
+                </g>
+
+                <!-- 하단 신선실(야채칸) 서랍 라인 -->
+                <g opacity="0.72">
+                    <rect x="76" y="545" width="540" height="135" rx="18" fill="#E9F5FF" stroke="#8FBDE6" stroke-width="3"/>
+                    <rect x="664" y="545" width="540" height="135" rx="18" fill="#E9F5FF" stroke="#8FBDE6" stroke-width="3"/>
+                    <rect x="276" y="565" width="140" height="12" rx="6" fill="#FFFFFF" stroke="#8FBDE6" stroke-width="2"/>
+                    <rect x="864" y="565" width="140" height="12" rx="6" fill="#FFFFFF" stroke="#8FBDE6" stroke-width="2"/>
+                </g>
+
+                <!-- 은은한 냉기 입자 & 반짝임 -->
+                <g fill="#FFFFFF" opacity="0.72">
+                    <circle cx="140" cy="145" r="5"/>
+                    <circle cx="240" cy="310" r="3.5"/>
+                    <circle cx="1090" cy="170" r="5.5"/>
+                    <circle cx="1155" cy="325" r="4"/>
+                    <circle cx="180" cy="490" r="4.5"/>
+                    <circle cx="1040" cy="495" r="3.5"/>
+                </g>
+            </svg>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 shrink-0">
                 <button id="btn-shop-back" type="button" class="px-3.5 py-2 rounded-2xl bg-[#FFFDF9] hover:bg-[#FFE28A] border-2 border-[#7A5236] shadow-2xs font-jua text-sm sm:text-base text-[#4A2C16] flex items-center gap-1.5 transition cursor-pointer">
                     <span>← 로비로</span>
                 </button>
-
                 <div class="text-center">
-                    <h2 class="font-jua text-xl sm:text-3xl text-[#5C3A21] leading-none">주방 베이커리 상점</h2>
-                    <p class="text-[11px] font-bold text-[#8C6A4E] mt-0.5">브런치 캐릭터·동료 펫 뽑기와 성장 아이템을 만나보세요!</p>
+                    <h2 class="font-jua text-xl sm:text-3xl text-[#2B4C7E] leading-none">베이커리 냉장고 상점</h2>
+                    <p class="text-[11px] font-bold text-[#4A6FA5] mt-0.5">토스터기 뽑기로 새로운 캐릭터와 동료 펫을 만나보세요!</p>
                 </div>
-
-                <div class="flex items-center gap-1.5 bg-[#FFFDF9] border-2 border-[#D4B475] rounded-2xl px-3 py-1.5 shadow-2xs">
+                <div class="flex items-center gap-1.5 bg-[#FFFDF9]/95 border-2 border-[#D4B475] rounded-2xl px-3 py-1.5 shadow-2xs">
                     <span class="text-xs font-black text-[#8C6218]">보유 코인</span>
                     <span id="shop-coins-text" class="font-jua text-sm sm:text-base text-[#6E4A0E]">300 G</span>
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto my-3 pr-1">
-                <div class="max-w-4xl mx-auto space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        <!-- 캐릭터 뽑기 -->
-                        <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#E6C5CA] p-4 shadow-xs flex flex-col justify-between gap-3">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span class="font-jua text-lg text-[#B83B4D]">브런치 캐릭터 뽑기</span>
-                                    <span id="shop-char-count" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#FDE4E8] text-[#B83B4D]">보유 0 / 0</span>
-                                </div>
-                                <p id="shop-char-gacha-desc" class="text-xs font-bold text-[#7D5A44]"></p>
-                                <div id="shop-char-preview" class="grid grid-cols-4 gap-2 mt-3"></div>
-                            </div>
-                            <button id="btn-shop-gacha-char" type="button" class="clean-btn w-full rounded-2xl py-2.5 font-jua text-base">
-                                캐릭터 뽑기 (150 G)
-                            </button>
-                        </div>
-
-                        <!-- 펫 뽑기 -->
-                        <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#C5CEE8] p-4 shadow-xs flex flex-col justify-between gap-3">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span class="font-jua text-lg text-[#3F53AD]">동료 펫 뽑기</span>
-                                    <span id="shop-pet-count" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#E6ECFC] text-[#3F53AD]">보유 0 / 0</span>
-                                </div>
-                                <p class="text-xs font-bold text-[#7D5A44]">전투를 돕는 귀여운 주방 펫을 소환하세요! (중복 시 +80 G 환급)</p>
-                                <div id="shop-pet-preview" class="grid grid-cols-3 gap-2 mt-3"></div>
-                            </div>
-                            <button id="btn-shop-gacha-pet" type="button" class="clean-btn w-full rounded-2xl py-2.5 font-jua text-base">
-                                펫 뽑기 (120 G)
-                            </button>
-                        </div>
+            <div class="relative z-10 flex-1 overflow-hidden my-3">
+                <div class="max-w-5xl mx-auto h-full flex flex-col sm:flex-row gap-3">
+                    <!-- 좌측 세로 3분할 버튼 바 -->
+                    <div class="flex sm:flex-col gap-2 sm:w-28 shrink-0">
+                        <button type="button" data-shop-tab="char" class="shop-tab-btn flex-1 sm:flex-none flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl border-2 border-[#2B5B8C] bg-gradient-to-b from-[#7CC4FA] to-[#3B82D6] text-white font-jua text-xs sm:text-sm shadow-[0_3px_0_#21476E] cursor-pointer transition">
+                            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect x="6" y="6" width="20" height="20" rx="5" fill="#D89654" stroke="#4A2C16" stroke-width="2.2"/>
+                                <rect x="8.5" y="8.5" width="15" height="15" rx="3" fill="#FFF9EE"/>
+                                <path d="M8.5 10.5C8.5 9.4 9.4 8.5 10.5 8.5H21.5C22.6 8.5 23.5 9.4 23.5 10.5V13.5H19V15.5H15.5V13.5H12.5V15H8.5V10.5Z" fill="#EC4863"/>
+                                <circle cx="12.5" cy="18.2" r="1.4" fill="#4A2C16"/>
+                                <circle cx="19.5" cy="18.2" r="1.4" fill="#4A2C16"/>
+                                <path d="M14.3 20.8Q16 22.3 17.7 20.8" stroke="#4A2C16" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                            <span>캐릭터</span>
+                        </button>
+                        <button type="button" data-shop-tab="pet" class="shop-tab-btn flex-1 sm:flex-none flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl border-2 border-[#9AC4E8] bg-[#F8FCFF] text-[#2B4C7E] font-jua text-xs sm:text-sm hover:border-[#4A80B8] cursor-pointer transition">
+                            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <ellipse cx="16" cy="20" rx="7" ry="6" fill="#FFE28A" stroke="#4A2C16" stroke-width="2"/>
+                                <circle cx="9.2" cy="13.5" r="2.9" fill="#FF9EB0" stroke="#4A2C16" stroke-width="1.8"/>
+                                <circle cx="13.6" cy="9.2" r="2.9" fill="#FF9EB0" stroke="#4A2C16" stroke-width="1.8"/>
+                                <circle cx="18.4" cy="9.2" r="2.9" fill="#FF9EB0" stroke="#4A2C16" stroke-width="1.8"/>
+                                <circle cx="22.8" cy="13.5" r="2.9" fill="#FF9EB0" stroke="#4A2C16" stroke-width="1.8"/>
+                                <ellipse cx="16" cy="20.2" rx="3.4" ry="2.6" fill="#FFF8E7"/>
+                            </svg>
+                            <span>동료 펫</span>
+                        </button>
+                        <button type="button" data-shop-tab="item" class="shop-tab-btn flex-1 sm:flex-none flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl border-2 border-[#9AC4E8] bg-[#F8FCFF] text-[#2B4C7E] font-jua text-xs sm:text-sm hover:border-[#4A80B8] cursor-pointer transition">
+                            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <path d="M16 4L18.8 11.2L26 14L18.8 16.8L16 24L13.2 16.8L6 14L13.2 11.2L16 4Z" fill="#FFE066" stroke="#4A2C16" stroke-width="2" stroke-linejoin="round"/>
+                                <circle cx="24" cy="23.5" r="3" fill="#7EDDD3" stroke="#1E6B68" stroke-width="1.7"/>
+                                <path d="M7.5 22L8.4 24.4L10.8 25.3L8.4 26.2L7.5 28.6L6.6 26.2L4.2 25.3L6.6 24.4L7.5 22Z" fill="#FFFFFF" stroke="#2B5B8C" stroke-width="1.2" stroke-linejoin="round"/>
+                            </svg>
+                            <span>주방 성장</span>
+                        </button>
                     </div>
 
-                    <!-- 성장 아이템 -->
-                    <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#DEC7A8] p-4 shadow-xs space-y-2.5">
-                        <div class="font-jua text-base sm:text-lg text-[#5C3A21]">주방 성장 아이템</div>
-                        <div id="shop-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                    <!-- 우측 상점 패널 영역 -->
+                    <div class="flex-1 overflow-y-auto pr-1 space-y-3">
+                        <div id="shop-panel-char" class="rounded-3xl bg-[#FFFFFF]/92 border-2 border-[#9AC4E8] p-4 shadow-xs space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-jua text-base sm:text-lg text-[#2B4C7E]">캐릭터 뽑기</div>
+                                    <p id="shop-char-gacha-desc" class="text-xs font-bold text-[#4A6FA5] mt-0.5"></p>
+                                </div>
+                                <span id="shop-char-count" class="px-2.5 py-1 rounded-full bg-[#E6F4FF] border border-[#9AC4E8] text-xs font-black text-[#2B4C7E]">보유 1 / 4</span>
+                            </div>
+                            <div id="shop-char-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                            <div class="flex justify-end">
+                                <button id="btn-shop-gacha-char" type="button" class="rounded-full px-6 py-2.5 font-jua text-sm text-white border-2 border-[#21476E] bg-gradient-to-b from-[#7CC4FA] to-[#3B82D6] shadow-[0_4px_0_#21476E] hover:brightness-105 active:translate-y-0.5 cursor-pointer inline-flex items-center gap-1.5">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <rect x="4" y="6" width="16" height="13" rx="4" fill="#E6F7FF" stroke="#21476E" stroke-width="2"/>
+                                        <rect x="7" y="4" width="10" height="3" rx="1.5" fill="#FFE066" stroke="#21476E" stroke-width="1.5"/>
+                                        <circle cx="12" cy="12.5" r="3" fill="#7CC4FA" stroke="#21476E" stroke-width="1.6"/>
+                                    </svg>
+                                    <span>캐릭터 뽑기 (150 G)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="shop-panel-pet" class="hidden rounded-3xl bg-[#FFFFFF]/92 border-2 border-[#9AC4E8] p-4 shadow-xs space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-jua text-base sm:text-lg text-[#2B4C7E]">동료 펫 뽑기</div>
+                                    <p class="text-xs font-bold text-[#4A6FA5] mt-0.5">전투를 도와주는 귀여운 동료 펫 소환! (중복 미출현)</p>
+                                </div>
+                                <span id="shop-pet-count" class="px-2.5 py-1 rounded-full bg-[#E3FBF8] border border-[#7EDDD3] text-xs font-black text-[#1E6B68]">보유 0 / 6</span>
+                            </div>
+                            <div id="shop-pet-preview" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                            <div class="flex justify-end">
+                                <button id="btn-shop-gacha-pet" type="button" class="rounded-full px-6 py-2.5 font-jua text-sm text-white border-2 border-[#1E6B68] bg-gradient-to-b from-[#7EDDD3] to-[#2FA49E] shadow-[0_4px_0_#1E6B68] hover:brightness-105 active:translate-y-0.5 cursor-pointer inline-flex items-center gap-1.5">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <ellipse cx="12" cy="15" rx="5.2" ry="4.5" fill="#FFFDF9" stroke="#1E6B68" stroke-width="1.8"/>
+                                        <circle cx="7" cy="10" r="2.2" fill="#FFE28A" stroke="#1E6B68" stroke-width="1.5"/>
+                                        <circle cx="10.4" cy="7" r="2.2" fill="#FFE28A" stroke="#1E6B68" stroke-width="1.5"/>
+                                        <circle cx="13.6" cy="7" r="2.2" fill="#FFE28A" stroke="#1E6B68" stroke-width="1.5"/>
+                                        <circle cx="17" cy="10" r="2.2" fill="#FFE28A" stroke="#1E6B68" stroke-width="1.5"/>
+                                    </svg>
+                                    <span>펫 뽑기 (120 G)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="shop-panel-item" class="hidden rounded-3xl bg-[#FFFFFF]/92 border-2 border-[#9AC4E8] p-4 shadow-xs space-y-2.5">
+                            <div class="font-jua text-base sm:text-lg text-[#2B4C7E]">주방 성장 아이템</div>
+                            <div id="shop-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- 뽑기 연출 오버레이 -->
-        <div id="gacha-overlay" class="hidden fixed inset-0 bg-[#2C1A10]/75 backdrop-blur-xs flex items-center justify-center p-4 z-50 select-none">
-            <div class="bg-[#FFFDF9] border-3 border-[#8C6232] rounded-3xl p-5 sm:p-7 max-w-sm w-full shadow-2xl flex flex-col items-center text-center space-y-4 relative overflow-hidden">
-                <div id="gacha-rays" class="hidden gacha-rays-spin pointer-events-none absolute -top-16 w-64 h-64 rounded-full bg-gradient-to-tr from-[#FFE28A]/45 via-transparent to-[#FFD1DC]/45"></div>
+        <div id="gacha-overlay" class="hidden fixed inset-0 bg-[#FFFDF9] flex items-center justify-center p-0 z-50 select-none">
+            <div class="bg-gradient-to-b from-[#FFFDF9] via-[#FFF6E5] to-[#F7E8CF] w-full h-full p-5 sm:p-8 flex flex-col items-center justify-between text-center relative overflow-hidden">
+                <div id="gacha-rays" class="hidden gacha-rays-spin pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] sm:w-[720px] sm:h-[720px] rounded-full bg-gradient-to-tr from-[#FFE28A]/45 via-transparent to-[#FFD1DC]/45"></div>
 
-                <h3 id="gacha-stage-title" class="font-jua text-xl sm:text-2xl text-[#4A2C16] z-10">도마 위 선물 상자 도착!</h3>
+                <div class="w-full max-w-2xl flex items-center justify-between gap-2 z-10">
+                    <span class="w-16"></span>
+                    <h3 id="gacha-stage-title" class="font-jua text-2xl sm:text-3xl text-[#4A2C16] flex-1 text-center">레버를 내려주세요!</h3>
+                    <button id="btn-gacha-skip" type="button" class="px-3 py-1.5 rounded-xl bg-[#EFE6D8] hover:bg-[#FFE28A] border-2 border-[#8C6232] font-jua text-xs text-[#4A2C16] cursor-pointer shrink-0">
+                        건너뛰기 ⏭
+                    </button>
+                </div>
 
-                <div id="gacha-anim-stage" class="relative h-36 w-full flex items-center justify-center cursor-pointer z-10">
-                    <div id="gacha-box-wrap" class="relative w-24 h-24 flex items-center justify-center">
-                        <div id="gacha-box-lid" class="absolute -top-2 w-28 h-7 rounded-xl bg-[#FFE28A] border-2.5 border-[#5A3B28] z-20"></div>
-                        <div class="w-24 h-20 mt-4 rounded-2xl bg-[#E05A6D] border-2.5 border-[#5A3B28] flex items-center justify-center">
-                            <div class="w-5 h-20 bg-[#FFE28A] border-x-2 border-[#5A3B28]"></div>
-                        </div>
+                <!-- 뽑기/아이템 모드 전환 탭 (기본: 캐릭터 뽑기) -->
+                <div id="gacha-mode-tabs" class="w-full max-w-md grid grid-cols-3 gap-1.5 bg-[#FAF3E8] border-2 border-[#DEC7A8] rounded-2xl p-1 z-10">
+                    <button type="button" data-gacha-tab="char" class="gacha-tab-btn py-1.5 rounded-xl font-jua text-xs bg-[#FFE28A] border border-[#7A5236] text-[#4A2C16] cursor-pointer">
+                        캐릭터 뽑기
+                    </button>
+                    <button type="button" data-gacha-tab="pet" class="gacha-tab-btn py-1.5 rounded-xl font-jua text-xs text-[#6E503B] hover:bg-[#FFFDF9] cursor-pointer">
+                        펫 뽑기
+                    </button>
+                    <button type="button" data-gacha-tab="item" class="gacha-tab-btn py-1.5 rounded-xl font-jua text-xs text-[#6E503B] hover:bg-[#FFFDF9] cursor-pointer">
+                        성장 아이템
+                    </button>
+                </div>
+
+                <!-- 독립 실행 버튼 (캐릭터 뽑기 / 펫 뽑기 / 주방 성장 아이템) -->
+                <div id="gacha-standalone-btns" class="w-full max-w-md grid grid-cols-3 gap-1.5 z-10">
+                    <button id="btn-overlay-gacha-char" type="button" class="clean-btn rounded-xl py-1.5 px-1 font-jua text-[11px] sm:text-xs">
+                        캐릭터 뽑기
+                    </button>
+                    <button id="btn-overlay-gacha-pet" type="button" class="clean-btn rounded-xl py-1.5 px-1 font-jua text-[11px] sm:text-xs">
+                        펫 뽑기
+                    </button>
+                    <button id="btn-overlay-gacha-item" type="button" class="clean-btn rounded-xl py-1.5 px-1 font-jua text-[11px] sm:text-xs">
+                        주방 성장 아이템
+                    </button>
+                </div>
+
+                <!-- 개별 실행 버튼 (펫 뽑기 / 캐릭터 뽑기 / 주방 성장 아이템) -->
+                <div id="gacha-individual-btns" class="w-full max-w-md grid grid-cols-3 gap-2 z-10">
+                    <button id="btn-gacha-indiv-pet" type="button" class="rounded-full py-2 px-2.5 font-jua text-xs text-white border-2 border-[#2B3A7A] bg-gradient-to-b from-[#6FA8FF] to-[#3F53AD] shadow-[0_3px_0_#2B3A7A] hover:brightness-105 active:translate-y-0.5 cursor-pointer">
+                        펫 뽑기
+                    </button>
+                    <button id="btn-gacha-indiv-char" type="button" class="rounded-full py-2 px-2.5 font-jua text-xs text-white border-2 border-[#1F6E3A] bg-gradient-to-b from-[#6EE787] to-[#2FA84F] shadow-[0_3px_0_#1F6E3A] hover:brightness-105 active:translate-y-0.5 cursor-pointer">
+                        캐릭 뽑기
+                    </button>
+                    <button id="btn-gacha-indiv-item" type="button" class="rounded-full py-2 px-2.5 font-jua text-xs text-white border-2 border-[#6B21A8] bg-gradient-to-b from-[#C084FC] to-[#9333EA] shadow-[0_3px_0_#6B21A8] hover:brightness-105 active:translate-y-0.5 cursor-pointer">
+                        주방 성장 아이템
+                    </button>
+                </div>
+
+                <div id="gacha-anim-stage" class="relative flex-1 min-h-[240px] w-full flex items-center justify-center cursor-pointer z-10" title="토스터기 측면 레버를 눌러 내려주세요!">
+                    <!-- 튀어오르는 황금빛 섬광 -->
+                    <div id="gacha-light-burst" class="hidden pointer-events-none absolute bottom-1/2 left-1/2 w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-radial from-[#FFFFFF] via-[#FFE066] to-transparent z-20" style="background: radial-gradient(circle, #FFFFFF 0%, #FFE066 42%, rgba(255,224,102,0) 74%);"></div>
+                    <!-- 토스터기 투입구에서 튀어오르는 빛나는 오브 & 별 파티클 -->
+                    <div id="gacha-light-orb" class="hidden pointer-events-none absolute bottom-1/2 left-1/2 w-16 h-16 sm:w-20 sm:h-20 rounded-full z-20" style="background: radial-gradient(circle, #FFFFFF 0%, #FFF7B2 45%, #FFE066 72%, rgba(255,224,102,0) 100%); box-shadow: 0 0 28px #FFE066, 0 0 12px #FFFFFF;"></div>
+                    <div id="gacha-spark-layer" class="pointer-events-none absolute inset-0 z-20 overflow-visible"></div>
+
+                    <div id="gacha-box-wrap" class="relative w-44 h-40 sm:w-56 sm:h-48 flex items-center justify-center">
+                        <!-- 뽑기 토스터기 -->
+                        <svg width="224" height="192" viewBox="0 0 128 112" class="w-full h-full" fill="none" aria-label="브런치 토스터기">
+                            <!-- 바닥 그림자 -->
+                            <ellipse cx="64" cy="100" rx="48" ry="8" fill="rgba(74, 46, 22, 0.18)"/>
+                            <!-- 토스트 투입구 -->
+                            <rect x="30" y="24" width="68" height="14" rx="7" fill="#4A2C16"/>
+                            <!-- 투입구 발광 -->
+                            <rect id="gacha-toaster-slot-glow" x="34" y="25" width="60" height="10" rx="5" fill="#FFE066"/>
+                            <!-- 측면 레버 홈 -->
+                            <rect x="108" y="42" width="6" height="38" rx="3" fill="#5A3B28"/>
+                            <!-- 측면 레버 손잡이 (클릭/터치 가능) -->
+                            <g id="gacha-toaster-lever" class="cursor-pointer">
+                                <rect x="101" y="40" width="22" height="11" rx="5" fill="#FFE066" stroke="#5A3B28" stroke-width="2.6"/>
+                                <line x1="106" y1="43.5" x2="118" y2="43.5" stroke="#FFFBEB" stroke-width="1.8" stroke-linecap="round"/>
+                            </g>
+                            <!-- 토스터 본체 -->
+                            <path d="M18 46C18 33 28 26 42 26H86C100 26 110 33 110 46V86C110 92 105 96 99 96H29C23 96 18 92 18 86V46Z" fill="#9ED6C8" stroke="#5A3B28" stroke-width="3.2"/>
+                            <!-- 본체 하이라이트 -->
+                            <path d="M27 46C27 38 33 34 42 34H54" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+                            <!-- 앞면 크림 패널 -->
+                            <rect x="30" y="40" width="68" height="44" rx="14" fill="#FFF8E7" stroke="#5A3B28" stroke-width="2.4"/>
+                            <!-- 다이얼 & 버튼 -->
+                            <circle cx="48" cy="64" r="9" fill="#FFE28A" stroke="#5A3B28" stroke-width="2.4"/>
+                            <line x1="48" y1="64" x2="48" y2="57" stroke="#5A3B28" stroke-width="2.4" stroke-linecap="round"/>
+                            <circle cx="72" cy="64" r="4.5" fill="#EC4863" stroke="#5A3B28" stroke-width="2"/>
+                            <circle cx="85" cy="64" r="4.5" fill="#F7B731" stroke="#5A3B28" stroke-width="2"/>
+                            <!-- 발판 -->
+                            <rect x="26" y="94" width="16" height="6" rx="3" fill="#5A3B28"/>
+                            <rect x="86" y="94" width="16" height="6" rx="3" fill="#5A3B28"/>
+                        </svg>
+                        <div id="gacha-box-lid" class="hidden"></div>
                     </div>
 
-                    <div id="gacha-reveal-unit" class="hidden absolute inset-0 flex flex-col items-center justify-center">
-                        <span id="gacha-result-badge" class="px-2.5 py-0.5 rounded-full bg-[#FFE28A] border border-[#7A5236] text-[11px] font-black text-[#4A2C16] mb-1">NEW 획득!</span>
-                        <div id="gacha-reveal-art" class="flex items-center justify-center"></div>
+                    <div id="gacha-reveal-unit" class="hidden absolute inset-0 flex flex-col items-center justify-center z-30">
+                        <span id="gacha-result-badge" class="px-3 py-1 rounded-full bg-[#FFE28A] border-2 border-[#7A5236] text-xs font-black text-[#4A2C16] mb-2">NEW 획득!</span>
+                        <div id="gacha-reveal-art" class="flex items-center justify-center scale-125 sm:scale-150"></div>
                     </div>
                 </div>
+
+                <p id="gacha-manual-hint" class="text-sm font-black text-[#B83B4D] z-10">토스터기 옆 노란 레버를 눌러 내려주세요! ▼</p>
 
                 <div id="gacha-result-info" class="hidden space-y-1 z-10">
-                    <div id="gacha-result-name" class="font-jua text-lg text-[#4A3222]"></div>
-                    <p id="gacha-result-desc" class="text-xs font-bold text-[#7D5A44]"></p>
+                    <div id="gacha-result-name" class="font-jua text-2xl text-[#4A3222]"></div>
+                    <p id="gacha-result-desc" class="text-sm font-bold text-[#7D5A44]"></p>
                 </div>
 
-                <div id="gacha-actions" class="hidden flex items-center gap-2.5 w-full z-10">
-                    <button id="btn-gacha-again" type="button" class="clean-btn flex-1 rounded-2xl py-2.5 font-jua text-sm">
+                <div id="gacha-actions" class="hidden flex items-center gap-3 w-full max-w-md z-10">
+                    <button id="btn-gacha-again" type="button" class="rounded-full flex-1 py-3 px-4 font-jua text-base text-white border-2 border-[#1F6E3A] bg-gradient-to-b from-[#6EE787] to-[#2FA84F] shadow-[0_4px_0_#1F6E3A] hover:brightness-105 active:translate-y-0.5 cursor-pointer">
                         한 번 더 뽑기
                     </button>
-                    <button id="btn-gacha-close" type="button" class="px-4 py-2.5 rounded-2xl bg-[#EFE6D8] hover:bg-[#E2D5C3] border-2 border-[#8C6232] font-jua text-sm text-[#4A3222] cursor-pointer">
+                    <button id="btn-gacha-close" type="button" class="rounded-full px-6 py-3 font-jua text-base text-white border-2 border-[#6B21A8] bg-gradient-to-b from-[#C084FC] to-[#9333EA] shadow-[0_4px_0_#6B21A8] hover:brightness-105 active:translate-y-0.5 cursor-pointer">
                         확인
                     </button>
                 </div>
@@ -1733,6 +1989,9 @@
                     <span>우편함 (오류 신고)</span>
                     <span id="admin-mailbox-badge" class="hidden px-2 py-0.2 rounded-full bg-[#E05A6D] text-white text-[10px] font-black">0</span>
                 </button>
+                <button type="button" data-admin-tab="preview" class="admin-main-tab-btn px-4 py-2 rounded-2xl border-2 border-[#DEC7A8] bg-[#FFFDF9] font-jua text-xs sm:text-sm text-[#5C3A21] cursor-pointer inline-flex items-center gap-1.5">
+                    <span>미리보기</span>
+                </button>
             </div>
 
             <div class="flex-1 overflow-y-auto my-3 pr-1">
@@ -1801,6 +2060,27 @@
                         </button>
                     </div>
                     <div id="admin-mailbox-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- 본게임 미노출 콘텐츠 미리보기 섹션 -->
+                <div id="admin-preview-section" class="hidden max-w-5xl mx-auto space-y-3.5">
+                    <div class="rounded-3xl bg-gradient-to-r from-[#EEF2FF] via-[#FFFDF9] to-[#FEF3C7] border-2.5 border-[#7A5236] p-4 shadow-xs space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-jua text-lg sm:text-xl text-[#1E1B4B]">2부 · 야식의 역습 (본게임 미노출 미리보기)</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#1E1B4B] text-[#FEF08A] text-[11px] font-black">PREVIEW ONLY</span>
+                        </div>
+                        <p class="text-xs font-bold text-[#4A3222]">로비·상점·선택 창에는 노출되지 않는 미출시 캐릭터 및 펫 리소스 미리보기입니다.</p>
+                    </div>
+
+                    <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#DEC7A8] p-4 space-y-2.5">
+                        <div class="font-jua text-base text-[#4A2C16]">미출시 캐릭터 (3종)</div>
+                        <div id="admin-preview-chars" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <div class="rounded-3xl bg-[#FFFDF9] border-2 border-[#DEC7A8] p-4 space-y-2.5">
+                        <div class="font-jua text-base text-[#4A2C16]">미출시 동료 펫 (3종)</div>
+                        <div id="admin-preview-pets" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2080,7 +2360,7 @@
             </div>
 
             <div class="relative z-10 flex-1 overflow-y-auto my-3 pr-1">
-                <div class="max-w-5xl mx-auto space-y-3.5">
+                <div class="max-w-4xl mx-auto flex flex-col sm:flex-row gap-3.5 h-full">
                     <!-- 일반 로비 스타일 중앙 쇼케이스 + 좌우 스토리/등급 카드 -->
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-center">
                         <div class="rounded-3xl bg-[#FFFDF9] border-3 border-[#6E4726] p-4 shadow-[0_6px_0_rgba(110,71,38,0.22)] space-y-2">
@@ -10372,7 +10652,8 @@ class ParkourStage {
         this.onGround = false;
         this.jumpsLeft -= 1;
         this.player.scaleX = 0.82;
-        this.player.scaleY = 1.22;
+        this.player.scaleY = 1.24;
+
         sfx.playJump();
         if (isSecondJump) {
             this.flipSpin = Math.PI * 2 * (this.player.facing || 1);
@@ -11438,6 +11719,11 @@ class MinimalBreadGame {
         this.principalityCitizens = [];
         this.principalityChatCooldown = 0;
         this.lastGachaKind = 'char';
+        this.gachaTab = 'char';
+        this.gachaItemId = 'dough_pack';
+        this.gachaPending = null;
+        this.gachaTimers = [];
+        this.gachaManualArmed = false;
         this.dialogueQueue = [];
         this.dialogueIdx = 0;
         this.dialogueChapter = null;
@@ -11445,13 +11731,13 @@ class MinimalBreadGame {
         this.dlgTypingTimer = null;
         this.dlgFullText = '';
         this.dlgTypingActive = false;
+
         this.spotlightSteps = [];
         this.spotlightIdx = 0;
         this.spotlightDoneCallback = null;
         this.spotlightTypingTimer = null;
         this.spotlightFullText = '';
         this.spotlightTypingActive = false;
-        this._pendingParkourItemDrop = null;
 
         this.rankedState = {
             phase: 'idle',
@@ -11467,24 +11753,243 @@ class MinimalBreadGame {
             turnTimers: []
         };
 
-        this.multiBridge = new CodeMultiplayerBridge(this);
-        this.lastTime = performance.now();
+        this.multiBridge = new window.CodeMultiplayerBridge(this);
 
         this.resizeCanvas();
-        this.bindEvents();
         this.setDeviceMode(this.deviceMode);
+        this.bindEvents();
         this.setScreen('login');
+        this.lastTime = performance.now();
         requestAnimationFrame((t) => this.loop(t));
     }
 
     resizeCanvas() {
-        const container = this.canvas.parentElement;
-        WORLD_W = Math.max(320, container ? container.clientWidth : window.innerWidth);
-        WORLD_H = Math.max(320, container ? container.clientHeight : window.innerHeight);
-        this.canvas.width = WORLD_W;
-        this.canvas.height = WORLD_H;
-        if (this.hasActiveSpotlight()) {
+        const container = document.getElementById('canvas-container');
+        if (!this.canvas || !container) return;
+        const w = Math.max(320, container.clientWidth || window.innerWidth || 1280);
+        const h = Math.max(240, container.clientHeight || window.innerHeight || 720);
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        this.canvas.width = Math.round(w * dpr);
+        this.canvas.height = Math.round(h * dpr);
+        if (this.ctx) {
+            this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        WORLD_W = w;
+        WORLD_H = h;
+        if (this.state === 'principality') {
+            this.resetKingdomCamera();
+        } else if (this.hasActiveSpotlight()) {
             this.positionLobbySpotlight();
+        }
+    }
+
+    clearGachaTimers() {
+        if (Array.isArray(this.gachaTimers)) {
+            this.gachaTimers.forEach(t => clearTimeout(t));
+        }
+        this.gachaTimers = [];
+    }
+
+    spawnGachaToasterLightSparks() {
+        const sparkLayer = document.getElementById('gacha-spark-layer');
+        if (!sparkLayer) return;
+        sparkLayer.innerHTML = '';
+        const vectors = [
+            [-54, -76], [-28, -98], [0, -108], [28, -96], [56, -74], [-42, -52], [44, -50]
+        ];
+        vectors.forEach(([sx, sy], idx) => {
+            const dot = document.createElement('div');
+            dot.className = 'gacha-spark-dot';
+            dot.style.setProperty('--sx', `${sx}px`);
+            dot.style.setProperty('--sy', `${sy}px`);
+            dot.style.animationDelay = `${idx * 25}ms`;
+            sparkLayer.appendChild(dot);
+        });
+    }
+
+    revealGachaResult(kind, res) {
+        const boxWrap = document.getElementById('gacha-box-wrap');
+        const revealUnit = document.getElementById('gacha-reveal-unit');
+        const resultInfo = document.getElementById('gacha-result-info');
+        const actions = document.getElementById('gacha-actions');
+        const rays = document.getElementById('gacha-rays');
+        const skipBtn = document.getElementById('btn-gacha-skip');
+        const hintEl = document.getElementById('gacha-manual-hint');
+
+        boxWrap?.classList.add('hidden');
+        skipBtn?.classList.add('hidden');
+        hintEl?.classList.add('hidden');
+        rays?.classList.remove('hidden');
+        revealUnit?.classList.remove('hidden');
+        revealUnit?.classList.remove('gacha-toast-rise');
+        void revealUnit?.offsetWidth;
+        revealUnit?.classList.add('gacha-toast-rise');
+        resultInfo?.classList.remove('hidden');
+        actions?.classList.remove('hidden');
+
+        if (kind === 'char') {
+            const spec = CHARACTER_ROSTER[res.charId];
+            document.getElementById('gacha-stage-title').textContent = '브런치 동료 등장!';
+            document.getElementById('gacha-result-badge').textContent =
+                res.outcome === 'new' ? 'NEW 합류!' : (res.outcome === 'levelup' ? `Lv.${res.newLevel} 강화!` : '최대 레벨 환급 +100G');
+            document.getElementById('gacha-reveal-art').innerHTML = getCharacterSvg(res.charId, res.newLevel, 78);
+            document.getElementById('gacha-result-name').textContent = `${spec.name} (Lv.${res.newLevel})`;
+            document.getElementById('gacha-result-desc').textContent = spec.desc[0];
+        } else if (kind === 'item') {
+            document.getElementById('gacha-stage-title').textContent = '주방 성장 아이템 획득!';
+            document.getElementById('gacha-result-badge').textContent = 'ITEM 강화 완료!';
+            document.getElementById('gacha-reveal-art').innerHTML = `
+                <div class="w-20 h-20 rounded-3xl bg-[#FFF6D6] border-3 border-[#8C6232] flex items-center justify-center font-jua text-3xl text-[#4A2C16] shadow-md">
+                    +1
+                </div>
+            `;
+            document.getElementById('gacha-result-name').textContent = res.title || '성장 아이템';
+            document.getElementById('gacha-result-desc').textContent = res.sub || '보유 캐릭터가 강화되었습니다!';
+        } else {
+            const pet = PET_ROSTER[res.petId];
+            document.getElementById('gacha-stage-title').textContent = '새로운 동료 펫 소환!';
+            document.getElementById('gacha-result-badge').textContent = 'NEW 동료 펫!';
+            document.getElementById('gacha-reveal-art').innerHTML = `<div class="scale-150">${pet.svg}</div>`;
+            document.getElementById('gacha-result-name').textContent = pet.name;
+            document.getElementById('gacha-result-desc').textContent = pet.passiveText;
+        }
+        this.gachaPending = null;
+    }
+
+    pullGachaToasterLever(skip = false) {
+        if (!this.gachaPending) return;
+        const { kind, res, started } = this.gachaPending;
+        if (started && !skip) return;
+        if (!skip && !this.gachaManualArmed) return;
+
+        this.clearGachaTimers();
+        this.gachaPending.started = true;
+        this.gachaManualArmed = false;
+
+        const lever = document.getElementById('gacha-toaster-lever');
+        const slotGlow = document.getElementById('gacha-toaster-slot-glow');
+        const burst = document.getElementById('gacha-light-burst');
+        const orb = document.getElementById('gacha-light-orb');
+        const hintEl = document.getElementById('gacha-manual-hint');
+        const skipBtn = document.getElementById('btn-gacha-skip');
+
+        lever?.classList.add('lever-down');
+        slotGlow?.classList.add('glow-on');
+        hintEl?.classList.add('hidden');
+        document.getElementById('gacha-stage-title').textContent = '토스터기가 데워지는 중...';
+        sfx.playJump();
+
+        if (skip) {
+            skipBtn?.classList.add('hidden');
+            burst?.classList.remove('hidden', 'gacha-flash-pop');
+            orb?.classList.remove('hidden', 'gacha-light-rise');
+            void burst?.offsetWidth;
+            burst?.classList.add('gacha-flash-pop');
+            orb?.classList.add('gacha-light-rise');
+            this.spawnGachaToasterLightSparks();
+            sfx.playDing();
+            this.revealGachaResult(kind, res);
+            return;
+        }
+
+        const t1 = setTimeout(() => {
+            burst?.classList.remove('hidden', 'gacha-flash-pop');
+            orb?.classList.remove('hidden', 'gacha-light-rise');
+            void burst?.offsetWidth;
+            burst?.classList.add('gacha-flash-pop');
+            orb?.classList.add('gacha-light-rise');
+        }, 120);
+
+        const t2 = setTimeout(() => {
+            this.spawnGachaToasterLightSparks();
+            sfx.playDing();
+            this.revealGachaResult(kind, res);
+        }, 420);
+        this.gachaTimers.push(t1, t2);
+    }
+
+    triggerGacha(kind, itemId = null) {
+        const nextKind = kind === 'pet' ? 'pet' : (kind === 'item' ? 'item' : 'char');
+        this.gachaTab = nextKind;
+        this.lastGachaKind = nextKind;
+        if (nextKind === 'item' && itemId) {
+            this.gachaItemId = itemId;
+        }
+        this.syncGachaTabsUI();
+
+        const res = nextKind === 'char'
+            ? progression.drawCharacterGacha()
+            : (nextKind === 'item'
+                ? progression.buyShopItem(this.gachaItemId || 'dough_pack')
+                : progression.drawPetGacha());
+        if (!res.ok) {
+            if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
+            else if (res.reason === 'all_owned') this.showToast('모든 동료 펫을 이미 보유하고 있어요!', '보유 중인 펫은 중복으로 나오지 않습니다');
+            else if (res.reason === 'locked_ch1') this.showToast('챕터 1 클리어 후 사용할 수 있어요!', '');
+            else if (res.reason === 'max') this.showToast('모든 보유 캐릭터가 최대 레벨입니다!', '');
+            return;
+        }
+
+        this.renderShopScreen();
+        this.clearGachaTimers();
+        this.gachaManualArmed = false;
+        this.gachaPending = { kind: nextKind, res, started: false };
+        this.renderShopScreen();
+
+        const overlay = document.getElementById('gacha-overlay');
+        const boxWrap = document.getElementById('gacha-box-wrap');
+        const lever = document.getElementById('gacha-toaster-lever');
+        const slotGlow = document.getElementById('gacha-toaster-slot-glow');
+        const burst = document.getElementById('gacha-light-burst');
+        const orb = document.getElementById('gacha-light-orb');
+        const sparkLayer = document.getElementById('gacha-spark-layer');
+        const revealUnit = document.getElementById('gacha-reveal-unit');
+        const resultInfo = document.getElementById('gacha-result-info');
+        const actions = document.getElementById('gacha-actions');
+        const rays = document.getElementById('gacha-rays');
+        const skipBtn = document.getElementById('btn-gacha-skip');
+        const hintEl = document.getElementById('gacha-manual-hint');
+
+        overlay?.classList.remove('hidden');
+        boxWrap?.classList.remove('hidden', 'gacha-box-wobble', 'gacha-box-drop');
+        void boxWrap?.offsetWidth;
+        boxWrap?.classList.add('gacha-box-drop');
+        lever?.classList.remove('lever-down');
+        slotGlow?.classList.remove('glow-on');
+        burst?.classList.add('hidden');
+        burst?.classList.remove('gacha-flash-pop');
+        orb?.classList.add('hidden');
+        orb?.classList.remove('gacha-light-rise');
+        if (sparkLayer) sparkLayer.innerHTML = '';
+        revealUnit?.classList.add('hidden');
+        resultInfo?.classList.add('hidden');
+        actions?.classList.add('hidden');
+        rays?.classList.add('hidden');
+        skipBtn?.classList.remove('hidden');
+        hintEl?.classList.remove('hidden');
+        document.getElementById('gacha-stage-title').textContent = '토스터기 레버를 내려주세요!';
+
+        sfx.playJump();
+        const armTimer = setTimeout(() => {
+            if (this.gachaPending && !this.gachaPending.started) {
+                this.gachaManualArmed = true;
+            }
+        }, 220);
+        this.gachaTimers.push(armTimer);
+    }
+
+    syncGachaTabsUI() {
+        document.querySelectorAll('.gacha-tab-btn').forEach(btn => {
+            const active = btn.dataset.gachaTab === this.gachaTab;
+            btn.className = active
+                ? 'gacha-tab-btn py-1.5 rounded-xl font-jua text-xs bg-[#FFE28A] border border-[#7A5236] text-[#4A2C16] cursor-pointer'
+                : 'gacha-tab-btn py-1.5 rounded-xl font-jua text-xs text-[#6E503B] hover:bg-[#FFFDF9] cursor-pointer';
+        });
+        const againBtn = document.getElementById('btn-gacha-again');
+        if (againBtn) {
+            againBtn.textContent = this.gachaTab === 'char'
+                ? '캐릭터 한 번 더'
+                : (this.gachaTab === 'pet' ? '펫 한 번 더' : '아이템 한 번 더');
         }
     }
 
@@ -11817,23 +12322,29 @@ class MinimalBreadGame {
     }
 
     setAdminTab(tab) {
-        this.adminTab = tab === 'mailbox' ? 'mailbox' : 'players';
+        this.adminTab = tab === 'mailbox' ? 'mailbox' : (tab === 'preview' ? 'preview' : 'players');
         const isMailbox = this.adminTab === 'mailbox';
+        const isPreview = this.adminTab === 'preview';
 
-        document.getElementById('admin-players-section')?.classList.toggle('hidden', isMailbox);
+        document.getElementById('admin-players-section')?.classList.toggle('hidden', isMailbox || isPreview);
         document.getElementById('admin-mailbox-section')?.classList.toggle('hidden', !isMailbox);
+        document.getElementById('admin-preview-section')?.classList.toggle('hidden', !isPreview);
 
         const titleEl = document.getElementById('admin-screen-title');
         const subEl = document.getElementById('admin-screen-subtitle');
         if (titleEl) {
             titleEl.innerHTML = isMailbox
                 ? `${this.getAdminSvgIcon('mailbox', 26)}<span>운영자 오류 신고 우편함</span>`
-                : `${this.getAdminSvgIcon('shield', 26)}<span>운영자 플레이어 관리</span>`;
+                : (isPreview
+                    ? `${this.getAdminSvgIcon('shield', 26)}<span>운영자 미출시 미리보기</span>`
+                    : `${this.getAdminSvgIcon('shield', 26)}<span>운영자 플레이어 관리</span>`);
         }
         if (subEl) {
             subEl.textContent = isMailbox
                 ? '셰프들이 로비에서 보낸 오류 신고 우편을 확인하고 관리합니다'
-                : '전체 셰프 계정 조회 · 코인 지급 · 계정 정지 및 해제를 관리합니다';
+                : (isPreview
+                    ? '본게임에 노출되지 않는 2부 야식 캐릭터·펫 리소스를 미리봅니다'
+                    : '전체 셰프 계정 조회 · 코인 지급 · 계정 정지 및 해제를 관리합니다');
         }
 
         document.querySelectorAll('.admin-main-tab-btn').forEach(btn => {
@@ -11845,6 +12356,36 @@ class MinimalBreadGame {
 
         if (isMailbox) {
             this.renderAdminMailbox();
+        } else if (isPreview) {
+            this.renderAdminPreview();
+        }
+    }
+
+    renderAdminPreview() {
+        const charsEl = document.getElementById('admin-preview-chars');
+        if (charsEl) {
+            charsEl.innerHTML = Object.values(NIGHT_SNACK_CHARS).map(ch => `
+                <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] p-3 flex items-center gap-3">
+                    <div class="shrink-0">${getNightSnackCharSvg(ch.id, 1, 48)}</div>
+                    <div class="min-w-0">
+                        <div class="font-jua text-base text-[#4A2C16] truncate">${ch.name}</div>
+                        <div class="text-[11px] font-bold text-[#7D5A44]">${ch.role} · 궁극기: ${ch.skills.ult}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const petsEl = document.getElementById('admin-preview-pets');
+        if (petsEl) {
+            petsEl.innerHTML = Object.values(NIGHT_SNACK_PETS).map(pet => `
+                <div class="rounded-2xl bg-[#FAF3E8] border-2 border-[#DEC7A8] p-3 flex items-center gap-3">
+                    <div class="shrink-0">${pet.svg}</div>
+                    <div class="min-w-0">
+                        <div class="font-jua text-base text-[#4A2C16] truncate">${pet.name}</div>
+                        <div class="text-[11px] font-bold text-[#7D5A44] leading-snug">${pet.passiveText}</div>
+                    </div>
+                </div>
+            `).join('');
         }
     }
 
@@ -12020,6 +12561,8 @@ class MinimalBreadGame {
         await this.loadMergedBugReports();
         if (this.adminTab === 'mailbox') {
             await this.renderAdminMailbox();
+        } else if (this.adminTab === 'preview') {
+            this.renderAdminPreview();
         }
 
         const listEl = document.getElementById('admin-players-list');
@@ -14077,69 +14620,6 @@ class MinimalBreadGame {
         }
     }
 
-    triggerGacha(kind) {
-        this.lastGachaKind = kind;
-        const res = kind === 'char' ? progression.drawCharacterGacha() : progression.drawPetGacha();
-        if (!res.ok) {
-            if (res.reason === 'coins') this.showToast('코인이 부족합니다!', '');
-            else if (res.reason === 'all_owned') this.showToast('모든 동료 펫을 이미 보유하고 있어요!', '보유 중인 펫은 중복으로 나오지 않습니다');
-            return;
-        }
-
-        this.renderShopScreen();
-        const overlay = document.getElementById('gacha-overlay');
-        const boxWrap = document.getElementById('gacha-box-wrap');
-        const boxLid = document.getElementById('gacha-box-lid');
-        const revealUnit = document.getElementById('gacha-reveal-unit');
-        const resultInfo = document.getElementById('gacha-result-info');
-        const actions = document.getElementById('gacha-actions');
-        const rays = document.getElementById('gacha-rays');
-
-        overlay?.classList.remove('hidden');
-        boxWrap?.classList.remove('hidden');
-        boxWrap?.classList.add('gacha-box-drop', 'gacha-box-wobble');
-        boxLid?.classList.remove('gacha-lid-fly');
-        revealUnit?.classList.add('hidden');
-        resultInfo?.classList.add('hidden');
-        actions?.classList.add('hidden');
-        rays?.classList.add('hidden');
-        document.getElementById('gacha-stage-title').textContent = '도마 위 선물 상자 도착!';
-
-        sfx.playJump();
-
-        setTimeout(() => {
-            boxWrap?.classList.remove('gacha-box-wobble');
-            boxLid?.classList.add('gacha-lid-fly');
-            sfx.playDing();
-
-            setTimeout(() => {
-                boxWrap?.classList.add('hidden');
-                rays?.classList.remove('hidden');
-                revealUnit?.classList.remove('hidden');
-                revealUnit?.classList.add('gacha-reward-rise');
-                resultInfo?.classList.remove('hidden');
-                actions?.classList.remove('hidden');
-
-                if (kind === 'char') {
-                    const spec = CHARACTER_ROSTER[res.charId];
-                    document.getElementById('gacha-stage-title').textContent = '브런치 동료 등장!';
-                    document.getElementById('gacha-result-badge').textContent =
-                        res.outcome === 'new' ? 'NEW 합류!' : (res.outcome === 'levelup' ? `Lv.${res.newLevel} 강화!` : '최대 레벨 환급 +100G');
-                    document.getElementById('gacha-reveal-art').innerHTML = getCharacterSvg(res.charId, res.newLevel, 78);
-                    document.getElementById('gacha-result-name').textContent = `${spec.name} (Lv.${res.newLevel})`;
-                    document.getElementById('gacha-result-desc').textContent = spec.desc[0];
-                } else {
-                    const pet = PET_ROSTER[res.petId];
-                    document.getElementById('gacha-stage-title').textContent = '새로운 동료 펫 소환!';
-                    document.getElementById('gacha-result-badge').textContent = 'NEW 동료 펫!';
-                    document.getElementById('gacha-reveal-art').innerHTML = `<div class="scale-150">${pet.svg}</div>`;
-                    document.getElementById('gacha-result-name').textContent = pet.name;
-                    document.getElementById('gacha-result-desc').textContent = pet.passiveText;
-                }
-            }, 260);
-        }, 520);
-    }
-
     isStoryDialogueOpen() {
         const overlay = document.getElementById('story-dialogue-overlay');
         return Boolean(overlay && !overlay.classList.contains('hidden'));
@@ -15036,10 +15516,52 @@ class MinimalBreadGame {
         });
 
         document.getElementById('btn-shop-back')?.addEventListener('click', () => this.setScreen('lobby'));
+        document.querySelectorAll('.shop-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.shopTab || 'char';
+                document.getElementById('shop-panel-char')?.classList.toggle('hidden', tab !== 'char');
+                document.getElementById('shop-panel-pet')?.classList.toggle('hidden', tab !== 'pet');
+                document.getElementById('shop-panel-item')?.classList.toggle('hidden', tab !== 'item');
+                document.querySelectorAll('.shop-tab-btn').forEach(b => {
+                    const active = b.dataset.shopTab === tab;
+                    b.className = active
+                        ? 'shop-tab-btn flex-1 sm:flex-none flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl border-2 border-[#2B5B8C] bg-gradient-to-b from-[#7CC4FA] to-[#3B82D6] text-white font-jua text-xs sm:text-sm shadow-[0_3px_0_#21476E] cursor-pointer transition'
+                        : 'shop-tab-btn flex-1 sm:flex-none flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl border-2 border-[#9AC4E8] bg-[#F8FCFF] text-[#2B4C7E] font-jua text-xs sm:text-sm hover:border-[#4A80B8] cursor-pointer transition';
+                });
+            });
+        });
         document.getElementById('btn-shop-gacha-char')?.addEventListener('click', () => this.triggerGacha('char'));
         document.getElementById('btn-shop-gacha-pet')?.addEventListener('click', () => this.triggerGacha('pet'));
-        document.getElementById('btn-gacha-again')?.addEventListener('click', () => this.triggerGacha(this.lastGachaKind));
+        document.getElementById('btn-overlay-gacha-char')?.addEventListener('click', () => this.triggerGacha('char'));
+        document.getElementById('btn-overlay-gacha-pet')?.addEventListener('click', () => this.triggerGacha('pet'));
+        document.getElementById('btn-overlay-gacha-item')?.addEventListener('click', () => this.triggerGacha('item', this.gachaItemId || 'dough_pack'));
+        document.getElementById('btn-gacha-indiv-pet')?.addEventListener('click', () => this.triggerGacha('pet'));
+        document.getElementById('btn-gacha-indiv-char')?.addEventListener('click', () => this.triggerGacha('char'));
+        document.getElementById('btn-gacha-indiv-item')?.addEventListener('click', () => this.triggerGacha('item', this.gachaItemId || 'dough_pack'));
+        document.querySelectorAll('.gacha-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.gachaTab || 'char';
+                this.gachaTab = tab;
+                this.syncGachaTabsUI();
+                this.triggerGacha(tab, tab === 'item' ? (this.gachaItemId || 'dough_pack') : null);
+            });
+        });
+        document.getElementById('gacha-anim-stage')?.addEventListener('click', () => this.pullGachaToasterLever(false));
+        document.getElementById('gacha-toaster-lever')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.pullGachaToasterLever(false);
+        });
+        document.getElementById('btn-gacha-skip')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.pullGachaToasterLever(true);
+        });
+        document.getElementById('btn-gacha-again')?.addEventListener('click', () => {
+            this.triggerGacha(this.gachaTab || this.lastGachaKind, this.gachaTab === 'item' ? (this.gachaItemId || 'dough_pack') : null);
+        });
         document.getElementById('btn-gacha-close')?.addEventListener('click', () => {
+            this.clearGachaTimers();
+            this.gachaManualArmed = false;
+            this.gachaPending = null;
             document.getElementById('gacha-overlay')?.classList.add('hidden');
         });
 
@@ -16743,28 +17265,9 @@ class MinimalBreadGame {
                         return;
                     }
                     this.p1Choice = cid;
-                    this.refreshLobbyUI();
                     this.renderRankedLobbyScreen();
-                    this.showToast(`랭크전 리더: ${CHARACTER_ROSTER[cid].name}`, 'AI 동료 편성이 갱신되었습니다');
                 });
             });
-        }
-
-        const allyIds = Object.keys(CHARACTER_ROSTER).filter(id => id !== heroId).slice(0, 2);
-        const partyPrev = document.getElementById('ranked-lobby-party-preview');
-        if (partyPrev) {
-            const members = [
-                { id: heroId, tag: '나' },
-                { id: allyIds[0], tag: 'AI 1' },
-                { id: allyIds[1], tag: 'AI 2' }
-            ];
-            partyPrev.innerHTML = members.map(m => `
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-2xl bg-[#FAF3E8] border border-[#C9AE8E]">
-                    ${getCharacterSvg(m.id, progression.getCharLevel(m.id), 26)}
-                    <span class="text-[11px] font-black text-[#3B2314]">${CHARACTER_ROSTER[m.id]?.name || m.id}</span>
-                    <span class="text-[9px] font-black text-[#9E1B34]">${m.tag}</span>
-                </div>
-            `).join('');
         }
 
         // 8단계 브런치 등급 메달 리스트
